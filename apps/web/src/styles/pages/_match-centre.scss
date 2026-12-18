@@ -1,0 +1,135 @@
+.app-shell .replay-panel {
+  padding:18px;
+  background:#0e1725;
+  border:1px solid var(--ee-border);
+  border-radius:14px;
+}
+.replay-hud {
+  gap:8px;
+  padding:8px 0;
+}
+.replay-hud strong,.replay-hud span {
+  padding:6px 10px;
+  background:#1a293e;
+  border:1px solid var(--ee-border);
+  border-radius:6px;
+}
+.replay-momentum {
+  height:7px;
+  margin:8px 0;
+  background:#ad5c71;
+}
+ee-replay-map {
+  display:block;
+}
+.replay-canvas {
+  width:100%;
+  height:auto;
+  display:block;
+  border:1px solid #364861;
+  background:#0b1524;
+  border-radius:12px;
+  margin:12px auto;
+  max-width:900px;
+}
+.replay-map-labels {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  color:var(--ee-muted);
+  font-size:11px;
+}
+.replay-map-labels span {
+  background:#17263a;
+  padding:3px 7px;
+  border-radius:5px;
+}
+.replay-map-labels span.active {
+  border:1px solid #ffba68;
+  color:#ffba68;
+}
+.replay-board input[type=range] {
+  width:100%;
+  display:block;
+  margin:12px 0;
+}
+.app-shell .replay-board .action-row {
+  align-items:center;
+  gap:9px;
+}
+.replay-board .action-row label {
+  margin:0;
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+}
+.match-analysis {
+  margin:1rem 0;
+  padding:1rem;
+  border:1px solid var(--ee-border);
+  border-radius:12px;
+  background:var(--ee-panel,#11182a);
+}
+.match-units {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin:.75rem 0;
+}
+.timeline-event.active {
+  border-left:3px solid var(--accent);
+  padding-left:.65rem;
+  background:#ffffff09;
+}
+.custom-opponents {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:.5rem;
+  max-height:300px;
+  overflow:auto;
+  padding:.6rem;
+  border:1px solid var(--ee-border);
+  border-radius:10px;
+}
+.custom-competition .competition-panel {
+  margin-top:1rem;
+}
+.player-portrait {
+  overflow:hidden;
+  flex-shrink:0;
+}
+.player-portrait img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.provider-profile {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  background:#ffffff07;
+  border:1px solid var(--ee-border);
+  border-radius:10px;
+  padding:12px;
+  margin:12px 0;
+}
+.provider-profile img {
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+.provider-profile small {
+  display:block;
+}
+.fixture .league-emblem {
+  width:20px;
+  height:20px;
+  object-fit:contain;
+  vertical-align:middle;
+  margin-right:6px;
+}
+.club-emblem img {
+  object-fit:contain;
+  padding:5px;
+}

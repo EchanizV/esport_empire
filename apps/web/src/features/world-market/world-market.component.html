@@ -1,0 +1,653 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-template #financePreview let-f>
+    <ee-finance-chart [ledger]="s.ledger" [day]="s.day" [country]="s.country"></ee-finance-chart>
+    <div class="finance-verdict" [class.risk]="!f.sustainable">
+      <small>AVIS FINANCIER · {{f.director?.name||'Sans directeur financier'}}</small>
+      <b>{{!f.affordable?'Fonds insuffisants':f.director?(f.allowed?'Investissement approuvé':'Investissement refusé'):(f.sustainable?'Prévision favorable':'Risque accepté en l’absence de directeur financier')}}</b>
+      <p>{{vm.localText(f.reason)}}</p>
+      <div class="finance-metrics compact">
+        <div>
+          <small>APRÈS ENGAGEMENTS</small>
+          <strong>{{vm.money(f.available)}}</strong>
+        </div>
+        <div>
+          <small>CHARGES / MOIS</small>
+          <strong>{{vm.money(f.expenses)}}</strong>
+        </div>
+        <div>
+          <small>REVENUS / MOIS</small>
+          <strong>{{vm.money(f.income)}}</strong>
+        </div>
+        <div>
+          <small>TRÉSORERIE À {{f.horizon}} MOIS</small>
+          <strong>{{vm.money(f.projected)}}</strong>
+        </div>
+      </div>
+    </div>
+  </ng-template>
+  <ng-container *ngIf="['Marché des coachs','Clubs concurrents','Agences de joueurs','Enchères de joueurs','Marché mondial','Marché des slots','Tactiques & relations','International'].includes(vm.tab)">
+    <section class="team-toolbar">
+      <div>
+        <small>ESPORT EMPIRE / DIRECTION INTERNATIONALE</small>
+        <h2>{{vm.wd?.name||'Aucune équipe'}}</h2>
+      </div>
+      <label>Équipe active<select [ngModel]="vm.wd?.id" (ngModelChange)="vm.selectActiveTeam($event)">
+          <option *ngFor="let d of s.divisions" [value]="d.id">{{vm.teamDisplay(d.name,d.id)}} · {{vm.title(d.game)}} · {{vm.league(d).name}}</option>
+        </select></label>
+    </section>
+    <ng-container *ngIf="vm.wd as d">
+      <ng-container *ngIf="vm.tab==='Marché des coachs'">
+        <section *ngIf="vm.wc as c">
+          <small>ENTRAÎNEUR PRINCIPAL</small>
+          <h2>{{c.name}}</h2>
+          <p>{{vm.countryName(c.country)}} · {{c.age}} ans · {{c.style}} · contrat jusqu'au J{{c.until}}</p>
+          <div class="cards kpi">
+            <div class="stat">
+              <small>TACTIQUE</small>
+              <strong>{{c.tactics}}/100</strong>
+            </div>
+            <div class="stat">
+              <small>FORMATION</small>
+              <strong>{{c.development}}/100</strong>
+            </div>
+            <div class="stat">
+              <small>MANAGEMENT</small>
+              <strong>{{c.management}}/100</strong>
+            </div>
+            <div class="stat">
+              <small>CONFIANCE</small>
+              <strong>{{c.trust}}/100</strong>
+            </div>
+          </div>
+          <p>Salaire actuel : {{vm.money(c.salary,c.country)}} / mois</p>
+          <div class="formgrid">
+            <label>Nouveau salaire<input type="number" [(ngModel)]="vm.worldSalary"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.worldSalary)}}</small></label>
+            <label>Durée (mois)<input type="number" [(ngModel)]="vm.worldMonths"></label>
+          </div>
+          <button (click)="vm.worldAction('coach-renew',{salary:vm.worldSalary,months:vm.worldMonths})" [disabled]="vm.busy">Prolonger</button>
+          <button class="danger" (click)="vm.worldAction('coach-fire')" [disabled]="vm.busy">Licencier (indemnité restante due)</button>
+        </section>
+        <section *ngIf="!vm.wc">
+          <small>RECRUTEMENT DU STAFF</small>
+          <h2>Entraîneurs disponibles</h2>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Coach</th>
+                  <th>Philosophie</th>
+                  <th>Tactique</th>
+                  <th>Formation</th>
+                  <th>Management</th>
+                  <th>Salaire demandé</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let c of vm.freeCoaches">
+                  <td>{{c.name}}<small>{{vm.countryName(c.country)}} · {{c.age}} ans</small></td>
+                  <td>{{c.style}}</td>
+                  <td>{{c.tactics}}</td>
+                  <td>{{c.development}}</td>
+                  <td>{{c.management}}</td>
+                  <td>{{vm.money(c.salary,c.country)}}</td>
+                  <td>
+                    <button class="ghost" (click)="vm.chooseWorldCoach(c.id)">Négocier</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="negotiation-overlay" *ngIf="vm.coachCandidate as c" (click)="vm.worldCoachId=''">
+            <div class="negotiation-dialog" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+              <div class="section-heading">
+                <h3>Proposition à {{c.name}}</h3>
+                <button class="ghost" (click)="vm.worldCoachId=''" [disabled]="vm.busy">✕</button>
+              </div>
+              <div class="error" *ngIf="vm.error">{{vm.error}}</div>
+              <div class="formgrid">
+                <label>Salaire mensuel<input type="number" [(ngModel)]="vm.worldSalary"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.worldSalary)}}</small></label>
+                <label>Durée (mois)<input type="number" [(ngModel)]="vm.worldMonths"></label>
+              </div>
+              <button
+                (click)="vm.worldAction('coach-hire',{id:vm.worldCoachId,salary:vm.worldSalary,months:vm.worldMonths})"
+                [disabled]="vm.busy"
+              >Proposer un contrat</button>
+              <button class="ghost" (click)="vm.worldCoachId=''" [disabled]="vm.busy">Annuler</button>
+            </div>
+          </div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Clubs concurrents'">
+        <section>
+          <small>ÉCOSYSTÈME AUTONOME</small>
+          <h2>Organisations de {{vm.title(d.game)}}</h2>
+          <label>Recherche<input [(ngModel)]="vm.worldSearch" placeholder="Nom du club ou championnat"></label>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Club</th>
+                  <th>Ligue</th>
+                  <th>Stratégie</th>
+                  <th>Trésorerie</th>
+                  <th>V / D</th>
+                  <th>Relation</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let c of vm.worldClubs">
+                  <td>
+                    <button class="text-link" (click)="vm.showEntity('club',c.id)">{{c.name}}</button>
+                    <small>{{vm.countryName(c.country)}} · {{c.active?'Actif':'Fermé'}}</small>
+                    <small *ngIf="vm.organizationName(c) as org">Organisation : {{org}}</small>
+                    <small *ngIf="c.nameKind === 'documented' && c.rosterKind === 'simulated'">Effectif initial simulé</small>
+                  </td>
+                  <td>{{vm.worldLeague(c.league,c.game,c.country)}}</td>
+                  <td>{{c.strategy}}</td>
+                  <td>{{vm.money(c.cash,c.country)}}</td>
+                  <td>{{c.wins}} / {{c.losses}}</td>
+                  <td>{{vm.clubRelation(c.id)}}/100</td>
+                  <td>
+                    <button class="ghost" (click)="vm.worldClubId=c.id">Effectif</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section *ngIf="vm.worldClub as c">
+          <h2>{{c.name}}</h2>
+          <details *ngIf="vm.worldClubHistory.length">
+            <summary>Historique mensuel du club</summary>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Trésorerie</th>
+                    <th>Réputation</th>
+                    <th>V / D</th>
+                    <th>Effectif</th>
+                    <th>Talents développés</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let h of vm.worldClubHistory">
+                    <td>{{vm.dateLabel(h.day)}}</td>
+                    <td>{{vm.money(h.cash,c.country)}}</td>
+                    <td>{{h.reputation}}</td>
+                    <td>{{h.wins}} / {{h.losses}}</td>
+                    <td>{{h.roster}}</td>
+                    <td>{{h.developed||0}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p>Relation interclubs : {{vm.clubRelation(c.id)}}/100 · Réputation de négociation : {{vm.managerReputation}}/100</p>
+          <div class="cards kpi">
+            <div class="stat">
+              <small>RECETTES CUMULÉES</small>
+              <strong>{{vm.money(c.income,c.country)}}</strong>
+            </div>
+            <div class="stat">
+              <small>DÉPENSES CUMULÉES</small>
+              <strong>{{vm.money(c.expenses,c.country)}}</strong>
+            </div>
+          </div>
+          <div class="line" *ngFor="let p of vm.clubRoster">
+            <span><button class="text-link" (click)="vm.showProfile(p)">{{p.name}}</button> · {{p.role}} <small *ngIf="p.academySquad">Académie</small><small *ngIf="p.transferListed">Listé pour transfert</small><small>{{vm.playerAgeLabel(p)}} · {{vm.countryName(p.nationality)}}</small></span>
+            <button class="ghost" (click)="vm.choose(p);vm.tab='Mercato'">Consulter</button>
+          </div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Enchères de joueurs'">
+        <section>
+          <small>MERCATO / VENTE DE JOUEURS</small>
+          <h2>Organiser une enchère</h2>
+          <p>Les clubs du circuit peuvent proposer une indemnité et un salaire pendant sept jours. Vous choisissez ensuite l'offre ou annulez la vente. Une clause de revente réduit le montant que les acheteurs sont prêts à offrir.</p>
+          <div class="formgrid">
+            <label>Joueur<select [ngModel]="vm.auctionPlayer" (ngModelChange)="vm.auctionSelect($event)">
+                <option value="">Sélectionner</option>
+                <option *ngFor="let p of vm.transferOwn" [value]="p.id">{{p.name}} · {{p.role}}</option>
+              </select></label>
+            <label>Prix de réserve (EUR)<input type="number" min="100" [(ngModel)]="vm.auctionReserve"><small>{{vm.money(vm.auctionReserve)}}</small></label>
+            <label>Clause de revente (%)<input type="number" min="0" max="25" [(ngModel)]="vm.auctionSellOn"><small>Part du montant du prochain transfert versée à votre club.</small></label>
+          </div>
+          <button (click)="vm.requestAuction()" [disabled]="vm.busy||!vm.auctionPlayer">Publier l'enchère</button>
+        </section>
+        <section>
+          <h2>Mes enchères</h2>
+          <p *ngIf="!vm.auctions.length">Aucune enchère pour cette équipe.</p>
+          <article class="candidate" *ngFor="let x of vm.auctions">
+            <h3><button class="text-link" (click)="vm.showProfileId(x.playerId)">{{vm.player(x.playerId)?.name}}</button> · {{vm.statusLabel(x.status)}}</h3>
+            <p>Réserve {{vm.money(x.reserve)}} · Clôture {{vm.dateLabel(x.end)}} · Décision avant {{vm.dateLabel(x.expires)}} · Revente {{x.sellOn}} %</p>
+            <div class="line" *ngFor="let b of x.bids">
+              <span>{{vm.clubName(b.clubId)}}<small>Salaire proposé : {{vm.money(b.salary)}} / mois</small></span>
+              <strong>{{vm.money(b.fee)}}</strong>
+              <button
+                *ngIf="x.status==='decision'"
+                (click)="vm.act('player-auction-confirm',{id:x.id,buyer:b.clubId})"
+                [disabled]="vm.busy"
+              >Accepter cette offre</button>
+            </div>
+            <p *ngIf="!x.bids.length">Aucune offre reçue.</p>
+            <button
+              class="ghost"
+              *ngIf="x.status==='open'||x.status==='decision'"
+              (click)="vm.act('player-auction-cancel',{id:x.id})"
+              [disabled]="vm.busy"
+            >Annuler</button>
+          </article>
+        </section>
+        <section>
+          <h2>Clauses de revente</h2>
+          <div class="line" *ngFor="let x of vm.sellOnRows">
+            <span><button class="text-link" (click)="vm.showProfileId(x.playerId)">{{vm.player(x.playerId)?.name}}</button> · {{vm.clubName(x.buyer)}}<small>{{x.status}} · {{x.percent}} % du prochain transfert</small></span>
+            <strong>{{vm.money(x.paid)}}</strong>
+          </div>
+          <p *ngIf="!vm.sellOnRows.length">Aucune clause.</p>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Agences de joueurs'">
+        <section>
+          <small>RECRUTEMENT / ANNUAIRE INTERNATIONAL</small>
+          <h2>Contacter une agence</h2>
+          <label>Équipe destinataire<select [ngModel]="vm.manageTeam" (ngModelChange)="vm.selectActiveTeam($event)">
+              <option *ngFor="let d of s.divisions" [value]="d.id">{{vm.teamDisplay(d.name,d.id)}} · {{vm.title(d.game)}} · {{vm.league(d).name}}</option>
+            </select></label>
+          <p> Les agences représentent les joueurs de leur pays dans cette simulation. Réponse sous deux jours ; aucun engagement automatique.</p>
+          <div class="formgrid">
+            <label>Marché<select [(ngModel)]="vm.agencyRegion" (ngModelChange)="vm.agencyId=''">
+                <option value="ALL">Toutes les régions</option>
+                <option *ngFor="let r of vm.agencyRegions" [value]="r">{{vm.marketLabel(r)}}</option>
+              </select></label>
+            <label>Rechercher une agence<input [(ngModel)]="vm.agencySearch" (ngModelChange)="vm.agencyId=''" placeholder="Nom ou pays"></label>
+            <label>Agence<select [(ngModel)]="vm.agencyId">
+                <option value="">Sélectionner</option>
+                <option *ngFor="let a of vm.agencyDirectory" [value]="a.id">{{vm.realFlag(a.country)}} {{a.name}} · {{vm.countryName(a.country)}} · {{a.commission}} %</option>
+              </select></label>
+            <label>Rôle recherché<select [(ngModel)]="vm.agencyRole">
+                <option value="">Tous les rôles</option>
+                <option *ngFor="let r of vm.agencyRoles" [value]="r">{{r}}</option>
+              </select></label>
+            <label>Âge maximal (0 = sans limite)<input type="number" min="0" max="100" [(ngModel)]="vm.agencyMaxAge"></label>
+            <label>Salaire mensuel maximal (€ ; 0 = sans limite)<input type="number" min="0" [(ngModel)]="vm.agencyMaxSalary"></label>
+          </div>
+          <div class="agency-grid">
+            <article class="agency-card" *ngFor="let a of vm.agencyDirectory">
+              <div>
+                <b>{{a.name}}</b>
+                <p>{{vm.realFlag(a.country)}} {{vm.countryName(a.country)}} · Commission {{a.commission}} %</p>
+              </div>
+              <button (click)="vm.contactAgency(a.id)">Contacter</button>
+            </article>
+          </div>
+        </section>
+        <section>
+          <h2>Correspondances avec les agences</h2>
+          <p *ngIf="!vm.agencyRequests.length">Aucune demande envoyée pour cette division.</p>
+          <article class="candidate" *ngFor="let x of vm.agencyRequests">
+            <div class="section-heading">
+              <h3>{{vm.agencyName(x.agencyId)}}</h3>
+              <span class="tag">{{vm.statusLabel(x.status)}}</span>
+            </div>
+            <p>{{vm.title(x.game)}} · {{x.role||'Tous les rôles'}} · Réponse le {{vm.dateLabel(x.ready)}} · Expiration le {{vm.dateLabel(x.expires)}}</p>
+            <p *ngIf="x.status==='pending'">L'agence prépare sa sélection.</p>
+            <ng-container *ngIf="x.status==='answered'">
+              <p>{{vm.agencyPlayers(x).length}} profil(s) encore disponible(s) sur {{x.playerIds.length}} transmis. Le niveau et le potentiel nécessitent un scouting.</p>
+              <div class="tablewrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Joueur</th>
+                      <th>Âge / rôle</th>
+                      <th>Ladder</th>
+                      <th>Salaire indicatif</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let p of vm.agencyPlayers(x)">
+                      <td>
+                        <button class="text-link" (click)="vm.showProfile(p)">{{p.name}}</button>
+                        <small>{{vm.realFlag(p.nationality)}} {{vm.countryName(p.nationality)}}</small>
+                      </td>
+                      <td>{{vm.playerAgeLabel(p)}} · {{p.role}}</td>
+                      <td>{{vm.ladderRank(p)}} · {{p.ladder?.score}}</td>
+                      <td>{{vm.money(p.salary,vm.playerCurrency(p))}}</td>
+                      <td>
+                        <button (click)="vm.choose(p)">Négocier</button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p *ngIf="!vm.agencyPlayers(x).length">Aucun talent libre correspondant actuellement.</p>
+            </ng-container>
+            <button
+              class="ghost"
+              *ngIf="x.status==='pending'||x.status==='answered'"
+              (click)="vm.act('agency-cancel',{id:x.id})"
+              [disabled]="vm.busy"
+            >Clôturer le dossier</button>
+          </article>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Marché mondial'">
+        <section>
+          <small>CONTACTS INTERCLUBS / AGENTS</small>
+          <h2>Négocier une indemnité de transfert</h2>
+          <label>Recherche<input [(ngModel)]="vm.worldSearch" placeholder="Pseudo"></label>
+          <label>Joueur sous contrat<select [ngModel]="vm.worldPlayerId" (ngModelChange)="vm.chooseWorldPlayer($event)">
+              <option value="">Sélectionner</option>
+              <option *ngFor="let p of vm.worldPlayers" [value]="p.id">{{p.name}} · {{p.role}} · {{vm.clubName(p.club)}}</option>
+            </select></label>
+          <p *ngIf="vm.wAgent as a">Agent : {{a.name}} · commission {{a.commission}} % de l'indemnité si accord via ce marché</p>
+          <div class="formgrid">
+            <label>Indemnité proposée<input type="number" [(ngModel)]="vm.worldFee"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.worldFee)}}</small></label>
+            <label>Salaire indicatif<input type="number" [(ngModel)]="vm.worldBidSalary"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.worldBidSalary)}}</small></label>
+          </div>
+          <button
+            class="ghost"
+            (click)="vm.worldAction('agent-contact',{id:vm.worldPlayerId})"
+            [disabled]="vm.busy||!vm.worldPlayerId"
+          >Contacter l'agent</button>
+          <button
+            (click)="vm.worldAction('world-bid',{id:vm.worldPlayerId,fee:vm.worldFee,salary:vm.worldBidSalary})"
+            [disabled]="vm.busy||!vm.worldPlayerId"
+          >Envoyer l'offre au club</button>
+          <button class="ghost" *ngIf="vm.wPlayer as p" (click)="vm.choose(p);vm.tab='Mercato'">Négocier le contrat du joueur</button>
+        </section>
+        <section>
+          <h2>Contacts avec les agents</h2>
+          <p>Les conditions sont indicatives. Un accord définitif nécessite toujours la signature du contrat.</p>
+          <div class="candidate" *ngFor="let x of vm.agentContacts">
+            <strong><button class="text-link" (click)="vm.showProfileId(x.playerId)">{{vm.player(x.playerId)?.name}}</button> · {{vm.statusLabel(x.status)}}</strong>
+            <p>{{vm.localText(x.reply)}} · expire {{vm.dateLabel(x.expires)}}</p>
+            <ng-container *ngIf="x.status==='answered'">
+              <p>Salaire indicatif {{vm.money(x.salary)}} · indemnité {{vm.money(x.fee)}} · commission interclubs {{x.commission}} %</p>
+              <button class="ghost" (click)="vm.chooseWorldPlayer(x.playerId);vm.worldFee=x.fee;vm.worldBidSalary=x.salary">Reprendre les conditions</button>
+              <button class="ghost" (click)="vm.openAgentTerms(x.id)">Négocier le contrat</button>
+            </ng-container>
+          </div>
+          <p *ngIf="!vm.agentContacts.length">Aucun contact pour cette équipe.</p>
+        </section>
+        <section>
+          <h2>Offres reçues et envoyées</h2>
+          <div class="formgrid">
+            <label>Direction<select [(ngModel)]="vm.transferOfferFilter">
+              <option value="all">Toutes mes offres</option>
+              <option value="incoming">Offres reçues (ventes)</option>
+              <option value="outgoing">Offres envoyées (achats)</option>
+            </select></label>
+            <label class="inline-check"><input type="checkbox" [(ngModel)]="vm.transferActiveOnly"> Dossiers en cours uniquement</label>
+          </div>
+          <p *ngIf="!vm.clubTransferOffers.length" class="muted">Aucune offre correspondant à ces filtres.</p>
+          <div class="candidate market-offer" tabindex="-1" [id]="'offer-'+b.id" *ngFor="let b of vm.clubTransferOffers">
+            <div class="line">
+              <span><button class="text-link" (click)="vm.showProfileId(b.playerId)">{{vm.player(b.playerId)?.name}}</button> · {{vm.clubName(b.seller)}} → {{vm.clubName(b.clubId)}}<small>{{b.seller==='SELF'?'Offre reçue':'Offre envoyée'}} · {{vm.statusLabel(b.status)}} · expire J{{b.expires}} · salaire {{vm.money(b.salary)}}</small></span>
+              <strong>{{vm.money(b.fee)}}</strong>
+            </div>
+            <p *ngIf="b.motive as reason">{{vm.clubName(b.clubId)}} · « {{vm.motives[reason]}} »</p>
+            <p *ngIf="b.expires>=s.day && (b.status==='counter'||b.status==='pending')">
+              {{b.expires===s.day?'Dernier jour':'J−'+(b.expires-s.day)}} · Contre-propositions utilisées {{b.rounds || 0}} / 3
+            </p>
+            <div class="transfer-offer-actions">
+              <ng-container *ngIf="b.seller==='SELF'&&b.status==='pending'&&b.expires>=s.day">
+                <button (click)="vm.worldAction('world-sell',{id:b.id,accept:true})" [disabled]="vm.busy">Accepter</button>
+                <button class="ghost" (click)="vm.worldAction('world-sell',{id:b.id,accept:false})" [disabled]="vm.busy">Refuser</button>
+              </ng-container>
+              <ng-container *ngIf="b.expires>=s.day&&((b.seller==='SELF'&&b.status==='pending')||(b.clubId==='SELF'&&b.status==='counter'))">
+                <label>Contre-offre (€)<input
+                    type="number"
+                    min="0"
+                    [ngModel]="vm.bidDrafts[b.id] ?? b.counterFee ?? b.fee"
+                    (ngModelChange)="vm.bidDrafts[b.id]=$event"
+                  ></label>
+                <button class="ghost" (click)="vm.counterBid(b)" [disabled]="vm.busy || (b.rounds || 0)>=3">Contre-proposer</button>
+              </ng-container>
+              <button
+                *ngIf="b.clubId==='SELF'&&b.status==='accepted'&&b.expires>=s.day"
+                (click)="vm.openBidContract(b)"
+                [disabled]="vm.busy"
+              >Négocier le contrat</button>
+              <button
+                class="ghost"
+                *ngIf="b.clubId==='SELF'&&(b.status==='pending'||b.status==='counter'||b.status==='accepted')"
+                (click)="vm.worldAction('world-bid-cancel',{id:b.id})"
+                [disabled]="vm.busy"
+              >Retirer</button>
+            </div>
+          </div>
+        </section>
+        <section>
+          <h2>Rumeurs & activité du marché</h2>
+          <div class="line" *ngFor="let r of s.world?.rumours?.slice(0,35)">
+            <span>{{vm.localText(r.text)}}</span>
+            <small>J{{r.day}}</small>
+          </div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Marché des slots'">
+        <section>
+          <small>01 / MARCHÉ PUBLIC</small>
+          <h2>Enchères de slots</h2>
+          <p>Les clubs peuvent annoncer une vente spontanément. Les enchères ont une date de clôture fixe ; le transfert est ensuite soumis à la validation de la ligue et aux moyens du club acheteur.</p>
+          <div class="slot-list">
+            <article class="slot-card" *ngFor="let x of vm.worldSlots">
+              <div class="section-heading">
+                <div>
+                  <small>{{vm.worldLeague(x.league,x.game,x.country)}} · {{vm.countryName(x.country)}}</small>
+                  <h3>{{vm.clubName(x.seller)}}</h3>
+                </div>
+                <span class="tag">{{vm.slotStatus(x.status)}}</span>
+              </div>
+              <div class="slot-values">
+                <div>
+                  <small>PRIX DE RÉSERVE</small>
+                  <strong>{{vm.money(x.ask,x.country)}}</strong>
+                </div>
+                <div>
+                  <small>MEILLEURE ENCHÈRE</small>
+                  <strong>{{vm.highestBid(x)?vm.money(vm.highestBid(x),x.country):'—'}}</strong>
+                </div>
+              </div>
+              <p>{{vm.localText(x.note)}} · Clôture {{vm.dateLabel(x.end)}}<ng-container *ngIf="x.settleOn"> · Validation {{vm.dateLabel(x.settleOn)}}</ng-container></p>
+              <details *ngIf="x.bids.length">
+                <summary>{{x.bids.length}} offre(s)</summary>
+                <div class="line" *ngFor="let b of x.bids">
+                  <span>{{vm.clubName(b.clubId)}}</span>
+                  <strong>{{vm.money(b.amount)}}</strong>
+                </div>
+              </details>
+              <button
+                class="ghost"
+                *ngIf="x.status==='open'&&x.seller!=='SELF'&&x.end>s.day"
+                (click)="vm.chooseWorldSlot(x.id)"
+              >Participer à l'enchère →</button>
+            </article>
+          </div>
+          <p *ngIf="!vm.worldSlots.length">Aucune annonce pour cette discipline. Vous pouvez toutefois contacter directement les clubs ci-dessous.</p>
+          <div class="slot-offer" *ngIf="vm.selectedListing as x">
+            <h3>Enchère — {{vm.clubName(x.seller)}}</h3>
+            <ng-container *ngIf="x.status==='open'&&x.end>s.day">
+              <p>Minimum de la prochaine offre : {{vm.money(vm.minSlotBid(x),x.country)}}</p>
+              <label>Montant de l'offre<input type="number" [(ngModel)]="vm.worldSlotAmount" [min]="vm.minSlotBid(x)" step="10000"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.worldSlotAmount)}}</small></label>
+              <ng-container *ngIf="vm.slotFinancialReport(x.league,x.country,vm.worldSlotAmount,x.id) as f">
+                <ng-container *ngTemplateOutlet="financePreview; context: {$implicit:f}"></ng-container>
+              </ng-container>
+              <button
+                (click)="vm.worldAction('slot-bid',{id:x.id,amount:vm.worldSlotAmount})"
+                [disabled]="vm.busy||vm.worldSlotAmount<vm.minSlotBid(x)"
+              >Déposer l'offre</button>
+            </ng-container>
+            <p *ngIf="x.status!=='open'||x.end<=s.day">Cette enchère est clôturée : {{vm.slotStatus(x.status)}}.</p>
+          </div>
+        </section>
+        <section>
+          <small>02 / NÉGOCIATION CONFIDENTIELLE</small>
+          <h2>Contacter une organisation</h2>
+          <p>Une organisation n'a pas besoin d'avoir publié une annonce pour recevoir une approche. Sélectionnez une ligue partenaire, puis contactez sa direction. Les noms LEC documentés proviennent de la base historique ; les intentions et montants sont simulés.</p>
+          <div class="formgrid">
+            <label>Ligue partenaire<select [(ngModel)]="vm.slotLeague" (ngModelChange)="vm.loadSlotDirectory()" [disabled]="vm.busy">
+                <option value="">Sélectionner une ligue</option>
+                <option *ngFor="let l of vm.slotLeagues" [value]="l.id">{{l.name}} · {{l.region}}</option>
+              </select></label>
+            <label>Club à contacter<select [(ngModel)]="vm.slotClubId">
+                <option value="">Sélectionner un club</option>
+                <option *ngFor="let c of vm.slotDirectory" [value]="c.id" [disabled]="vm.isSelling(c.id)">{{c.name}}{{vm.isSelling(c.id)?' — cession en cours':''}}</option>
+              </select></label>
+          </div>
+          <label>Offre indicative (0 pour demander les conditions)<input type="number" [(ngModel)]="vm.privateAmount" min="0" step="100000"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.privateAmount)}}</small></label>
+          <ng-container *ngIf="vm.privateFinancialReport as f">
+            <ng-container *ngTemplateOutlet="financePreview; context: {$implicit:f}"></ng-container>
+          </ng-container>
+          <button (click)="vm.contactSlot()" [disabled]="vm.busy||!vm.slotClubId||vm.slotLeague===d.league">Contacter la direction</button>
+          <p class="muted">Réponse généralement sous deux jours simulés, dans vos messages et dans le dossier ci-dessous.</p>
+        </section>
+        <section>
+          <small>03 / MES DOSSIERS</small>
+          <h2>Négociations privées</h2>
+          <div class="line" *ngFor="let n of vm.slotDeals">
+            <span><b>{{vm.clubName(n.seller)}} · {{vm.worldLeague(n.league,n.game,n.country)}}</b><small>{{vm.slotStatus(n.status)}} · {{vm.localText(n.reply)}}</small></span>
+            <strong>{{n.offer?vm.money(n.offer):'Prise de contact'}}</strong>
+            <button class="ghost" (click)="vm.chooseDeal(n)">Ouvrir</button>
+          </div>
+          <p *ngIf="!vm.slotDeals.length">Aucune négociation pour cette équipe.</p>
+          <article class="slot-offer" *ngIf="vm.selectedDeal as n">
+            <small>DOSSIER {{n.id}} · {{vm.slotStatus(n.status)}}</small>
+            <h3>{{vm.clubName(n.seller)}} — {{vm.worldLeague(n.league,n.game,n.country)}}</h3>
+            <p>{{vm.localText(n.reply)}}</p>
+            <p>Votre proposition : {{vm.money(n.offer)}} · Expiration {{vm.dateLabel(n.expires)}}</p>
+            <ng-container *ngIf="n.status==='counter'">
+              <p>Prix demandé : {{vm.money(n.counter)}}</p>
+              <label>Nouvelle proposition<input type="number" [(ngModel)]="vm.counterAmount" min="1" step="100000"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.counterAmount)}}</small></label>
+              <ng-container *ngIf="vm.slotFinancialReport(n.league,n.country,vm.counterAmount) as f">
+                <ng-container *ngTemplateOutlet="financePreview; context: {$implicit:f}"></ng-container>
+              </ng-container>
+              <button
+                (click)="vm.worldAction('slot-counter',{id:n.id,amount:vm.counterAmount})"
+                [disabled]="vm.busy||vm.counterAmount<=0"
+              >Envoyer la contre-offre</button>
+            </ng-container>
+            <ng-container *ngIf="n.status==='accepted'">
+              <ng-container *ngIf="vm.slotFinancialReport(n.league,n.country,n.offer) as f">
+                <ng-container *ngTemplateOutlet="financePreview; context: {$implicit:f}"></ng-container>
+              </ng-container>
+            </ng-container>
+            <button *ngIf="n.status==='accepted'" (click)="vm.worldAction('slot-confirm',{id:n.id})" [disabled]="vm.busy">Confirmer l'accord de cession</button>
+            <button
+              class="ghost"
+              *ngIf="['pending','counter','accepted'].includes(n.status)"
+              (click)="vm.worldAction('slot-cancel',{id:n.id})"
+              [disabled]="vm.busy"
+            >Retirer l'approche</button>
+          </article>
+        </section>
+        <section>
+          <small>04 / MES ACTIFS</small>
+          <h2>Vendre la place de {{d.name}}</h2>
+          <p>La division conserve ses joueurs et retourne au circuit d'entrée si la transaction est validée.</p>
+          <label>Prix minimum<input type="number" [(ngModel)]="vm.saleAsk"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.saleAsk)}}</small></label>
+          <button
+            (click)="vm.worldAction('slot-list',{amount:vm.saleAsk})"
+            [disabled]="vm.busy||vm.league(d).access!=='partner'||!vm.league(d).slotPrice"
+          >Mettre aux enchères</button>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='Tactiques & relations'">
+        <section>
+          <small>PLAN DE JEU</small>
+          <h2>Composition et stratégie</h2>
+          <label>Philosophie tactique<select [(ngModel)]="vm.worldStyle">
+              <option *ngFor="let st of vm.worldStyles" [value]="st">{{st}}</option>
+            </select></label>
+          <p>Choisissez {{vm.teamSize(d)}} titulaires ou aucun pour la composition automatique. Les quotas, visas et âges sont vérifiés en match.</p>
+          <div class="line" *ngFor="let p of vm.firstTeamRoster">
+            <label class="inline-check"><input
+                type="checkbox"
+                [ngModel]="vm.worldLineup.includes(p.id)"
+                (ngModelChange)="vm.toggleStarter(p.id,$event)"
+              > {{p.name}} · {{p.role}} · {{p.rating}}/100</label>
+            <span>{{p.morale}} moral</span>
+            <button class="ghost" (click)="vm.worldAction('leader',{id:p.id})" [disabled]="vm.busy">{{s.world?.leaders?.[d.id]===p.id?'Capitaine':'Nommer capitaine'}}</button>
+          </div>
+          <button (click)="vm.worldAction('tactics',{style:vm.worldStyle,lineup:vm.worldLineup})" [disabled]="vm.busy">Enregistrer</button>
+        </section>
+        <section>
+          <h2>Relations internes</h2>
+          <div class="line" *ngFor="let r of vm.worldRelations">
+            <span>{{vm.player(r.a)?.name}} / {{vm.player(r.b)?.name}} · {{r.kind}}</span>
+            <strong>{{r.score}}/100</strong>
+          </div>
+          <div class="formgrid">
+            <label>Premier joueur<select [(ngModel)]="vm.worldFirst">
+                <option *ngFor="let p of vm.wr" [value]="p.id">{{p.name}}</option>
+              </select></label>
+            <label>Second joueur<select [(ngModel)]="vm.worldSecond">
+                <option *ngFor="let p of vm.wr" [value]="p.id">{{p.name}}</option>
+              </select></label>
+          </div>
+          <button
+            (click)="vm.worldAction('mediate',{id:vm.worldFirst,otherId:vm.worldSecond})"
+            [disabled]="vm.busy||!vm.worldFirst||!vm.worldSecond||vm.worldFirst===vm.worldSecond"
+          >Organiser une médiation</button>
+        </section>
+        <section>
+          <h2>Demandes de départ</h2>
+          <div class="line" *ngFor="let r of vm.worldRequests">
+            <span><button class="text-link" (click)="vm.showProfileId(r.playerId)">{{vm.player(r.playerId)?.name}}</button> · {{vm.localText(r.reason)}}<small>{{r.status}}</small></span>
+            <ng-container *ngIf="r.status==='open'">
+              <button (click)="vm.worldAction('departure-response',{id:r.playerId,accept:true})" [disabled]="vm.busy">Autoriser le départ</button>
+              <button
+                class="ghost"
+                (click)="vm.worldAction('departure-response',{id:r.playerId,accept:false})"
+                [disabled]="vm.busy"
+              >Refuser</button>
+            </ng-container>
+          </div>
+        </section>
+      </ng-container>
+      <ng-container *ngIf="vm.tab==='International'">
+        <section>
+          <small>IMPLANTATION / COÛTS & ADMINISTRATION</small>
+          <h2>{{vm.countryName(d.country)}}</h2>
+          <div class="cards kpi">
+            <div class="stat">
+              <small>LANGUE PRINCIPALE</small>
+              <strong>{{vm.countryData.language}}</strong>
+            </div>
+            <div class="stat">
+              <small>COÛT DE LA VIE</small>
+              <strong>{{vm.countryData.cost}}×</strong>
+            </div>
+            <div class="stat">
+              <small>CHARGES EMPLOYEUR MODÈLE</small>
+              <strong>{{vm.countryData.employer*100 | number:'1.0-0'}} %</strong>
+            </div>
+            <div class="stat">
+              <small>IMPÔT SOCIÉTÉ MODÈLE</small>
+              <strong>{{vm.countryData.corporate*100 | number:'1.0-0'}} %</strong>
+            </div>
+          </div>
+          <p>Paramètres fictifs de simulation, non des taux fiscaux ou conditions légales vérifiés. Délai de dossier : {{vm.countryData.visaDays}} jours · coût {{vm.money(vm.countryData.visaCost,d.country||vm.currencyCountry)}}.</p>
+        </section>
+        <section>
+          <h2>Joueurs et autorisations de travail</h2>
+          <div class="line" *ngFor="let p of vm.wr">
+            <span><button class="text-link" (click)="vm.showProfile(p)">{{p.name}}</button> · {{vm.countryName(p.nationality)}}<small>Adaptation linguistique {{vm.lang(p)}}/100 · résidence {{p.residence}}</small><small *ngIf="vm.permit(p) as v">Dossier : {{v.status}} · J{{v.ready}} · expiration J{{v.until}}</small></span>
+            <strong>{{vm.visaOK(p)?'Éligible admin.':'Non éligible admin.'}}</strong>
+            <button
+              *ngIf="vm.visaNeeded(p)&&!vm.visaOK(p) && vm.permit(p)?.status!=='pending'"
+              (click)="vm.worldAction('visa-request',{id:p.id})"
+              [disabled]="vm.busy"
+            >Déposer un dossier</button>
+          </div>
+        </section>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,4 @@
+V2.1.7: 330/330 tests moteur et utilitaires, 11/11 contrôles statiques frontend.
+TypeScript moteur strict et contrôleur web avec stubs Angular : OK.
+Migration V2.1.2 réelle : OK, 3904 joueurs, stock, contrat, trésorerie, audience conservés.
+Npm EAI_AGAIN : build Angular/SCSS/NestJS et Docker non vérifiés.

@@ -1,0 +1,4 @@
+{"game":"7","day":181,"cash":9957000,"players":3472,"wins":4,"losses":15,"bytes":3601088}
+{"game":"7","day":361,"cash":9912500,"players":3472,"wins":5,"losses":34,"bytes":4857192}
+{"game":"7","day":366,"cash":9912500,"players":3693,"wins":5,"losses":35,"bytes":5062020}
+PASS 7 365 jours (5089 ms)

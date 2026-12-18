@@ -1,0 +1,20 @@
+{
+  "printWidth": 110,
+  "tabWidth": 2,
+  "useTabs": false,
+  "singleQuote": true,
+  "semi": true,
+  "trailingComma": "none",
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "strict",
+  "overrides": [
+    {
+      "files": ["*.ts", "*.js", "*.mjs", "*.cjs"],
+      "options": { "tabWidth": 4 }
+    },
+    {
+      "files": ["apps/web/src/app.html", "*.component.html"],
+      "options": { "parser": "angular" }
+    }
+  ]
+}

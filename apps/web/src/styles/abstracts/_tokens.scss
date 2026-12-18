@@ -1,0 +1,26 @@
+// SCSS compile-time tokens and runtime CSS variables for per-club palettes.
+$base: #090d19;
+$sidebar: #0c1120;
+$surface: #11182a;
+$border: #2a3752;
+$ink: #f3f6ff;
+$muted: #a4b2cc;
+$accent: #31d9ff;
+$radius: 12px;
+$focus: 3px;
+:root {
+  color-scheme: dark;
+  --ee-base: #{$base};
+  --ee-sidebar: #{$sidebar};
+  --ee-surface: #{$surface};
+  --ee-border: #{$border};
+  --ee-ink: #{$ink};
+  --ee-muted: #{$muted};
+  --ee-accent: #{$accent};
+  --ee-radius: #{$radius};
+  --ee-focus: #{$focus};
+  --ee-positive: #48d6a2;
+  --ee-negative: #ff7189;
+  --ee-warning: #ffba68;
+  --ee-shadow: 0 16px 42px #00000030;
+}

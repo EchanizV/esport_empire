@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: V2.1.3: collections limitées, personnalisées et persistance
+ok 1 - V2.1.3: collections limitées, personnalisées et persistance
+  ---
+  duration_ms: 302.897706
+  type: 'test'
+  ...
+# Subtest: V2.1.4: stock gratuit consommé une seule fois, remises et contreparties
+ok 2 - V2.1.4: stock gratuit consommé une seule fois, remises et contreparties
+  ---
+  duration_ms: 207.528952
+  type: 'test'
+  ...
+# Subtest: V2.1.4: royalties enregistrées au lot et demande totale plafonnée
+ok 3 - V2.1.4: royalties enregistrées au lot et demande totale plafonnée
+  ---
+  duration_ms: 396.519446
+  type: 'test'
+  ...
+# Subtest: V2.1.5: renouvellement sans écraser le contrat actif, objectifs négociables
+ok 4 - V2.1.5: renouvellement sans écraser le contrat actif, objectifs négociables
+  ---
+  duration_ms: 277.483509
+  type: 'test'
+  ...
+# Subtest: V2.1.6: financement ciblé, attente, signature et aucun double paiement
+ok 5 - V2.1.6: financement ciblé, attente, signature et aucun double paiement
+  ---
+  duration_ms: 265.074648
+  type: 'test'
+  ...
+# Subtest: V2.1.7: croissance sportive hebdomadaire, sans double comptage
+ok 6 - V2.1.7: croissance sportive hebdomadaire, sans double comptage
+  ---
+  duration_ms: 29.932654
+  type: 'test'
+  ...
+# Subtest: V2.1.7: appel d’offres ciblé par région et secteur
+ok 7 - V2.1.7: appel d’offres ciblé par région et secteur
+  ---
+  duration_ms: 119.656076
+  type: 'test'
+  ...
+# Subtest: Une édition vedette augmente la demande ; un prix excessif la réduit, même avec plusieurs lots
+ok 8 - Une édition vedette augmente la demande ; un prix excessif la réduit, même avec plusieurs lots
+  ---
+  duration_ms: 162.032795
+  type: 'test'
+  ...
+# Subtest: Une subvention non acceptée, expirée ou liée à une autre division ne finance pas une signature
+ok 9 - Une subvention non acceptée, expirée ou liée à une autre division ne finance pas une signature
+  ---
+  duration_ms: 174.321659
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2051.057881

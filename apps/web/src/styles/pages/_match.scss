@@ -1,0 +1,16 @@
+.replay-panel {
+  margin:1rem 0;
+  padding:1rem;
+  border:1px solid #43566d;
+  border-radius:12px;
+  background:#111b29
+}
+.replay-panel svg {
+  width:100%;
+  max-width:620px;
+  display:block;
+  margin:1rem auto
+}
+.replay-panel .line {
+  flex-wrap:wrap
+}

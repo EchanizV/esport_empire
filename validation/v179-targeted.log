@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: trois résidents et cinq postes : trois permis pendants, puis composition éligible après approbation
+ok 1 - trois résidents et cinq postes : trois permis pendants, puis composition éligible après approbation
+  ---
+  duration_ms: 103.14513
+  type: 'test'
+  ...
+# Subtest: composition manuelle obsolète : retour à la sélection réglementaire automatique
+ok 2 - composition manuelle obsolète : retour à la sélection réglementaire automatique
+  ---
+  duration_ms: 54.882604
+  type: 'test'
+  ...
+# Subtest: contrat expiré et quota : aucun contournement des règles
+ok 3 - contrat expiré et quota : aucun contournement des règles
+  ---
+  duration_ms: 52.166996
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : cinq titulaires étrangers peuvent scrim, quota officiel intact, composition périmée ignorée
+ok 4 - V1.7.8 : cinq titulaires étrangers peuvent scrim, quota officiel intact, composition périmée ignorée
+  ---
+  duration_ms: 158.79404
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : adversaires uniques, ligue active prioritaire, identifiants conservés
+ok 5 - V1.7.8 : adversaires uniques, ligue active prioritaire, identifiants conservés
+  ---
+  duration_ms: 67.258503
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : quatre joueurs actifs et réserve ne suffisent pas
+ok 6 - V1.7.8 : quatre joueurs actifs et réserve ne suffisent pas
+  ---
+  duration_ms: 66.645148
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : pas de faux conflit officiel avant le split
+ok 7 - V1.7.8 : pas de faux conflit officiel avant le split
+  ---
+  duration_ms: 50.132708
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 454.925912

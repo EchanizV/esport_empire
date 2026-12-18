@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Basic-Fit peut être signé avec un sponsor principal exclusif d’un autre secteur
+ok 1 - Basic-Fit peut être signé avec un sponsor principal exclusif d’un autre secteur
+  ---
+  duration_ms: 286.888743
+  type: 'test'
+  ...
+# Subtest: sponsor principal et maillot donnent des motifs distincts, pas une exclusivité sectorielle
+ok 2 - sponsor principal et maillot donnent des motifs distincts, pas une exclusivité sectorielle
+  ---
+  duration_ms: 208.168766
+  type: 'test'
+  ...
+# Subtest: exclusivité réelle : même secteur, dans les deux sens, et contrat non exclusif compatible
+ok 3 - exclusivité réelle : même secteur, dans les deux sens, et contrat non exclusif compatible
+  ---
+  duration_ms: 118.95663
+  type: 'test'
+  ...
+# Subtest: contrats expirés, annulés ou propositions ouvertes ne réservent pas le secteur
+ok 4 - contrats expirés, annulés ou propositions ouvertes ne réservent pas le secteur
+  ---
+  duration_ms: 188.244982
+  type: 'test'
+  ...
+# Subtest: une offre peut devenir incompatible avant la signature et doit expliquer le motif
+ok 5 - une offre peut devenir incompatible avant la signature et doit expliquer le motif
+  ---
+  duration_ms: 102.946358
+  type: 'test'
+  ...
+# Subtest: deux marques inconnues ne constituent pas un secteur commun
+ok 6 - deux marques inconnues ne constituent pas un secteur commun
+  ---
+  duration_ms: 42.092151
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1170.290796

@@ -1,0 +1,8 @@
+{"game":"0","day":181,"cash":9959000,"players":3589,"wins":8,"losses":11,"bytes":3769437}
+{"game":"0","day":361,"cash":9916500,"players":3589,"wins":13,"losses":26,"bytes":5389377}
+{"game":"0","day":541,"cash":9873000,"players":3810,"wins":16,"losses":43,"bytes":7227993}
+{"game":"0","day":721,"cash":9829500,"players":3810,"wins":19,"losses":59,"bytes":8901979}
+{"game":"0","day":901,"cash":9786000,"players":4031,"wins":22,"losses":76,"bytes":10654883}
+{"game":"0","day":1081,"cash":9741500,"players":4031,"wins":23,"losses":94,"bytes":12312653}
+{"game":"0","day":1096,"cash":9741500,"players":4252,"wins":23,"losses":94,"bytes":12548485}
+PASS 0 1095 jours (18148 ms)

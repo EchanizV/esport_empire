@@ -1,0 +1,8 @@
+V2.1.1 — validation finale
+315 tests TypeScript/Node réussis, 0 échec (v211-regression-final.log).
+9 contrôles statiques du frontend réussis (v211-release-ui.log).
+19 tests ciblés réussis (inclus dans les 315).
+Contrôle TypeScript strict du moteur réussi ; contrôleur Angular contrôlé avec déclarations de substitution, pas avec le compilateur de templates Angular.
+Migration depuis le moteur V2.1.0 : 3904 joueurs, trésorerie et contrat conservés, vivier clôturé nettoyé, les 427 identifiants de marque historiques conservés. Catalogue final : 473 marques.
+Un premier test historique attendait exactement 427 marques ; il a été actualisé pour les 473 marques. Le journal de la suite finale est celui qui fait foi.
+Schéma Prisma inchangé. Pas de compilation Angular/SCSS intégrale ni de lancement Docker ; dépendances non disponibles dans l'environnement de validation.

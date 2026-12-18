@@ -1,0 +1,6 @@
+V2.1.2 — 321/321 tests automatisés ; 10/10 contrôles statiques frontend.
+6 tests nouveaux ciblés : 6/6.
+TypeScript moteur et contrôleur web (déclarations Angular de substitution) : OK.
+Migration sérialisée V2.1.1 : voir v212-migration.log.
+Angular, SCSS et Docker complets : non vérifiés ; dépendances absentes.
+Les anciens contrats conservent leurs montants ; les anciens stocks ne sont pas recalculés.

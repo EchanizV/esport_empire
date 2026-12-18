@@ -1,0 +1,215 @@
+.app-shell {
+  --header-height:76px;
+}
+.app-shell header {
+  min-height:var(--header-height);
+  padding:12px 24px;
+  background:#0c1120;
+  border-color:var(--ee-border);
+  z-index:20;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  flex-shrink:0;
+}
+.brand-mark {
+  display:grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  border-radius:10px;
+  background:var(--accent);
+  color:#101625;
+  font-weight:900;
+  letter-spacing:-2px;
+  font-size:19px;
+}
+.brand-name {
+  display:block;
+  font-size:17px;
+  font-weight:850;
+  letter-spacing:1.6px;
+  line-height:1.2;
+}
+.brand-name b {
+  color:var(--accent);
+}
+.app-shell .brand small {
+  margin-top:5px;
+  letter-spacing:1.7px;
+}
+.header-info {
+  gap:8px;
+  justify-content:flex-end;
+}
+.header-info .header-date {
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  padding:0 10px;
+  white-space:nowrap;
+}
+.header-date b {
+  color:var(--ee-ink);
+  font-size:13px;
+}
+.header-info .cash-chip {
+  padding:8px 12px;
+  border:1px solid var(--ee-border);
+  background:#101e24;
+  border-radius:8px;
+  font-size:14px;
+}
+.appearance-select {
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:6px;
+  margin:0;
+  font-size:11px;
+}
+.appearance-select select {
+  padding:7px;
+  font-size:12px;
+  max-width:110px;
+}
+.app-shell .layout {
+  grid-template-columns:252px minmax(0,1fr);
+}
+.app-shell aside {
+  top:var(--header-height);
+  background:var(--ee-sidebar);
+  border-color:var(--ee-border);
+  max-height:calc(100vh - var(--header-height));
+  padding:20px 13px;
+}
+.app-shell aside .club-emblem {
+  width:48px;
+  height:48px;
+  margin:0 10px;
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--ee-border));
+}
+.app-shell aside button {
+  color:var(--ee-muted);
+  background:transparent;
+  border:0;
+  border-left:3px solid transparent;
+  padding:9px 10px;
+}
+.app-shell aside button:hover {
+  color:var(--ee-ink);
+  background:#1b283b;
+}
+.app-shell aside button.active {
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 13%,var(--ee-sidebar));
+  border-left-color:var(--accent);
+}
+.app-shell aside .nav-toggle {
+  color:#b5c3d9;
+  font-size:11px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+}
+.nav-icon {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:20px;
+  height:20px;
+  flex:none;
+}
+.nav-icon svg {
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.nav-search {
+  margin:12px 0;
+}
+.nav-search input {
+  width:100%;
+  padding:8px 10px;
+  font-size:12px;
+}
+.nav-empty {
+  padding:10px;
+  font-size:12px;
+}
+.app-shell main {
+  max-width:1660px;
+  padding:24px 30px 60px;
+  min-width:0;
+}
+.app-shell .page-hero {
+  background:linear-gradient(112deg,var(--ee-surface),var(--glow));
+  min-height:144px;
+  border-color:var(--ee-border);
+  border-radius:14px;
+  padding:23px 26px;
+}
+.page-hero h1 {
+  font-size:clamp(25px,3vw,38px);
+}
+.page-hero .eyebrow {
+  font-size:10px;
+}
+.page-hero .hero-art {
+  opacity:.72;
+}
+.app-shell .welcome {
+  max-width:1180px;
+  padding-top:42px;
+}
+.welcome-intro {
+  max-width:760px;
+  margin-bottom:22px;
+}
+.app-shell .welcome h1 {
+  font-size:clamp(40px,6vw,72px);
+  letter-spacing:-2.8px;
+  line-height:1.02;
+  margin:14px 0;
+}
+.welcome-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.welcome-grid .save-panel {
+  position:sticky;
+  top:calc(var(--header-height) + 18px);
+}
+.welcome-grid .career-setup {
+  min-width:0;
+}
+.welcome-grid .save-row {
+  grid-template-columns:minmax(0,1fr) auto auto;
+  gap:7px;
+}
+.save-name {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.save-name strong {
+  display:block;
+}
+.save-panel .save-row button {
+  padding:8px;
+  font-size:12px;
+}
+.release-label {
+  color:var(--ee-muted);
+  font-size:11px;
+}
+ee-navigation {
+  display:block;
+  min-width:0;
+}

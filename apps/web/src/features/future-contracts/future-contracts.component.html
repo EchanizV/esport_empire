@@ -1,0 +1,43 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Contrats futurs'">
+    <section class="command-head">
+      <div>
+        <small>PLANIFICATION DU MERCATO</small>
+        <h2>Accords pour les prochains splits</h2>
+        <p>Le club d’origine conserve le joueur jusqu’à la date de prise d’effet. Les frais sont réservés à la confirmation.</p>
+      </div>
+      <button class="ghost" (click)="vm.navigate('Mercato')">Chercher un joueur</button>
+    </section>
+    <section>
+      <div class="opportunity-card" *ngFor="let f of vm.futureDeals">
+        <div>
+          <span class="tag">{{vm.futureLabel(f.status)}}</span>
+          <h3><button class="text-link" (click)="vm.showProfileId(f.playerId)">{{vm.player(f.playerId)?.name||f.playerId}}</button> → {{vm.teamName(f.teamId)}}</h3>
+          <p>Arrivée le {{vm.dateLabel(f.start)}} · {{vm.money(f.offer.salary)}} / mois · {{f.offer.months}} mois</p>
+          <p>Indemnité {{vm.money(f.offer.fee)}} · prime {{vm.money(f.offer.signing)}} · réservé {{vm.money(f.reserved)}}</p>
+          <p>{{vm.localText(f.reply)}}</p>
+        </div>
+        <div>
+          <label class="inline-check" *ngIf="f.status==='accepted'"><input type="checkbox" [(ngModel)]="vm.overrideCoach"> Passer outre l’avis du coach</label>
+          <button
+            *ngIf="f.status==='accepted'"
+            (click)="vm.act('future-confirm',{offerId:f.id,overrideCoach:vm.overrideCoach})"
+            [disabled]="vm.busy"
+          >Confirmer l’accord</button>
+          <button
+            class="ghost"
+            *ngIf="f.status==='pending'||f.status==='accepted'||f.status==='counter'"
+            (click)="vm.act('future-cancel',{offerId:f.id})"
+            [disabled]="vm.busy"
+          >Retirer</button>
+          <button
+            class="ghost"
+            *ngIf="f.status==='counter'||f.status==='refused'"
+            (click)="vm.reopenFuture(f.playerId,f.teamId,f.start)"
+          >Renégocier</button>
+        </div>
+      </div>
+      <p *ngIf="!vm.futureDeals.length">Aucun contrat futur. Sélectionnez une date de début de split depuis une fiche de joueur.</p>
+    </section>
+  </ng-container>
+</ng-container>

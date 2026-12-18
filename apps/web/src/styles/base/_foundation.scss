@@ -1,0 +1,105 @@
+body {
+  background:var(--ee-base);
+  color:var(--ee-ink);
+  font-family:Inter, 'Segoe UI', system-ui, sans-serif;
+  font-size:14px;
+}
+.app-shell {
+  --base:var(--ee-base);
+  --surface:var(--ee-surface);
+  --border:var(--ee-border);
+  --muted:var(--ee-muted);
+  background:var(--ee-base);
+  color:var(--ee-ink);
+}
+.app-shell h1,.app-shell h2,.app-shell h3 {
+  font-family:'Space Grotesk',Inter,'Segoe UI',system-ui,sans-serif;
+}
+.app-shell h2 {
+  font-size:19px;
+  font-weight:700;
+  letter-spacing:-.35px;
+}
+.app-shell p {
+  color:var(--ee-muted);
+}
+.app-shell section {
+  background:var(--ee-surface);
+  border:1px solid var(--ee-border);
+  border-radius:var(--ee-radius);
+  box-shadow:0 6px 18px #00000014;
+}
+.app-shell button, .agency-chat button {
+  background:var(--accent,var(--ee-accent));
+  color:#111827;
+  border:1px solid transparent;
+  font-weight:650;
+  border-radius:8px;
+  min-height:36px;
+}
+.app-shell button.ghost,.agency-chat button.ghost {
+  background:#182238;
+  color:var(--ee-ink);
+  border:1px solid var(--ee-border);
+}
+.app-shell button.danger,.agency-chat button.danger {
+  background:#452332;
+  color:#fecdd3;
+  border-color:#793c4c;
+}
+.app-shell button.text-link,.agency-chat button.text-link {
+  background:transparent;
+  color:var(--accent,var(--ee-accent));
+  border:0;
+  text-align:left;
+  min-height:0;
+}
+.app-shell button.chosen,.app-shell button.ghost.chosen {
+  color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 12%,var(--ee-sidebar));
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--ee-border));
+}
+.app-shell input:not([type=checkbox]):not([type=range]):not([type=color]), .app-shell select, .agency-chat input,.agency-chat select {
+  min-width:0;
+  background:#090d19;
+  border:1px solid var(--ee-border);
+  border-radius:8px;
+  color:var(--ee-ink);
+}
+input[type=range],input[type=checkbox] {
+  accent-color:var(--accent,var(--ee-accent));
+}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible {
+  outline:var(--ee-focus) solid var(--accent,var(--ee-accent));
+  outline-offset:3px;
+}
+.app-shell .negative,.app-shell .error {
+  color:var(--ee-negative);
+}
+.app-shell .tag {
+  border-color:var(--ee-border);
+  background:#202d41;
+  color:#d5def0;
+  border-radius:6px;
+}
+.app-shell .line {
+  border-color:var(--ee-border);
+}
+.app-shell small {
+  color:var(--ee-muted);
+}
+.app-shell details>summary {
+  cursor:pointer;
+  padding:8px 0;
+  color:var(--accent,var(--ee-accent));
+}
+.app-shell button:disabled,.agency-chat button:disabled {
+  opacity:.48;
+  cursor:not-allowed;
+}
+.app-shell .error,.agency-chat .error {
+  border:1px solid #783d4b;
+  background:#391d29;
+  color:#fecdd3;
+  border-radius:8px;
+}

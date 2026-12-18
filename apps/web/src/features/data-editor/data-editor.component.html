@@ -1,0 +1,55 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Éditeur de données'">
+    <section>
+      <h2>Couverture des données réelles</h2>
+      <div class="formgrid">
+        <div>Joueurs réels <strong>{{vm.realCoverage.total}}</strong></div>
+        <div>Identités liées <strong>{{vm.realCoverage.linked}}</strong></div>
+        <div>Photos disponibles <strong>{{vm.realCoverage.photos}}</strong></div>
+        <div>Dates de naissance synchronisées <strong>{{vm.realCoverage.birthdays}}</strong></div>
+      </div>
+      <p>Les données manquantes ne sont pas inventées. Relancer la synchronisation PandaScore pour actualiser.</p>
+    </section>
+    <section>
+      <small>SANDBOX / PERSONNALISATION</small>
+      <h2>Éditeur de sauvegarde</h2>
+      <p>Les modifications concernent uniquement cette carrière. Les notes peuvent modifier l'équilibrage.</p>
+      <div class="formgrid">
+        <label>Type<select [(ngModel)]="vm.editType" (ngModelChange)="vm.editId=''">
+            <option value="player">Joueur</option>
+            <option value="coach">Coach</option>
+            <option value="club">Club</option>
+            <option value="circuit">Règles locales du circuit</option>
+          </select></label>
+        <label *ngIf="vm.editType!=='circuit'">Recherche<input [(ngModel)]="vm.editSearch"></label>
+        <label *ngIf="vm.editType!=='circuit'">Entité<select [ngModel]="vm.editId" (ngModelChange)="vm.chooseEdit($event)">
+            <option value="">Sélectionner</option>
+            <option *ngFor="let x of vm.editItems" [value]="x.id">{{x.name}}</option>
+          </select></label>
+        <label *ngIf="vm.editType==='circuit'">Équipe<select [ngModel]="vm.editTeam" (ngModelChange)="vm.setEditTeam($event)">
+            <option *ngFor="let d of s.divisions" [value]="d.id">{{d.name}}</option>
+          </select></label>
+        <label>Nom<input [(ngModel)]="vm.editName"></label>
+        <label *ngIf="vm.editType==='player'">Nom et prénom (facultatif)<input [(ngModel)]="vm.editFullName" maxlength="120"></label>
+        <label *ngIf="vm.editType==='circuit'">Âge minimum<input type="number" [(ngModel)]="vm.editAge"></label>
+        <label *ngIf="vm.editType==='circuit'">Titulaires locaux minimum<input type="number" [(ngModel)]="vm.editMinLocal"></label>
+        <label *ngIf="vm.editType==='player'">Niveau<input type="number" [(ngModel)]="vm.editRating"></label>
+        <label *ngIf="vm.editType==='player'">Potentiel<input type="number" [(ngModel)]="vm.editPotential"></label>
+        <label *ngIf="vm.editType==='club'">Réputation<input type="number" min="0" max="100" [(ngModel)]="vm.editReputation"></label>
+        <label *ngIf="vm.editType==='club'">Trésorerie simulée (EUR)<input type="number" min="0" max="100000000" [(ngModel)]="vm.editCash"></label>
+        <label *ngIf="vm.editType==='club'">Stratégie du club<select [(ngModel)]="vm.editStrategy">
+            <option value="formation">Formation</option>
+            <option value="performance">Performance</option>
+            <option value="rentabilité">Rentabilité</option>
+          </select></label>
+        <label *ngIf="vm.editType==='coach'">Tactique<input type="number" [(ngModel)]="vm.editTactics"></label>
+        <label *ngIf="vm.editType==='coach'">Formation<input type="number" [(ngModel)]="vm.editDevelopment"></label>
+        <label *ngIf="vm.editType==='coach'">Management<input type="number" [(ngModel)]="vm.editManagement"></label>
+      </div>
+      <button
+        (click)="vm.saveEdit()"
+        [disabled]="vm.busy||!vm.editName||(!vm.editId&&vm.editType!=='circuit')||(vm.editType==='circuit'&&!vm.editTeam)"
+      >Appliquer</button>
+    </section>
+  </ng-container>
+</ng-container>

@@ -1,0 +1,8 @@
+V2.0.3 — League Database
+Strict TypeScript compilation of engine and imported UI utilities/tests: passed.
+303/303 automated tests (297 previous + 6 dedicated catalogue tests) on final sources: passed.
+6/6 static release UI checks: passed.
+44,514 generated fictional names checked across 4,451 league definitions: no duplicates in the tested catalogue.
+Actual V2.0.2 engine save migration: 3,536 pre-existing player records and all 21 pre-existing club IDs preserved; 83 clubs after catalogue enrichment. Cash and standings preserved.
+No change to the Prisma schema.
+Angular/NestJS full compilation, Docker and live PandaScore sync: not run; npm registry DNS resolution unavailable, Docker unavailable.

@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: Community Manager au siège : publie chaque jour, même sur plusieurs jours avancés
+ok 1 - Community Manager au siège : publie chaque jour, même sur plusieurs jours avancés
+  ---
+  duration_ms: 323.576345
+  type: 'test'
+  ...
+# Subtest: pause, reprise et sauvegarde des réglages
+ok 2 - pause, reprise et sauvegarde des réglages
+  ---
+  duration_ms: 288.340667
+  type: 'test'
+  ...
+# Subtest: aucun manager ou contrat expiré : aucune publication automatique
+ok 3 - aucun manager ou contrat expiré : aucune publication automatique
+  ---
+  duration_ms: 176.654737
+  type: 'test'
+  ...
+# Subtest: la compétence et la stratégie améliorent la portée sans créer de revenu direct
+ok 4 - la compétence et la stratégie améliorent la portée sans créer de revenu direct
+  ---
+  duration_ms: 200.334868
+  type: 'test'
+  ...
+# Subtest: publication groupée : 10 plateformes et compteurs financiers actualisés, sans spam
+ok 5 - publication groupée : 10 plateformes et compteurs financiers actualisés, sans spam
+  ---
+  duration_ms: 219.571759
+  type: 'test'
+  ...
+# Subtest: ancienne sauvegarde : une plateforme déjà publiée est ignorée puis toutes sont disponibles le lendemain
+ok 6 - ancienne sauvegarde : une plateforme déjà publiée est ignorée puis toutes sont disponibles le lendemain
+  ---
+  duration_ms: 329.213142
+  type: 'test'
+  ...
+# Subtest: publication groupée : division inconnue refusée sans modification
+ok 7 - publication groupée : division inconnue refusée sans modification
+  ---
+  duration_ms: 65.892857
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1112.131294

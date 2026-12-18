@@ -1,0 +1,1396 @@
+TAP version 13
+# Subtest: UI : couleurs de club validées et lisibles
+ok 1 - UI : couleurs de club validées et lisibles
+  ---
+  duration_ms: 1.137953
+  type: 'test'
+  ...
+# Subtest: UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+ok 2 - UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+  ---
+  duration_ms: 0.901204
+  type: 'test'
+  ...
+# Subtest: catalogue : 32 disciplines actives, 71 identifiants historiques
+ok 3 - catalogue : 32 disciplines actives, 71 identifiants historiques
+  ---
+  duration_ms: 2.005544
+  type: 'test'
+  ...
+# Subtest: recrutement et sauvegarde immuable
+ok 4 - recrutement et sauvegarde immuable
+  ---
+  duration_ms: 93.652526
+  type: 'test'
+  ...
+# Subtest: refus si trésorerie insuffisante
+ok 5 - refus si trésorerie insuffisante
+  ---
+  duration_ms: 68.016374
+  type: 'test'
+  ...
+# Subtest: simulation déterministe
+ok 6 - simulation déterministe
+  ---
+  duration_ms: 699.697679
+  type: 'test'
+  ...
+# Subtest: reprise avec effectif
+ok 7 - reprise avec effectif
+  ---
+  duration_ms: 34.866236
+  type: 'test'
+  ...
+# Subtest: expansion et infrastructure
+ok 8 - expansion et infrastructure
+  ---
+  duration_ms: 105.665748
+  type: 'test'
+  ...
+# Subtest: France : entrée amateur, accès LEC fermé, Nexus League
+ok 9 - France : entrée amateur, accès LEC fermé, Nexus League
+  ---
+  duration_ms: 50.138398
+  type: 'test'
+  ...
+# Subtest: slot LEC avec financement et réputation
+ok 10 - slot LEC avec financement et réputation
+  ---
+  duration_ms: 50.588171
+  type: 'test'
+  ...
+# Subtest: implantation Corée et circuits spécifiques
+ok 11 - implantation Corée et circuits spécifiques
+  ---
+  duration_ms: 25.087633
+  type: 'test'
+  ...
+# Subtest: quota LoL sur la composition, pas sur les contrats
+ok 12 - quota LoL sur la composition, pas sur les contrats
+  ---
+  duration_ms: 23.76442
+  type: 'test'
+  ...
+# Subtest: résidence : 2 ans insuffisants en mode strict, mode simplifié possible
+ok 13 - résidence : 2 ans insuffisants en mode strict, mode simplifié possible
+  ---
+  duration_ms: 92.149535
+  type: 'test'
+  ...
+# Subtest: star coréenne refuse amateur européen mais accepte un projet LEC fort
+ok 14 - star coréenne refuse amateur européen mais accepte un projet LEC fort
+  ---
+  duration_ms: 41.602711
+  type: 'test'
+  ...
+# Subtest: promotion depuis un circuit amateur, classement et historique
+ok 15 - promotion depuis un circuit amateur, classement et historique
+  ---
+  duration_ms: 78.251081
+  type: 'test'
+  ...
+# Subtest: migration ancienne sauvegarde conserve finances, effectif et résultats
+ok 16 - migration ancienne sauvegarde conserve finances, effectif et résultats
+  ---
+  duration_ms: 105.283826
+  type: 'test'
+  ...
+# Subtest: catalogue des ligues sans références orphelines
+ok 17 - catalogue des ligues sans références orphelines
+  ---
+  duration_ms: 2.806433
+  type: 'test'
+  ...
+# Subtest: circuits supplémentaires par pays
+ok 18 - circuits supplémentaires par pays
+  ---
+  duration_ms: 0.239699
+  type: 'test'
+  ...
+# Subtest: tous les jeux ont un ladder, des rôles et des pseudos distincts
+ok 19 - tous les jeux ont un ladder, des rôles et des pseudos distincts
+  ---
+  duration_ms: 30.981398
+  type: 'test'
+  ...
+# Subtest: plusieurs équipes même jeu, ligue unique, séparation des rosters et entraînements
+ok 20 - plusieurs équipes même jeu, ligue unique, séparation des rosters et entraînements
+  ---
+  duration_ms: 112.499712
+  type: 'test'
+  ...
+# Subtest: signature pour équipe précise et réaffectation sans double inscription
+ok 21 - signature pour équipe précise et réaffectation sans double inscription
+  ---
+  duration_ms: 122.055133
+  type: 'test'
+  ...
+# Subtest: scouting exige un scout, coût et rapport différé avec incertitude
+ok 22 - scouting exige un scout, coût et rapport différé avec incertitude
+  ---
+  duration_ms: 235.41277
+  type: 'test'
+  ...
+# Subtest: shortlist persistante et classement évolutif
+ok 23 - shortlist persistante et classement évolutif
+  ---
+  duration_ms: 172.435098
+  type: 'test'
+  ...
+# Subtest: âge minimum refuse une signature trop jeune et anniversaire indépendant
+ok 24 - âge minimum refuse une signature trop jeune et anniversaire indépendant
+  ---
+  duration_ms: 57.507765
+  type: 'test'
+  ...
+# Subtest: pyramide générique conserve ID de ligue ancien et promotion
+ok 25 - pyramide générique conserve ID de ligue ancien et promotion
+  ---
+  duration_ms: 72.487198
+  type: 'test'
+  ...
+# Subtest: nouvelle génération annuelle : profils jeunes, identifiants uniques
+ok 26 - nouvelle génération annuelle : profils jeunes, identifiants uniques
+  ---
+  duration_ms: 59.657865
+  type: 'test'
+  ...
+# Subtest: migration V0.2 conserve contrats et ajoute des talents sans duplication
+ok 27 - migration V0.2 conserve contrats et ajoute des talents sans duplication
+  ---
+  duration_ms: 117.489416
+  type: 'test'
+  ...
+# Subtest: scouting mondial avant implantation, rapport valable pour toute organisation
+ok 28 - scouting mondial avant implantation, rapport valable pour toute organisation
+  ---
+  duration_ms: 133.307055
+  type: 'test'
+  ...
+# Subtest: détection : candidatures différées, libres, âge et résidence respectés
+ok 29 - détection : candidatures différées, libres, âge et résidence respectés
+  ---
+  duration_ms: 175.175167
+  type: 'test'
+  ...
+# Subtest: tryout exige coach, coût, rapport différé et historique des sessions
+ok 30 - tryout exige coach, coût, rapport différé et historique des sessions
+  ---
+  duration_ms: 184.382034
+  type: 'test'
+  ...
+# Subtest: discussion persistante, relation influence l’offre, pas de répétition quotidienne
+ok 31 - discussion persistante, relation influence l’offre, pas de répétition quotidienne
+  ---
+  duration_ms: 70.06428
+  type: 'test'
+  ...
+# Subtest: offre différée : accord puis confirmation, sans transfert prématuré
+ok 32 - offre différée : accord puis confirmation, sans transfert prématuré
+  ---
+  duration_ms: 158.085663
+  type: 'test'
+  ...
+# Subtest: contre-offre club et expiration
+ok 33 - contre-offre club et expiration
+  ---
+  duration_ms: 183.488137
+  type: 'test'
+  ...
+# Subtest: réunion joueur-joueur-coach limitée à la même équipe
+ok 34 - réunion joueur-joueur-coach limitée à la même équipe
+  ---
+  duration_ms: 106.694738
+  type: 'test'
+  ...
+# Subtest: migration V0.3 initialise uniquement les données recrutement
+ok 35 - migration V0.3 initialise uniquement les données recrutement
+  ---
+  duration_ms: 54.633821
+  type: 'test'
+  ...
+# Subtest: détection et tryout sur une discipline individuelle
+ok 36 - détection et tryout sur une discipline individuelle
+  ---
+  duration_ms: 139.789302
+  type: 'test'
+  ...
+# Subtest: essai sous contrat exige permission et coach indisponible sur un autre essai
+ok 37 - essai sous contrat exige permission et coach indisponible sur un autre essai
+  ---
+  duration_ms: 136.703811
+  type: 'test'
+  ...
+# Subtest: propriété LoL : LEC + LCK interdit, LCK CL possible via affiliation explicite
+ok 38 - propriété LoL : LEC + LCK interdit, LCK CL possible via affiliation explicite
+  ---
+  duration_ms: 176.356756
+  type: 'test'
+  ...
+# Subtest: coach : besoins, avis sans révéler le niveau caché, validation et override
+ok 39 - coach : besoins, avis sans révéler le niveau caché, validation et override
+  ---
+  duration_ms: 170.485894
+  type: 'test'
+  ...
+# Subtest: budget équipe : plafond salaire, dépenses, reset mensuel
+ok 40 - budget équipe : plafond salaire, dépenses, reset mensuel
+  ---
+  duration_ms: 461.928769
+  type: 'test'
+  ...
+# Subtest: scrims : clubs régionaux, coach, date, refus de doublon et résultat privé
+ok 41 - scrims : clubs régionaux, coach, date, refus de doublon et résultat privé
+  ---
+  duration_ms: 169.695649
+  type: 'test'
+  ...
+# Subtest: déménagement préserve contrat et résidence, annule les activités et archive
+ok 42 - déménagement préserve contrat et résidence, annule les activités et archive
+  ---
+  duration_ms: 57.989042
+  type: 'test'
+  ...
+# Subtest: fermeture avec indemnités, pas de réutilisation ID et réouverture après zéro équipe
+ok 43 - fermeture avec indemnités, pas de réutilisation ID et réouverture après zéro équipe
+  ---
+  duration_ms: 99.740171
+  type: 'test'
+  ...
+# Subtest: migration V0.4 : budgets non limitatifs sans perte des données
+ok 44 - migration V0.4 : budgets non limitatifs sans perte des données
+  ---
+  duration_ms: 59.7353
+  type: 'test'
+  ...
+# Subtest: scrim joué : coût, trois manches, préparation et classement officiel inchangé
+ok 45 - scrim joué : coût, trois manches, préparation et classement officiel inchangé
+  ---
+  duration_ms: 92.469865
+  type: 'test'
+  ...
+# Subtest: V0.6 : adversaires persistants et rosters complets dans la ligue active
+ok 46 - V0.6 : adversaires persistants et rosters complets dans la ligue active
+  ---
+  duration_ms: 104.386885
+  type: 'test'
+  ...
+# Subtest: V0.6 : coach libre, contrat, salaire, indemnité et départ
+ok 47 - V0.6 : coach libre, contrat, salaire, indemnité et départ
+  ---
+  duration_ms: 69.863929
+  type: 'test'
+  ...
+# Subtest: V0.6 : offre interclub différée, commission et crédit vendeur
+ok 48 - V0.6 : offre interclub différée, commission et crédit vendeur
+  ---
+  duration_ms: 110.279537
+  type: 'test'
+  ...
+# Subtest: V0.6 : enchère slot avec validation et paiement au vendeur
+ok 49 - V0.6 : enchère slot avec validation et paiement au vendeur
+  ---
+  duration_ms: 89.971371
+  type: 'test'
+  ...
+# Subtest: V0.6 : visa après signature étrangère bloque la sélection tant que non approuvé
+ok 50 - V0.6 : visa après signature étrangère bloque la sélection tant que non approuvé
+  ---
+  duration_ms: 61.502339
+  type: 'test'
+  ...
+# Subtest: V0.6 : composition manuelle et capitaine persistants
+ok 51 - V0.6 : composition manuelle et capitaine persistants
+  ---
+  duration_ms: 124.019729
+  type: 'test'
+  ...
+# Subtest: V0.6 : relations, demande de départ et réponse
+ok 52 - V0.6 : relations, demande de départ et réponse
+  ---
+  duration_ms: 125.114172
+  type: 'test'
+  ...
+# Subtest: V0.6 : rapports individuels de scrim et statistiques adaptées au MOBA
+ok 53 - V0.6 : rapports individuels de scrim et statistiques adaptées au MOBA
+  ---
+  duration_ms: 112.941746
+  type: 'test'
+  ...
+# Subtest: V0.6 : migration du monde préserve les anciens joueurs et finances
+ok 54 - V0.6 : migration du monde préserve les anciens joueurs et finances
+  ---
+  duration_ms: 101.461225
+  type: 'test'
+  ...
+# Subtest: V0.7 : round robin sans adversaires dupliqués
+ok 55 - V0.7 : round robin sans adversaires dupliqués
+  ---
+  duration_ms: 0.384942
+  type: 'test'
+  ...
+# Subtest: V0.7 : rencontre programmée, résultats persistants et classement
+ok 56 - V0.7 : rencontre programmée, résultats persistants et classement
+  ---
+  duration_ms: 113.290863
+  type: 'test'
+  ...
+# Subtest: V0.7 : boîte de réception et lecture persistante
+ok 57 - V0.7 : boîte de réception et lecture persistante
+  ---
+  duration_ms: 49.91185
+  type: 'test'
+  ...
+# Subtest: V0.7 : édition isolée, bornes et règles personnalisées
+ok 58 - V0.7 : édition isolée, bornes et règles personnalisées
+  ---
+  duration_ms: 102.458492
+  type: 'test'
+  ...
+# Subtest: V0.7 : entraînement et spécialité affectée au joueur
+ok 59 - V0.7 : entraînement et spécialité affectée au joueur
+  ---
+  duration_ms: 182.390727
+  type: 'test'
+  ...
+# Subtest: V0.7 : migration sans effacer les contrats ou la trésorerie
+ok 60 - V0.7 : migration sans effacer les contrats ou la trésorerie
+  ---
+  duration_ms: 52.259477
+  type: 'test'
+  ...
+# Subtest: V0.7 : qualification internationale et résultats séparés des ligues
+ok 61 - V0.7 : qualification internationale et résultats séparés des ligues
+  ---
+  duration_ms: 86.705726
+  type: 'test'
+  ...
+# Subtest: V0.8 : statuts financiers imposent capital et popularité, sans saisie libre
+ok 62 - V0.8 : statuts financiers imposent capital et popularité, sans saisie libre
+  ---
+  duration_ms: 43.353986
+  type: 'test'
+  ...
+# Subtest: V0.8 : reprise réelle KC inclut trois rosters LoL, Rocket League et Valorant, sans doublons LEC
+ok 63 - V0.8 : reprise réelle KC inclut trois rosters LoL, Rocket League et Valorant, sans doublons LEC
+  ---
+  duration_ms: 41.307924
+  type: 'test'
+  ...
+# Subtest: V0.8 : qualification ouverte avec roster éligible, frais, résultat persistant et accès sans achat
+ok 64 - V0.8 : qualification ouverte avec roster éligible, frais, résultat persistant et accès sans achat
+  ---
+  duration_ms: 283.272336
+  type: 'test'
+  ...
+# Subtest: V0.8 : accord futur signé, frais réservés, joueur absent avant le split et arrivée au jour prévu
+ok 65 - V0.8 : accord futur signé, frais réservés, joueur absent avant le split et arrivée au jour prévu
+  ---
+  duration_ms: 1086.585151
+  type: 'test'
+  ...
+# Subtest: V0.8 : prospection de slots hors disciplines actives et délai anti-spam
+ok 66 - V0.8 : prospection de slots hors disciplines actives et délai anti-spam
+  ---
+  duration_ms: 76.368611
+  type: 'test'
+  ...
+# Subtest: V0.8 : fermeture annule un accord futur et rembourse la réservation
+ok 67 - V0.8 : fermeture annule un accord futur et rembourse la réservation
+  ---
+  duration_ms: 159.216397
+  type: 'test'
+  ...
+# Subtest: V0.9 : catalogue réduit, pas de joueurs retirés dans une nouvelle carrière
+ok 68 - V0.9 : catalogue réduit, pas de joueurs retirés dans une nouvelle carrière
+  ---
+  duration_ms: 72.192718
+  type: 'test'
+  ...
+# Subtest: V0.9 : une division historique reste jouable sans ouvrir de nouvelle division retirée
+ok 69 - V0.9 : une division historique reste jouable sans ouvrir de nouvelle division retirée
+  ---
+  duration_ms: 96.299923
+  type: 'test'
+  ...
+# Subtest: V0.9.1 : NHL actif, Chess retiré, identifiants historiques inchangés
+ok 70 - V0.9.1 : NHL actif, Chess retiré, identifiants historiques inchangés
+  ---
+  duration_ms: 58.739376
+  type: 'test'
+  ...
+# Subtest: V0.9.1 : migration ajoute NHL et garde une division Chess historique
+ok 71 - V0.9.1 : migration ajoute NHL et garde une division Chess historique
+  ---
+  duration_ms: 64.368826
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : les noms générés sont courts et les anciens noms sont migrés sans changer les IDs
+ok 72 - V0.9.2 : les noms générés sont courts et les anciens noms sont migrés sans changer les IDs
+  ---
+  duration_ms: 57.366162
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : messages ouvrables avec modèles éditables, annonce structurée et lien exact
+ok 73 - V0.9.2 : messages ouvrables avec modèles éditables, annonce structurée et lien exact
+  ---
+  duration_ms: 85.308843
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : annuaire LEC et approche confidentielle, contre-offre et cession effective
+ok 74 - V0.9.2 : annuaire LEC et approche confidentielle, contre-offre et cession effective
+  ---
+  duration_ms: 298.755438
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : enchères publiques, montant croissant et échéance indépendante de la validation
+ok 75 - V0.9.2 : enchères publiques, montant croissant et échéance indépendante de la validation
+  ---
+  duration_ms: 217.934362
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : pas de contact privé si une cession publique est déjà ouverte
+ok 76 - V0.9.2 : pas de contact privé si une cession publique est déjà ouverte
+  ---
+  duration_ms: 50.10903
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : les anciens clubs LEC générés sont identifiés dans l’annuaire sans perdre leurs joueurs
+ok 77 - V0.9.2 : les anciens clubs LEC générés sont identifiés dans l’annuaire sans perdre leurs joueurs
+  ---
+  duration_ms: 55.949125
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : les anciens détenteurs sortent du calendrier après acquisition d’un slot
+ok 78 - V0.9.2 : les anciens détenteurs sortent du calendrier après acquisition d’un slot
+  ---
+  duration_ms: 92.158626
+  type: 'test'
+  ...
+# Subtest: V0.9.2 : refus d’une offre privée insuffisante et aucune sortie de trésorerie
+ok 79 - V0.9.2 : refus d’une offre privée insuffisante et aucune sortie de trésorerie
+  ---
+  duration_ms: 87.203915
+  type: 'test'
+  ...
+# Subtest: V0.9.3 : rédaction variée et stable pour chaque message
+ok 80 - V0.9.3 : rédaction variée et stable pour chaque message
+  ---
+  duration_ms: 0.654224
+  type: 'test'
+  ...
+# Subtest: V0.9.3 : propriétaire protégé, salarié évalué et licencié après deux bilans défavorables
+ok 81 - V0.9.3 : propriétaire protégé, salarié évalué et licencié après deux bilans défavorables
+  ---
+  duration_ms: 113.834833
+  type: 'test'
+  ...
+# Subtest: V0.9.3 : bilan et réputation conditionnent l’intérêt des clubs, réponse différée et changement de projet
+ok 82 - V0.9.3 : bilan et réputation conditionnent l’intérêt des clubs, réponse différée et changement de projet
+  ---
+  duration_ms: 392.755037
+  type: 'test'
+  ...
+# Subtest: V0.9.3 : migration initialise la carrière personnelle sans modifier les contrats
+ok 83 - V0.9.3 : migration initialise la carrière personnelle sans modifier les contrats
+  ---
+  duration_ms: 70.973405
+  type: 'test'
+  ...
+# Subtest: V0.9.4 : création indépendante des droits de propriété et financement du projet
+ok 84 - V0.9.4 : création indépendante des droits de propriété et financement du projet
+  ---
+  duration_ms: 151.501604
+  type: 'test'
+  ...
+# Subtest: V0.9.4 : un créateur salarié peut perdre son projet et poursuivre sa carrière
+ok 85 - V0.9.4 : un créateur salarié peut perdre son projet et poursuivre sa carrière
+  ---
+  duration_ms: 24.773814
+  type: 'test'
+  ...
+# Subtest: staff : recrutement nominatif, rémunération, contrat et poste unique par équipe
+ok 86 - staff : recrutement nominatif, rémunération, contrat et poste unique par équipe
+  ---
+  duration_ms: 80.193624
+  type: 'test'
+  ...
+# Subtest: staff : plafonds budgétaires, candidatures invalides et refus salarial
+ok 87 - staff : plafonds budgétaires, candidatures invalides et refus salarial
+  ---
+  duration_ms: 124.218778
+  type: 'test'
+  ...
+# Subtest: staff : scout spécialisé, mission affectée, rapport différé
+ok 88 - staff : scout spécialisé, mission affectée, rapport différé
+  ---
+  duration_ms: 167.514131
+  type: 'test'
+  ...
+# Subtest: staff : renouvellement, indemnité et départ sans perte de sauvegarde
+ok 89 - staff : renouvellement, indemnité et départ sans perte de sauvegarde
+  ---
+  duration_ms: 127.914525
+  type: 'test'
+  ...
+# Subtest: staff : échéance du contrat et migration des anciens scouts
+ok 90 - staff : échéance du contrat et migration des anciens scouts
+  ---
+  duration_ms: 149.19627
+  type: 'test'
+  ...
+# Subtest: staff : siège commercial et isolation des compétences entre divisions
+ok 91 - staff : siège commercial et isolation des compétences entre divisions
+  ---
+  duration_ms: 113.200857
+  type: 'test'
+  ...
+# Subtest: finance : directeur financier au siège uniquement, contrat et charges
+ok 92 - finance : directeur financier au siège uniquement, contrat et charges
+  ---
+  duration_ms: 189.957048
+  type: 'test'
+  ...
+# Subtest: finance : sans directeur financier, achat risqué possible mais découvert interdit
+ok 93 - finance : sans directeur financier, achat risqué possible mais découvert interdit
+  ---
+  duration_ms: 79.835042
+  type: 'test'
+  ...
+# Subtest: finance : veto atomique sur slot non soutenable et validation avec réserve suffisante
+ok 94 - finance : veto atomique sur slot non soutenable et validation avec réserve suffisante
+  ---
+  duration_ms: 155.383963
+  type: 'test'
+  ...
+# Subtest: finance : enchères et contre-offres privées soumises au contrôle des charges
+ok 95 - finance : enchères et contre-offres privées soumises au contrôle des charges
+  ---
+  duration_ms: 229.754694
+  type: 'test'
+  ...
+# Subtest: finance : nouvelle validation à la clôture, notification et absence de paiement si refus
+ok 96 - finance : nouvelle validation à la clôture, notification et absence de paiement si refus
+  ---
+  duration_ms: 117.317677
+  type: 'test'
+  ...
+# Subtest: finance : investissements matériels et masse salariale, sans anticiper les gains sportifs
+ok 97 - finance : investissements matériels et masse salariale, sans anticiper les gains sportifs
+  ---
+  duration_ms: 150.859955
+  type: 'test'
+  ...
+# Subtest: finance : engagements futurs pris en compte, sans compter deux fois la réservation payée
+ok 98 - finance : engagements futurs pris en compte, sans compter deux fois la réservation payée
+  ---
+  duration_ms: 51.863312
+  type: 'test'
+  ...
+# Subtest: finance : expiration du mandat du directeur financier supprime son veto
+ok 99 - finance : expiration du mandat du directeur financier supprime son veto
+  ---
+  duration_ms: 148.647314
+  type: 'test'
+  ...
+# Subtest: levée de fonds propriétaire : réponse différée, dilution et encaissement unique
+ok 100 - levée de fonds propriétaire : réponse différée, dilution et encaissement unique
+  ---
+  duration_ms: 219.895429
+  type: 'test'
+  ...
+# Subtest: dirigeant salarié : demande au conseil sans dilution ni revenus récurrents
+ok 101 - dirigeant salarié : demande au conseil sans dilution ni revenus récurrents
+  ---
+  duration_ms: 139.321813
+  type: 'test'
+  ...
+# Subtest: conseil refuse un dirigeant qui a perdu sa confiance
+ok 102 - conseil refuse un dirigeant qui a perdu sa confiance
+  ---
+  duration_ms: 145.889904
+  type: 'test'
+  ...
+# Subtest: perte de majorité rend le propriétaire révocable
+ok 103 - perte de majorité rend le propriétaire révocable
+  ---
+  duration_ms: 145.000612
+  type: 'test'
+  ...
+# Subtest: migration financement : aucune création de trésorerie ni de revenus
+ok 104 - migration financement : aucune création de trésorerie ni de revenus
+  ---
+  duration_ms: 51.460795
+  type: 'test'
+  ...
+# Subtest: offres expirées, montants invalides et retrait sans encaissement
+ok 105 - offres expirées, montants invalides et retrait sans encaissement
+  ---
+  duration_ms: 534.001357
+  type: 'test'
+  ...
+# Subtest: sponsoring : contre-offre, confirmation unique, versements et expiration
+ok 106 - sponsoring : contre-offre, confirmation unique, versements et expiration
+  ---
+  duration_ms: 1284.158719
+  type: 'test'
+  ...
+# Subtest: crédit : versement unique et amortissement avec intérêts
+ok 107 - crédit : versement unique et amortissement avec intérêts
+  ---
+  duration_ms: 619.246903
+  type: 'test'
+  ...
+# Subtest: banque refuse une structure sans revenus récurrents
+ok 108 - banque refuse une structure sans revenus récurrents
+  ---
+  duration_ms: 161.551675
+  type: 'test'
+  ...
+# Subtest: prévision tient compte de la fin de sponsoring avant six mois
+ok 109 - prévision tient compte de la fin de sponsoring avant six mois
+  ---
+  duration_ms: 142.561281
+  type: 'test'
+  ...
+# Subtest: avancer jusqu’à décision s’arrête à la réponse bancaire
+ok 110 - avancer jusqu’à décision s’arrête à la réponse bancaire
+  ---
+  duration_ms: 115.957432
+  type: 'test'
+  ...
+# Subtest: migration trésorerie et alerte de découvert sans perte de fonds
+ok 111 - migration trésorerie et alerte de découvert sans perte de fonds
+  ---
+  duration_ms: 95.604029
+  type: 'test'
+  ...
+# Subtest: démission volontaire : confirme, conserve la réputation, archive les dettes et ne compte pas comme licenciement
+ok 112 - démission volontaire : confirme, conserve la réputation, archive les dettes et ne compte pas comme licenciement
+  ---
+  duration_ms: 250.265902
+  type: 'test'
+  ...
+# Subtest: géographie : chaque pays possède une seule sous-région, drapeau et devise
+ok 113 - géographie : chaque pays possède une seule sous-région, drapeau et devise
+  ---
+  duration_ms: 0.766194
+  type: 'test'
+  ...
+# Subtest: devises : KRW et équivalent EUR, arrondi, conversion inverse et texte des mails
+ok 114 - devises : KRW et équivalent EUR, arrondi, conversion inverse et texte des mails
+  ---
+  duration_ms: 0.972816
+  type: 'test'
+  ...
+# Subtest: catalogue bancaire régional : 45 banques, plafond local et restrictions serveur
+ok 115 - catalogue bancaire régional : 45 banques, plafond local et restrictions serveur
+  ---
+  duration_ms: 117.452015
+  type: 'test'
+  ...
+# Subtest: prêt régional coréen : devise de référence du dossier, délai et remboursement en EUR interne
+ok 116 - prêt régional coréen : devise de référence du dossier, délai et remboursement en EUR interne
+  ---
+  duration_ms: 149.462829
+  type: 'test'
+  ...
+# Subtest: statuts financiers régionaux : les nouvelles carrières sont ajustées, anciennes sauvegardes inchangées
+ok 117 - statuts financiers régionaux : les nouvelles carrières sont ajustées, anciennes sauvegardes inchangées
+  ---
+  duration_ms: 75.340318
+  type: 'test'
+  ...
+# Subtest: migration des anciens emprunts conserve capital taux échéancier et attribue le pays
+ok 118 - migration des anciens emprunts conserve capital taux échéancier et attribue le pays
+  ---
+  duration_ms: 138.687432
+  type: 'test'
+  ...
+# Subtest: catalogue commercial étendu : identifiants uniques et marchés chinois et européens
+ok 119 - catalogue commercial étendu : identifiants uniques et marchés chinois et européens
+  ---
+  duration_ms: 0.255085
+  type: 'test'
+  ...
+# Subtest: levée internationale : siège français, investisseurs chinois, fonds et dilution
+ok 120 - levée internationale : siège français, investisseurs chinois, fonds et dilution
+  ---
+  duration_ms: 138.500901
+  type: 'test'
+  ...
+# Subtest: investisseur régional étranger exige un projet de développement local
+ok 121 - investisseur régional étranger exige un projet de développement local
+  ---
+  duration_ms: 96.94182
+  type: 'test'
+  ...
+# Subtest: naming Orange : identité historique inchangée, exclusivité, paiements et restitution
+ok 122 - naming Orange : identité historique inchangée, exclusivité, paiements et restitution
+  ---
+  duration_ms: 1065.762115
+  type: 'test'
+  ...
+# Subtest: marque personnalisée persistante, validation, naming suffixe et sponsoring simultané
+ok 123 - marque personnalisée persistante, validation, naming suffixe et sponsoring simultané
+  ---
+  duration_ms: 505.089828
+  type: 'test'
+  ...
+# Subtest: migration commerciale conserve anciennes capacités, dossiers et contrats
+ok 124 - migration commerciale conserve anciennes capacités, dossiers et contrats
+  ---
+  duration_ms: 69.805407
+  type: 'test'
+  ...
+# Subtest: V0.11 : contrats par division, exclusivité sectorielle et emplacements maillot
+ok 125 - V0.11 : contrats par division, exclusivité sectorielle et emplacements maillot
+  ---
+  duration_ms: 240.714185
+  type: 'test'
+  ...
+# Subtest: V0.11 : naming division et infrastructure distincts du club
+ok 126 - V0.11 : naming division et infrastructure distincts du club
+  ---
+  duration_ms: 167.804091
+  type: 'test'
+  ...
+# Subtest: V0.11 : campagne internationale, audience par pays et discipline, contrôle de trésorerie
+ok 127 - V0.11 : campagne internationale, audience par pays et discipline, contrôle de trésorerie
+  ---
+  duration_ms: 72.55515
+  type: 'test'
+  ...
+# Subtest: V0.11 : créateurs, charges, publications et revenus médias
+ok 128 - V0.11 : créateurs, charges, publications et revenus médias
+  ---
+  duration_ms: 121.026146
+  type: 'test'
+  ...
+# Subtest: V0.11 : avertissement puis rupture, retrait des revenus et du logo
+ok 129 - V0.11 : avertissement puis rupture, retrait des revenus et du logo
+  ---
+  duration_ms: 97.465726
+  type: 'test'
+  ...
+# Subtest: V0.11 : incident de réputation non traité peut rompre un sponsor principal
+ok 130 - V0.11 : incident de réputation non traité peut rompre un sponsor principal
+  ---
+  duration_ms: 92.042056
+  type: 'test'
+  ...
+# Subtest: V0.11 : migration audience et contrats historiques sans modification de trésorerie
+ok 131 - V0.11 : migration audience et contrats historiques sans modification de trésorerie
+  ---
+  duration_ms: 111.587988
+  type: 'test'
+  ...
+# Subtest: V0.12 : veto cartes unique et avantage tactique opposé
+ok 132 - V0.12 : veto cartes unique et avantage tactique opposé
+  ---
+  duration_ms: 0.227953
+  type: 'test'
+  ...
+# Subtest: V0.12 : plans manuels persistants, validation des choix et rapport CS2 cohérent
+ok 133 - V0.12 : plans manuels persistants, validation des choix et rapport CS2 cohérent
+  ---
+  duration_ms: 77.181182
+  type: 'test'
+  ...
+# Subtest: V0.12 : draft LoL sans doublon ni champion banni, événements de fin cohérents
+ok 134 - V0.12 : draft LoL sans doublon ni champion banni, événements de fin cohérents
+  ---
+  duration_ms: 53.940868
+  type: 'test'
+  ...
+# Subtest: V0.12 : académie payante, coach requis, promotion soumise à l’âge et contrat
+ok 135 - V0.12 : académie payante, coach requis, promotion soumise à l’âge et contrat
+  ---
+  duration_ms: 210.614645
+  type: 'test'
+  ...
+# Subtest: V0.12 : conférence unique et impact audience cohérent
+ok 136 - V0.12 : conférence unique et impact audience cohérent
+  ---
+  duration_ms: 188.052154
+  type: 'test'
+  ...
+# Subtest: V0.12 : prêt entrant, frais, protection du contrat et retour au club
+ok 137 - V0.12 : prêt entrant, frais, protection du contrat et retour au club
+  ---
+  duration_ms: 109.386835
+  type: 'test'
+  ...
+# Subtest: V0.12 : refus du prêteur et absence de débit
+ok 138 - V0.12 : refus du prêteur et absence de débit
+  ---
+  duration_ms: 74.037734
+  type: 'test'
+  ...
+# Subtest: V0.12 : migration des anciens matchs et finances sans réécriture
+ok 139 - V0.12 : migration des anciens matchs et finances sans réécriture
+  ---
+  duration_ms: 163.170072
+  type: 'test'
+  ...
+# Subtest: V0.12 : prêt terminé au départ du dirigeant et aucun jeune transféré au nouvel employeur
+ok 140 - V0.12 : prêt terminé au départ du dirigeant et aucun jeune transféré au nouvel employeur
+  ---
+  duration_ms: 179.750243
+  type: 'test'
+  ...
+# Subtest: V0.13 : filtre régional, T1 et ses cinq équipes documentées, sans rival T1 en LCK
+ok 141 - V0.13 : filtre régional, T1 et ses cinq équipes documentées, sans rival T1 en LCK
+  ---
+  duration_ms: 35.279115
+  type: 'test'
+  ...
+# Subtest: V0.13 : Fnatic en LoL, Valorant et CS2 avec rosters séparés
+ok 142 - V0.13 : Fnatic en LoL, Valorant et CS2 avec rosters séparés
+  ---
+  duration_ms: 36.514657
+  type: 'test'
+  ...
+# Subtest: V0.13 : catalogue régional et tailles LPL/LCS
+ok 143 - V0.13 : catalogue régional et tailles LPL/LCS
+  ---
+  duration_ms: 55.417725
+  type: 'test'
+  ...
+# Subtest: V0.13 : playoffs à quatre et récompense persistante
+ok 144 - V0.13 : playoffs à quatre et récompense persistante
+  ---
+  duration_ms: 53.301555
+  type: 'test'
+  ...
+# Subtest: V0.13 : Worlds à huit, coefficients et palmarès
+ok 145 - V0.13 : Worlds à huit, coefficients et palmarès
+  ---
+  duration_ms: 122.840932
+  type: 'test'
+  ...
+# Subtest: V0.13 : lobby complet, score cumulatif et aucun doublon
+ok 146 - V0.13 : lobby complet, score cumulatif et aucun doublon
+  ---
+  duration_ms: 37.923289
+  type: 'test'
+  ...
+# Subtest: V0.13 : fenêtres de transfert et contrats futurs
+ok 147 - V0.13 : fenêtres de transfert et contrats futurs
+  ---
+  duration_ms: 62.221868
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : contrat initial d’une saison pour T1 et projet salarié, propriétaire indépendant exempté
+ok 148 - V0.13.1 : contrat initial d’une saison pour T1 et projet salarié, propriétaire indépendant exempté
+  ---
+  duration_ms: 76.011579
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : offre de prolongation explicite, nouveau mandat sans perte du club
+ok 149 - V0.13.1 : offre de prolongation explicite, nouveau mandat sans perte du club
+  ---
+  duration_ms: 108.584246
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : non-renouvellement laisse le dirigeant en poste jusqu’à échéance, puis libre sans licenciement
+ok 150 - V0.13.1 : non-renouvellement laisse le dirigeant en poste jusqu’à échéance, puis libre sans licenciement
+  ---
+  duration_ms: 50.142625
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : refus volontaire ou offre ignorée ne renouvelle pas automatiquement
+ok 151 - V0.13.1 : refus volontaire ou offre ignorée ne renouvelle pas automatiquement
+  ---
+  duration_ms: 85.034652
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : migration des anciens mandats sans expiration rétroactive et arrêt sur offre de prolongation
+ok 152 - V0.13.1 : migration des anciens mandats sans expiration rétroactive et arrêt sur offre de prolongation
+  ---
+  duration_ms: 203.001662
+  type: 'test'
+  ...
+# Subtest: V0.13.1 : démission et licenciement archivent le contrat, nouvelle embauche crée un contrat neuf
+ok 153 - V0.13.1 : démission et licenciement archivent le contrat, nouvelle embauche crée un contrat neuf
+  ---
+  duration_ms: 167.762718
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : salaire initial négocié et versé depuis le club sans confusion de trésoreries
+ok 154 - V0.13.2 : salaire initial négocié et versé depuis le club sans confusion de trésoreries
+  ---
+  duration_ms: 54.547653
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : aucune part sans réussite, offre salariale seule
+ok 155 - V0.13.2 : aucune part sans réussite, offre salariale seule
+  ---
+  duration_ms: 94.671741
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : plafond par renouvellement puis plafond à vie de 10 %, conservation du capital
+ok 156 - V0.13.2 : plafond par renouvellement puis plafond à vie de 10 %, conservation du capital
+  ---
+  duration_ms: 504.995095
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : cession refusée sans résultats et rachat uniquement sur fonds privés
+ok 157 - V0.13.2 : cession refusée sans résultats et rachat uniquement sur fonds privés
+  ---
+  duration_ms: 244.14177
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : prise de contrôle par achat et non par attribution, maintien de la trésorerie
+ok 158 - V0.13.2 : prise de contrôle par achat et non par attribution, maintien de la trésorerie
+  ---
+  duration_ms: 108.991415
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : anciennes sauvegardes sans patrimoine migrées sans salaire rétroactif
+ok 159 - V0.13.2 : anciennes sauvegardes sans patrimoine migrées sans salaire rétroactif
+  ---
+  duration_ms: 65.041037
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : départ et retour dans une ancienne organisation sans réinitialiser les parts ni le plafond
+ok 160 - V0.13.2 : départ et retour dans une ancienne organisation sans réinitialiser les parts ni le plafond
+  ---
+  duration_ms: 171.436555
+  type: 'test'
+  ...
+# Subtest: V0.13.2 : salaire débité par le vrai calendrier et provisionné dans les charges mensuelles
+ok 161 - V0.13.2 : salaire débité par le vrai calendrier et provisionné dans les charges mensuelles
+  ---
+  duration_ms: 352.186148
+  type: 'test'
+  ...
+# Subtest: V0.14 : renégociation pluriannuelle avec clauses et plafonds de capital conservés
+ok 162 - V0.14 : renégociation pluriannuelle avec clauses et plafonds de capital conservés
+  ---
+  duration_ms: 98.915325
+  type: 'test'
+  ...
+# Subtest: V0.14 : prime annuelle unique et clause automatique après titre
+ok 163 - V0.14 : prime annuelle unique et clause automatique après titre
+  ---
+  duration_ms: 32.052543
+  type: 'test'
+  ...
+# Subtest: V0.14 : indemnité payée lors du licenciement
+ok 164 - V0.14 : indemnité payée lors du licenciement
+  ---
+  duration_ms: 35.053596
+  type: 'test'
+  ...
+# Subtest: V0.14 : entretien puis contrat futur sans interrompre le mandat
+ok 165 - V0.14 : entretien puis contrat futur sans interrompre le mandat
+  ---
+  duration_ms: 135.121638
+  type: 'test'
+  ...
+# Subtest: V0.14 : offre spontanée pendant le mandat
+ok 166 - V0.14 : offre spontanée pendant le mandat
+  ---
+  duration_ms: 32.141065
+  type: 'test'
+  ...
+# Subtest: V0.14 : actionnaires individualisés sans dilution et vote pondéré
+ok 167 - V0.14 : actionnaires individualisés sans dilution et vote pondéré
+  ---
+  duration_ms: 85.542131
+  type: 'test'
+  ...
+# Subtest: V0.14 : dividendes votés sur excédents, trésorerie et patrimoine séparés
+ok 168 - V0.14 : dividendes votés sur excédents, trésorerie et patrimoine séparés
+  ---
+  duration_ms: 96.983283
+  type: 'test'
+  ...
+# Subtest: V0.14 : investissement passif et revente, sans toucher aux comptes du club
+ok 169 - V0.14 : investissement passif et revente, sans toucher aux comptes du club
+  ---
+  duration_ms: 139.546226
+  type: 'test'
+  ...
+# Subtest: V0.21 : partage net joueur/club exact, aucun double comptage
+ok 170 - V0.21 : partage net joueur/club exact, aucun double comptage
+  ---
+  duration_ms: 54.259989
+  type: 'test'
+  ...
+# Subtest: V0.21 : refus des clauses abusives, contrôle du planning et expiration
+ok 171 - V0.21 : refus des clauses abusives, contrôle du planning et expiration
+  ---
+  duration_ms: 145.344103
+  type: 'test'
+  ...
+# Subtest: V0.21 : clause intégrée à la signature immédiate et conservation à la prolongation
+ok 172 - V0.21 : clause intégrée à la signature immédiate et conservation à la prolongation
+  ---
+  duration_ms: 74.400921
+  type: 'test'
+  ...
+# Subtest: V0.21 : réseaux sociaux séparés et délai anti-spam
+ok 173 - V0.21 : réseaux sociaux séparés et délai anti-spam
+  ---
+  duration_ms: 97.05735
+  type: 'test'
+  ...
+# Subtest: V0.21 : charge d’entraînement, fatigue et récupération
+ok 174 - V0.21 : charge d’entraînement, fatigue et récupération
+  ---
+  duration_ms: 78.641276
+  type: 'test'
+  ...
+# Subtest: V0.21 : lobby autonome sans doublons de résultats
+ok 175 - V0.21 : lobby autonome sans doublons de résultats
+  ---
+  duration_ms: 41.416819
+  type: 'test'
+  ...
+# Subtest: V0.21 : nouveaux clubs et divisions, géographie et roster valide
+ok 176 - V0.21 : nouveaux clubs et divisions, géographie et roster valide
+  ---
+  duration_ms: 132.649724
+  type: 'test'
+  ...
+# Subtest: V0.21 : migration sans changement de patrimoine, contrats ou résultats
+ok 177 - V0.21 : migration sans changement de patrimoine, contrats ou résultats
+  ---
+  duration_ms: 61.708141
+  type: 'test'
+  ...
+# Subtest: V0.21.1 : Team Liquid reçoit ses partenaires publics, naming LoL uniquement, sans double nom
+ok 178 - V0.21.1 : Team Liquid reçoit ses partenaires publics, naming LoL uniquement, sans double nom
+  ---
+  duration_ms: 29.365754
+  type: 'test'
+  ...
+# Subtest: V0.21.1 : migration commerciale idempotente et aucun paiement rétroactif
+ok 179 - V0.21.1 : migration commerciale idempotente et aucun paiement rétroactif
+  ---
+  duration_ms: 85.054898
+  type: 'test'
+  ...
+# Subtest: V0.21.1 : choix maillot par division, six emplacements, contrats actifs uniquement
+ok 180 - V0.21.1 : choix maillot par division, six emplacements, contrats actifs uniquement
+  ---
+  duration_ms: 163.690635
+  type: 'test'
+  ...
+# Subtest: V0.21.1 : emplacement contractuel protégé
+ok 181 - V0.21.1 : emplacement contractuel protégé
+  ---
+  duration_ms: 58.788894
+  type: 'test'
+  ...
+# Subtest: V0.21.1 : tous les packs documentés correspondent à une organisation réelle
+ok 182 - V0.21.1 : tous les packs documentés correspondent à une organisation réelle
+  ---
+  duration_ms: 1139.622767
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : sélection IA privilégie le quota local au lieu de déclarer forfait
+ok 183 - V0.21.2 : sélection IA privilégie le quota local au lieu de déclarer forfait
+  ---
+  duration_ms: 28.141072
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : renouvellement Twitch solde les revenus avec l’ancien partage et la plateforme précédente
+ok 184 - V0.21.2 : renouvellement Twitch solde les revenus avec l’ancien partage et la plateforme précédente
+  ---
+  duration_ms: 79.691065
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : rupture anticipée solde le streaming sans double paiement
+ok 185 - V0.21.2 : rupture anticipée solde le streaming sans double paiement
+  ---
+  duration_ms: 87.159812
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : départ du dirigeant crédite l’ancien employeur avant archivage
+ok 186 - V0.21.2 : départ du dirigeant crédite l’ancien employeur avant archivage
+  ---
+  duration_ms: 72.900606
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : vente à un autre club solde le streaming avant le transfert
+ok 187 - V0.21.2 : vente à un autre club solde le streaming avant le transfert
+  ---
+  duration_ms: 76.053886
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : les nouveaux rapports de match utilisent le naming de la division
+ok 188 - V0.21.2 : les nouveaux rapports de match utilisent le naming de la division
+  ---
+  duration_ms: 38.824983
+  type: 'test'
+  ...
+# Subtest: V0.22 : enchères, offres concurrentes, choix explicite, clause de revente
+ok 189 - V0.22 : enchères, offres concurrentes, choix explicite, clause de revente
+  ---
+  duration_ms: 148.299989
+  type: 'test'
+  ...
+# Subtest: V0.22 : clause de revente versée une seule fois et sans création de fonds
+ok 190 - V0.22 : clause de revente versée une seule fois et sans création de fonds
+  ---
+  duration_ms: 24.244605
+  type: 'test'
+  ...
+# Subtest: V0.22 : prêt sortant, salaire réparti, engagement initial conservé au retour
+ok 191 - V0.22 : prêt sortant, salaire réparti, engagement initial conservé au retour
+  ---
+  duration_ms: 107.287373
+  type: 'test'
+  ...
+# Subtest: V0.22 : prêt sortant refusé si la composition devient inéligible
+ok 192 - V0.22 : prêt sortant refusé si la composition devient inéligible
+  ---
+  duration_ms: 78.828638
+  type: 'test'
+  ...
+# Subtest: V0.22 : agent, délai, réponse indicative et expiration
+ok 193 - V0.22 : agent, délai, réponse indicative et expiration
+  ---
+  duration_ms: 73.206306
+  type: 'test'
+  ...
+# Subtest: V0.22 : migration sans dossier conserve les joueurs et finances
+ok 194 - V0.22 : migration sans dossier conserve les joueurs et finances
+  ---
+  duration_ms: 59.698611
+  type: 'test'
+  ...
+# Subtest: V0.22 : la clause de revente réduit effectivement le montant versé au vendeur lors du transfert
+ok 195 - V0.22 : la clause de revente réduit effectivement le montant versé au vendeur lors du transfert
+  ---
+  duration_ms: 53.773018
+  type: 'test'
+  ...
+# Subtest: V0.22 : un départ du dirigeant clôt les prêts et restitue le joueur à son employeur
+ok 196 - V0.22 : un départ du dirigeant clôt les prêts et restitue le joueur à son employeur
+  ---
+  duration_ms: 106.751712
+  type: 'test'
+  ...
+# Subtest: V0.22.1 : agence répond après deux jours, filtre rôle âge salaire et disponibilité
+ok 197 - V0.22.1 : agence répond après deux jours, filtre rôle âge salaire et disponibilité
+  ---
+  duration_ms: 85.55529
+  type: 'test'
+  ...
+# Subtest: V0.22.1 : agence invalide, critères invalides et clôture de dossier
+ok 198 - V0.22.1 : agence invalide, critères invalides et clôture de dossier
+  ---
+  duration_ms: 144.530333
+  type: 'test'
+  ...
+# Subtest: V0.22.1 : fiches joueur, résultats selon équipe et périodes, données absentes non inventées
+ok 199 - V0.22.1 : fiches joueur, résultats selon équipe et périodes, données absentes non inventées
+  ---
+  duration_ms: 31.733162
+  type: 'test'
+  ...
+# Subtest: V0.22.1 : identité fictive stable et noms réels non inventés, édition facultative
+ok 200 - V0.22.1 : identité fictive stable et noms réels non inventés, édition facultative
+  ---
+  duration_ms: 49.763706
+  type: 'test'
+  ...
+# Subtest: V0.22.1 : noms publics des effectifs historiques T1 et Team Liquid
+ok 201 - V0.22.1 : noms publics des effectifs historiques T1 et Team Liquid
+  ---
+  duration_ms: 60.557131
+  type: 'test'
+  ...
+# Subtest: V0.22.2 : tous les profils du catalogue réel ont une identité publique documentée
+ok 202 - V0.22.2 : tous les profils du catalogue réel ont une identité publique documentée
+  ---
+  duration_ms: 0.498018
+  type: 'test'
+  ...
+# Subtest: V0.22.2 : les adversaires réels conservent leur identité après transfert et changement de pseudo
+ok 203 - V0.22.2 : les adversaires réels conservent leur identité après transfert et changement de pseudo
+  ---
+  duration_ms: 59.228715
+  type: 'test'
+  ...
+# Subtest: V0.22.2 : un homonyme fictif ne reçoit pas le nom d’un joueur réel
+ok 204 - V0.22.2 : un homonyme fictif ne reçoit pas le nom d’un joueur réel
+  ---
+  duration_ms: 57.454958
+  type: 'test'
+  ...
+# Subtest: V0.22.2 : migration des adversaires historiques sans faux nom civil
+ok 205 - V0.22.2 : migration des adversaires historiques sans faux nom civil
+  ---
+  duration_ms: 97.438743
+  type: 'test'
+  ...
+# Subtest: V0.23 : personnalité stable, migration et séparation des divisions
+ok 206 - V0.23 : personnalité stable, migration et séparation des divisions
+  ---
+  duration_ms: 110.486767
+  type: 'test'
+  ...
+# Subtest: V0.23 : entretien individuel et délai anti-répétition
+ok 207 - V0.23 : entretien individuel et délai anti-répétition
+  ---
+  duration_ms: 73.850244
+  type: 'test'
+  ...
+# Subtest: V0.23 : réunion collective améliore la relation et conserve le capitaine
+ok 208 - V0.23 : réunion collective améliore la relation et conserve le capitaine
+  ---
+  duration_ms: 106.734126
+  type: 'test'
+  ...
+# Subtest: V0.23 : promesse de temps de jeu non tenue et absence de statistiques distinguées
+ok 209 - V0.23 : promesse de temps de jeu non tenue et absence de statistiques distinguées
+  ---
+  duration_ms: 99.753713
+  type: 'test'
+  ...
+# Subtest: V0.23 : mécontentement persistant peut provoquer une demande de transfert
+ok 210 - V0.23 : mécontentement persistant peut provoquer une demande de transfert
+  ---
+  duration_ms: 24.085296
+  type: 'test'
+  ...
+# Subtest: V0.23 : transfert de division réinitialise le suivi sans modifier l’identité
+ok 211 - V0.23 : transfert de division réinitialise le suivi sans modifier l’identité
+  ---
+  duration_ms: 75.430369
+  type: 'test'
+  ...
+# Subtest: V0.24 : calendrier et classement de division, phases finales sans mutation
+ok 212 - V0.24 : calendrier et classement de division, phases finales sans mutation
+  ---
+  duration_ms: 63.425323
+  type: 'test'
+  ...
+# Subtest: V0.25 : nouveaux clubs CS2 et identités civiles
+ok 213 - V0.25 : nouveaux clubs CS2 et identités civiles
+  ---
+  duration_ms: 48.845296
+  type: 'test'
+  ...
+# Subtest: V0.26 : toutes les disciplines actives possèdent un profil et des pondérations normalisées
+ok 214 - V0.26 : toutes les disciplines actives possèdent un profil et des pondérations normalisées
+  ---
+  duration_ms: 0.364588
+  type: 'test'
+  ...
+# Subtest: V0.27 : replay déterministe, bornes, joueurs et événements cohérents
+ok 215 - V0.27 : replay déterministe, bornes, joueurs et événements cohérents
+  ---
+  duration_ms: 31.803498
+  type: 'test'
+  ...
+# Subtest: V0.27.1 : Faker et anniversaire exact
+ok 216 - V0.27.1 : Faker et anniversaire exact
+  ---
+  duration_ms: 27.81385
+  type: 'test'
+  ...
+# Subtest: V0.27.1 : âge inconnu et hydratation sans modifier les joueurs fictifs
+ok 217 - V0.27.1 : âge inconnu et hydratation sans modifier les joueurs fictifs
+  ---
+  duration_ms: 25.008564
+  type: 'test'
+  ...
+# Subtest: V0.30 — messagerie agence persistante et validation des messages
+ok 218 - V0.30 — messagerie agence persistante et validation des messages
+  ---
+  duration_ms: 146.694586
+  type: 'test'
+  ...
+# Subtest: V0.30 — trois groupes, conservation du contrat et exclusion du titulaire
+ok 219 - V0.30 — trois groupes, conservation du contrat et exclusion du titulaire
+  ---
+  duration_ms: 177.081404
+  type: 'test'
+  ...
+# Subtest: V0.30 — rencontre de développement isolée et bornée
+ok 220 - V0.30 — rencontre de développement isolée et bornée
+  ---
+  duration_ms: 49.120475
+  type: 'test'
+  ...
+# Subtest: V0.30 — contre-proposition acheteur, retrait et absence de doublon
+ok 221 - V0.30 — contre-proposition acheteur, retrait et absence de doublon
+  ---
+  duration_ms: 107.989624
+  type: 'test'
+  ...
+# Subtest: V0.31 — discussions persistantes et effet limité sur le moral
+ok 222 - V0.31 — discussions persistantes et effet limité sur le moral
+  ---
+  duration_ms: 200.783348
+  type: 'test'
+  ...
+# Subtest: V0.32 — championnat de développement à six équipes, classement et forfait
+ok 223 - V0.32 — championnat de développement à six équipes, classement et forfait
+  ---
+  duration_ms: 26.118902
+  type: 'test'
+  ...
+# Subtest: V0.33 — contre-offre et clause conditionnelle, confirmation explicite
+ok 224 - V0.33 — contre-offre et clause conditionnelle, confirmation explicite
+  ---
+  duration_ms: 84.912688
+  type: 'test'
+  ...
+# Subtest: V0.34 — relation interclub mise à jour une seule fois
+ok 225 - V0.34 — relation interclub mise à jour une seule fois
+  ---
+  duration_ms: 26.323861
+  type: 'test'
+  ...
+# Subtest: V0.35 — événements attribués, économie et statistiques cohérentes
+ok 226 - V0.35 — événements attribués, économie et statistiques cohérentes
+  ---
+  duration_ms: 28.673082
+  type: 'test'
+  ...
+# Subtest: V0.31 — dialogue staff persistant sans effet salarial
+ok 227 - V0.31 — dialogue staff persistant sans effet salarial
+  ---
+  duration_ms: 51.934559
+  type: 'test'
+  ...
+# Subtest: V0.35 — lobby multiéquipes avec phases et marqueurs uniques
+ok 228 - V0.35 — lobby multiéquipes avec phases et marqueurs uniques
+  ---
+  duration_ms: 45.053691
+  type: 'test'
+  ...
+# Subtest: API locale : hôte, origine et requêtes tierces
+ok 229 - API locale : hôte, origine et requêtes tierces
+  ---
+  duration_ms: 1.101637
+  type: 'test'
+  ...
+# Subtest: API locale : JSON malformé, pollution de prototype et version
+ok 230 - API locale : JSON malformé, pollution de prototype et version
+  ---
+  duration_ms: 0.400025
+  type: 'test'
+  ...
+# Subtest: actions invalides : état original inchangé
+ok 231 - actions invalides : état original inchangé
+  ---
+  duration_ms: 438.093637
+  type: 'test'
+  ...
+1..231
+# tests 231
+# suites 0
+# pass 231
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 31163.065046

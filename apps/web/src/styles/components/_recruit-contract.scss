@@ -1,0 +1,114 @@
+// Native modal: viewport-centered, with a single scrollable body and fixed actions.
+.recruit-contract-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%,-50%);
+  margin: 0;
+  padding: 0;
+  width: min(940px,calc(100vw - 32px));
+  max-width: none;
+  max-height: min(calc(100dvh - 32px),860px);
+  overflow: hidden;
+  color: var(--ee-ink,#edf2fc);
+  background: #11182a;
+  border: 1px solid #43536e;
+  border-radius: 16px;
+  box-shadow: 0 24px 90px #000b;
+  &::backdrop {
+    background: #050914c9;
+    backdrop-filter: blur(4px);
+  }
+}
+.recruit-contract-shell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: min(calc(100dvh - 34px),858px);
+}
+.recruit-contract-header {
+  display: flex;
+  flex: 0 0 auto;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid #2a3752;
+}
+.recruit-contract-header h2 {
+  margin: 4px 0 !important;
+}
+.recruit-contract-header button {
+  flex-shrink: 0;
+}
+.recruit-contract-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  min-width: 0;
+  padding: 14px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #43536e #111927;
+}
+.recruit-contract-body > p {
+  margin: 0 0 12px;
+}
+.app-shell .recruit-contract-body .formgrid {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px 12px;
+}
+.app-shell .recruit-contract-body .formgrid label {
+  margin: 0;
+  gap: 5px;
+}
+.app-shell .recruit-contract-body .formgrid input, .app-shell .recruit-contract-body .formgrid select {
+  width: 100%;
+}
+.recruit-contract-body h3 {
+  margin: 16px 0 8px;
+}
+.recruit-contract-body .report h3 {
+  margin: 0 0 8px;
+}
+.recruit-contract-footer {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  border-top: 1px solid #2a3752;
+  background: #111927;
+}
+.recruit-contract-footer .action-row {
+  justify-content: flex-end;
+  align-items: center;
+}
+.recruit-contract-footer .contract-error {
+  margin: 0 0 10px;
+  color: #ff7189;
+}
+body:has(.recruit-contract-dialog[open]) {
+  overflow: hidden;
+}
+@media(max-width:760px) {
+  .app-shell .recruit-contract-body .formgrid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:600px) {
+  .recruit-contract-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+  .recruit-contract-shell {
+    max-height: calc(100dvh - 18px);
+  }
+  .recruit-contract-header,.recruit-contract-body,.recruit-contract-footer {
+    padding: 12px;
+  }
+}
+@media(max-width:340px) {
+  .app-shell .recruit-contract-body .formgrid {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

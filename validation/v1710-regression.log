@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: V0.11 : créateurs, charges, publications et revenus médias
+ok 1 - V0.11 : créateurs, charges, publications et revenus médias
+  ---
+  duration_ms: 221.320233
+  type: 'test'
+  ...
+# Subtest: V0.21 : réseaux sociaux séparés et délai anti-spam
+ok 2 - V0.21 : réseaux sociaux séparés et délai anti-spam
+  ---
+  duration_ms: 231.21716
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : rupture anticipée solde le streaming sans double paiement
+ok 3 - V0.21.2 : rupture anticipée solde le streaming sans double paiement
+  ---
+  duration_ms: 134.287508
+  type: 'test'
+  ...
+# Subtest: V0.21.2 : vente à un autre club solde le streaming avant le transfert
+ok 4 - V0.21.2 : vente à un autre club solde le streaming avant le transfert
+  ---
+  duration_ms: 99.939732
+  type: 'test'
+  ...
+# Subtest: publication groupée : 10 plateformes et compteurs financiers actualisés, sans spam
+ok 5 - publication groupée : 10 plateformes et compteurs financiers actualisés, sans spam
+  ---
+  duration_ms: 206.69396
+  type: 'test'
+  ...
+# Subtest: ancienne sauvegarde : une plateforme déjà publiée est ignorée puis toutes sont disponibles le lendemain
+ok 6 - ancienne sauvegarde : une plateforme déjà publiée est ignorée puis toutes sont disponibles le lendemain
+  ---
+  duration_ms: 358.591708
+  type: 'test'
+  ...
+# Subtest: publication groupée : division inconnue refusée sans modification
+ok 7 - publication groupée : division inconnue refusée sans modification
+  ---
+  duration_ms: 71.529216
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 807.389619

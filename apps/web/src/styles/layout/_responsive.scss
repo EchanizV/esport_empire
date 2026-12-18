@@ -1,0 +1,122 @@
+@media (max-width:1180px) {
+  .app-shell header {
+    position:relative;
+    flex-wrap:wrap;
+  }
+  .app-shell aside {
+    top:0;
+    max-height:100vh;
+  }
+  .header-info {
+    flex:1 1 620px;
+    justify-content:flex-end;
+  }
+  .app-shell main {
+    padding:22px 18px 40px;
+  }
+  .dashboard-metrics {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .welcome-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .welcome-grid .save-panel {
+    position:static;
+    grid-row:1;
+  }
+}
+@media (max-width:900px) {
+  .app-shell .layout {
+    display:block;
+  }
+  .app-shell aside {
+    position:static;
+    max-height:none;
+    display:block;
+    padding:12px;
+  }
+  .app-shell aside .club-emblem {
+    display:none;
+  }
+  .app-shell aside nav {
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .app-shell .nav-group {
+    min-width:150px;
+    flex:1 1 150px;
+    margin:0;
+  }
+  .app-shell aside .active-context {
+    margin:4px 0;
+  }
+  .app-shell .mail-layout,.dashboard-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .app-shell .mail-list {
+    max-height:300px;
+  }
+  .app-shell .page-hero {
+    padding:18px;
+    min-height:120px;
+  }
+  .app-shell .page-hero .hero-art {
+    opacity:.26;
+    pointer-events:none;
+  }
+  .app-shell main {
+    padding:14px;
+  }
+  .app-shell .welcome {
+    padding-top:24px;
+  }
+  .app-shell header {
+    padding:12px;
+  }
+  .header-info {
+    justify-content:flex-start;
+  }
+}
+@media (max-width:560px) {
+  .app-shell section {
+    padding:14px;
+  }
+  .app-shell .formgrid,.app-shell .career-role-grid,.app-shell .agency-grid {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .app-shell .section-heading,.app-shell .command-head,.app-shell .line {
+    flex-wrap:wrap;
+  }
+  .app-shell .game-picks {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .app-shell .negotiation-overlay {
+    padding:8px;
+  }
+  .app-shell .negotiation-dialog {
+    max-height:calc(100dvh - 16px);
+    padding:14px;
+  }
+  .agency-chat {
+    right:8px;
+    bottom:8px;
+    width:calc(100vw - 16px);
+    max-height:calc(100dvh - 16px);
+  }
+  .welcome-grid .save-row {
+    grid-template-columns:1fr 1fr;
+  }
+  .save-row .save-name {
+    grid-column:1/-1;
+  }
+  .header-info .header-date {
+    padding-left:0;
+  }
+  .dashboard-metrics {
+    gap:8px;
+  }
+  .app-shell .dashboard-metrics section {
+    padding:12px;
+  }
+}

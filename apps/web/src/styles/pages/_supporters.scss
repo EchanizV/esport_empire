@@ -1,0 +1,43 @@
+// Imperial Neon: supporter relationships and community commerce.
+.fan-hero {
+  background: radial-gradient(ellipse at 95% 0%, #7839db24, transparent 60%), #11182a;
+  border-color: #2a3752;
+}
+.fan-tabs, .fan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+.fan-tabs .fan-active {
+  color: #31d9ff;
+  border-color: #31d9ff;
+  background: #31d9ff12;
+}
+.fan-market {
+  padding: 10px 0;
+  border-bottom: 1px solid #2a3752;
+  > div:first-child { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+}
+.fan-meter {
+  height: 7px;
+  margin-top: 8px;
+  background: #2a3752;
+  border-radius: 6px;
+  overflow: hidden;
+  i { display: block; height: 100%; background: #31d9ff; border-radius: inherit; max-width: 100%; }
+}
+.fan-deal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #2a3752;
+  small { display: block; color: #a4b2cc; margin-top: 4px; }
+}
+.fan-player-public { margin: 12px 0; }
+@media (max-width: 760px) {
+  .fan-deal { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}

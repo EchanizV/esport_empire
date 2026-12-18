@@ -1,0 +1,157 @@
+// Compact workspace; the selected stage is always explicit.
+.app-shell .recruit-workspace-header {
+  padding: 18px 22px;
+}
+.recruit-workspace-header h2 {
+  margin: 4px 0 8px;
+}
+.recruit-workspace-header .recruit-team-meta {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  flex-wrap: wrap;
+}
+.recruit-workspace-tabs {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  margin: 0 0 18px;
+  padding: 6px;
+  border: 1px solid var(--border,#2a3752);
+  border-radius: 12px;
+  background: var(--ee-surface,#11182a);
+}
+.app-shell .recruit-workspace-tabs button {
+  display:flex;
+  text-align:left;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-width:0;
+  padding:12px 14px;
+  min-height:64px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:var(--ee-ink,#f3f6ff);
+  white-space:normal;
+}
+.recruit-workspace-tabs button span:first-child {
+  display:grid;
+  gap:4px;
+  min-width:0;
+}
+.recruit-workspace-tabs button strong {
+  font-size:15px;
+}
+.recruit-workspace-tabs button small {
+  font-size:11px;
+  line-height:1.35;
+  letter-spacing:0;
+}
+.app-shell .recruit-workspace-tabs button.chosen {
+  background:color-mix(in srgb,var(--accent,#31d9ff) 13%,#0c1120);
+  border-color:var(--accent,#31d9ff);
+  color:var(--ee-ink,#f3f6ff);
+}
+.app-shell .recruit-workspace-tabs button:focus-visible {
+  outline:2px solid var(--accent,#31d9ff);
+  outline-offset:2px;
+}
+.recruit-candidate-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:12px;
+}
+.recruit-candidate-card {
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  border:1px solid var(--border,#2a3752);
+  border-radius:10px;
+  padding:14px;
+  background:#0c1120;
+  overflow-wrap:anywhere;
+}
+.recruit-candidate-card p {
+  margin:8px 0 4px;
+}
+.recruit-candidate-card .action-row button {
+  flex:1 1 auto;
+  white-space:normal;
+}
+.recruit-empty {
+  padding:12px 4px;
+}
+#trial-invite,#recruit-talk,#group-history {
+  scroll-margin-top: 20px;
+}
+@media(max-width:600px) {
+  .recruit-workspace-tabs {
+    gap:3px;
+    padding:4px;
+  }
+  .app-shell .recruit-workspace-tabs button {
+    padding:8px 5px;
+    gap:4px;
+    min-height:48px;
+  }
+  .recruit-workspace-tabs button strong {
+    font-size:12px;
+  }
+  .recruit-workspace-tabs button small {
+    display:none;
+  }
+  .app-shell .recruit-workspace-header {
+    padding:14px;
+  }
+}
+// Dismiss only completed campaigns; retain a keyboard-accessible target.
+.app-shell button.campaign-archive {
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 36px;
+  width:36px;
+  min-width:36px;
+  height:36px;
+  min-height:36px;
+  padding:0;
+  font-size:24px;
+  line-height:1;
+  border-radius:8px;
+}
+.app-shell button.campaign-archive:hover:not(:disabled) {
+  color:#ff7189;
+  border-color:#ff7189;
+}
+.app-shell button.campaign-archive:focus-visible {
+  outline:2px solid var(--accent,#31d9ff);
+  outline-offset:2px;
+}
+.recruit-workspace-tabs {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+.preseason-banner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  border-left:3px solid var(--accent,#31d9ff);
+}
+.recruit-calendar-row {
+  display:grid;
+  grid-template-columns:minmax(100px,160px) minmax(0,1fr) auto;
+  gap:12px;
+}
+@media(max-width:600px) {
+  .recruit-workspace-tabs {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .recruit-calendar-row {
+    grid-template-columns:1fr;
+    gap:5px;
+  }
+}

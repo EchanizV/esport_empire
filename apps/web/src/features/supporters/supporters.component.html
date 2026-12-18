@@ -1,0 +1,131 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Supporters'">
+    <section class="fan-hero" *ngIf="vm.fanExperience as f">
+      <small>RELATIONS SUPPORTERS</small>
+      <h2>Développer votre communauté</h2>
+      <p>Mobilisez la fanbase du club et de vos joueurs, développez les partenariats individuels et organisez des événements.</p>
+      <div class="cards compact">
+        <div class="stat"><small>SUPPORTERS DU CLUB</small><strong>{{s.fans | number}}</strong></div>
+        <div class="stat"><small>FIDÉLITÉ</small><strong>{{f.loyalty}} / 100</strong></div>
+        <div class="stat"><small>MEMBRES PAYANTS</small><strong>{{f.membership.members | number}}</strong></div>
+        <div class="stat"><small>RECETTES ABONNEMENTS</small><strong>{{vm.money(f.membership.revenue)}}</strong></div>
+      </div>
+      <nav class="fan-tabs" aria-label="Rubriques supporters">
+        <button class="ghost" [class.fan-active]="vm.fanView==='audience'" (click)="vm.fanView='audience'">Audience & joueurs</button>
+        <button class="ghost" [class.fan-active]="vm.fanView==='ambassadors'" (click)="vm.fanView='ambassadors'">Ambassadeurs</button>
+        <button class="ghost" [class.fan-active]="vm.fanView==='events'" (click)="vm.fanView='events'">Événements & billetterie</button>
+        <button class="ghost" [class.fan-active]="vm.fanView==='membership'" (click)="vm.fanView='membership'">Club supporters</button>
+      </nav>
+    </section>
+    <ng-container *ngIf="vm.fanView==='audience'">
+      <section>
+        <h2>Implantation géographique</h2>
+        <div class="fan-market" *ngFor="let m of vm.fanMarkets">
+          <div><strong>{{vm.realFlag(m.country)}} {{vm.countryName(m.country)}}</strong><span>{{m.fans | number}} supporters</span></div>
+          <div class="fan-meter"><i [style.width.%]="s.fans ? m.fans/s.fans*100 : 0"></i></div>
+        </div>
+        <p *ngIf="!vm.fanMarkets.length">Aucune audience enregistrée.</p>
+      </section>
+      <section>
+        <h2>Popularité individuelle</h2>
+        <p>Estimations simulées, distinctes de la fanbase du club. L'image publique et le streaming influencent la croissance hebdomadaire.</p>
+        <div class="tablewrap">
+          <table>
+            <thead><tr><th>Joueur</th><th>Discipline</th><th>Pays</th><th>Abonnés</th><th>Image</th><th>Revenus personnels cumulés</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr *ngFor="let row of vm.publicRoster">
+                <td><button class="text-link" (click)="vm.showProfile(row.p)">{{row.p.name}}</button></td>
+                <td>{{vm.title(row.p.game)}}</td><td>{{vm.countryName(row.p.nationality)}}</td>
+                <td>{{row.audience.followers | number}}</td><td>{{row.audience.image}} / 100</td>
+                <td>{{vm.money(row.audience.personalIncome)}}</td>
+                <td><button class="ghost" (click)="vm.openFanPlayer(row.p)">Partenariats</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p *ngIf="!vm.publicRoster.length">Aucun joueur sous contrat.</p>
+      </section>
+    </ng-container>
+    <ng-container *ngIf="vm.fanView==='ambassadors' && vm.fanExperience as f">
+      <section>
+        <h2>Proposer un partenariat individuel</h2>
+        <p>Accord volontaire simulé, réservé aux joueurs majeurs. Une offre est étudiée pendant trois jours. Un accord ambassadeur reverse 20 % au club ; un sponsor personnel revient entièrement au joueur.</p>
+        <div class="formgrid">
+          <label>Joueur<select [(ngModel)]="vm.ambassadorPlayer" (ngModelChange)="vm.changeAmbassadorPlayer()">
+            <option value="">Sélectionner</option>
+            <option *ngFor="let row of vm.publicRoster" [value]="row.p.id">{{row.p.name}} · {{row.audience.followers | number}} abonnés</option>
+          </select></label>
+          <label>Type<select [(ngModel)]="vm.ambassadorKind" (ngModelChange)="vm.changeAmbassadorPlayer()">
+            <option value="club">Ambassadeur d'un sponsor du club</option><option value="personal">Sponsor personnel indépendant</option>
+          </select></label>
+          <label *ngIf="vm.ambassadorKind==='club'">Partenaire sous contrat<select [(ngModel)]="vm.ambassadorSponsor">
+            <option value="">Sélectionner</option><option *ngFor="let x of vm.ambassadorSponsors" [value]="x.id">{{vm.brandName(x.brandId)}}</option>
+          </select></label>
+          <label *ngIf="vm.ambassadorKind==='personal'">Recherche de marque<input [(ngModel)]="vm.ambassadorSearch" (ngModelChange)="vm.ambassadorBrand=''" placeholder="Nom du sponsor"></label>
+          <label *ngIf="vm.ambassadorKind==='personal'">Marque accessible<select [(ngModel)]="vm.ambassadorBrand">
+            <option value="">Sélectionner</option><option *ngFor="let b of vm.ambassadorBrands" [value]="b.id">{{b.name}} · {{b.category}}</option>
+          </select></label>
+          <label>Durée souhaitée (mois)<input type="number" min="1" max="12" [(ngModel)]="vm.ambassadorMonths"></label>
+        </div>
+        <p *ngIf="vm.ambassadorSelected as p">Audience simulée : {{vm.publicProfile(p).followers | number}} · Image : {{vm.publicProfile(p).image}}/100 · Minimum requis : {{vm.ambassadorMinimum | number}} abonnés.</p>
+        <button [disabled]="vm.busy || !vm.ambassadorSelected || !vm.ambassadorBrandSelected" (click)="vm.act('fan-ambassador-request',{playerId:vm.ambassadorPlayer,kind:vm.ambassadorKind,sponsorId:vm.ambassadorSponsor,brandId:vm.ambassadorBrand,months:vm.ambassadorMonths})">Demander une proposition</button>
+      </section>
+      <section>
+        <h2>Accords individuels</h2>
+        <p *ngIf="!f.ambassadors.length">Aucun accord individuel.</p>
+        <div class="fan-deal" *ngFor="let a of f.ambassadors">
+          <div><strong>{{vm.player(a.playerId)?.name || a.playerId}} · {{a.brandName}}</strong><small>{{a.kind==='club'?'Ambassadeur du club':'Sponsor personnel'}} · {{vm.statusLabel(a.status)}} · Jusqu'au {{vm.dateLabel(a.end)}}</small></div>
+          <div><strong>{{vm.money(a.monthly)}} / mois</strong><small>Part du club : {{a.clubShare*100}} % · Encaissé : {{vm.money(a.paidClub)}}</small></div>
+          <div class="fan-actions">
+            <button *ngIf="a.status==='offered'" [disabled]="vm.busy" (click)="vm.act('fan-ambassador-confirm',{id:a.id})">Valider l'accord</button>
+            <button class="ghost" *ngIf="a.status==='pending'||a.status==='offered'||a.status==='active'" [disabled]="vm.busy" (click)="vm.act('fan-ambassador-cancel',{id:a.id})">{{a.status==='active'?'Mettre fin':'Retirer'}}</button>
+          </div>
+        </div>
+      </section>
+    </ng-container>
+    <ng-container *ngIf="vm.fanView==='events' && vm.fanExperience as f">
+      <section>
+        <h2>Organiser un événement communautaire</h2>
+        <p>La location et l'organisation sont payées à la réservation. Le prix des billets et l'audience locale influencent la fréquentation. Les recettes sont versées le jour de l'événement.</p>
+        <div class="formgrid">
+          <label>Format<select [(ngModel)]="vm.fanEventKind"><option *ngFor="let e of vm.eventOptions" [value]="e.id">{{e.label}}</option></select></label>
+          <label>Division<select [ngModel]="vm.fanDivisionId" (ngModelChange)="vm.fanEventDivision=$event"><option *ngFor="let d of s.divisions" [value]="d.id">{{vm.teamDisplay(d.name,d.id)}} · {{vm.countryName(d.country)}}</option></select></label>
+          <label>Capacité<input type="number" min="25" max="5000" [(ngModel)]="vm.fanEventCapacity"></label>
+          <label>Billet (€)<input type="number" min="0" max="100" [(ngModel)]="vm.fanEventPrice"></label>
+          <label>Délai avant événement (jours)<input type="number" min="3" max="14" [(ngModel)]="vm.fanEventDays"></label>
+        </div>
+        <div class="cards compact" *ngIf="vm.fanEventQuote as q">
+          <div class="stat"><small>COÛT À LA RÉSERVATION</small><strong>{{vm.money(q.cost)}}</strong></div>
+          <div class="stat"><small>FRÉQUENTATION ESTIMÉE</small><strong>{{q.expected}} / {{vm.fanEventCapacity}}</strong></div>
+          <div class="stat"><small>RECETTES ESTIMÉES</small><strong>{{vm.money(q.revenue)}}</strong></div>
+          <div class="stat"><small>RÉSULTAT ESTIMÉ</small><strong>{{vm.money(q.net)}}</strong></div>
+        </div>
+        <p *ngIf="!vm.eventAvailable">Un événement est déjà planifié ou le délai de 14 jours n'est pas écoulé.</p>
+        <button [disabled]="vm.busy || !vm.eventAvailable || !vm.fanEventQuote" (click)="vm.act('fan-event-plan',{kind:vm.fanEventKind,divisionId:vm.fanDivisionId,capacity:vm.fanEventCapacity,price:vm.fanEventPrice,days:vm.fanEventDays})">Réserver l'événement</button>
+      </section>
+      <section>
+        <h2>Calendrier et billetterie</h2>
+        <p *ngIf="!f.events.length">Aucun événement organisé.</p>
+        <div class="fan-deal" *ngFor="let e of f.events.slice().reverse()">
+          <div><strong>{{vm.eventName(e.kind)}}</strong><small>{{vm.dateLabel(e.day)}} · {{vm.countryName(e.country)}} · {{vm.statusLabel(e.status)}}</small></div>
+          <div><strong>{{e.attendance}} / {{e.capacity}} participants</strong><small>{{vm.money(e.revenue)}} de recettes · {{vm.money(e.cost)}} de frais · +{{e.gained}} supporters</small></div>
+          <button class="ghost" *ngIf="e.status==='planned'" [disabled]="vm.busy" (click)="vm.act('fan-event-cancel',{id:e.id})">Annuler (sans remboursement)</button>
+        </div>
+      </section>
+    </ng-container>
+    <section *ngIf="vm.fanView==='membership' && vm.fanExperience as f">
+      <h2>Club officiel des supporters</h2>
+      <p>Créez un abonnement mensuel facultatif. La conversion dépend de votre popularité, de la fidélité et du prix. La facturation intervient tous les 30 jours de jeu.</p>
+      <label>Prix mensuel (€)<input type="number" min="1" max="15" [(ngModel)]="vm.fanMembershipPrice"></label>
+      <div class="cards compact">
+        <div class="stat"><small>ÉTAT</small><strong>{{f.membership.enabled?'Ouvert':'Fermé'}}</strong></div>
+        <div class="stat"><small>MEMBRES</small><strong>{{f.membership.members | number}}</strong></div>
+        <div class="stat"><small>PROCHAINE FACTURATION</small><strong>{{f.membership.enabled?vm.dateLabel(f.membership.nextDue):'—'}}</strong></div>
+      </div>
+      <div class="fan-actions">
+        <button [disabled]="vm.busy" (click)="vm.act('fan-membership',{enabled:true,price:vm.fanMembershipPrice})">{{f.membership.enabled?'Modifier le tarif':'Ouvrir les adhésions'}}</button>
+        <button class="ghost" *ngIf="f.membership.enabled" [disabled]="vm.busy" (click)="vm.act('fan-membership',{enabled:false,price:f.membership.price})">Fermer les adhésions</button>
+      </div>
+    </section>
+  </ng-container>
+</ng-container>

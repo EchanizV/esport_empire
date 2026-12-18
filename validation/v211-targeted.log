@@ -1,0 +1,124 @@
+TAP version 13
+# Subtest: V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+ok 1 - V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+  ---
+  duration_ms: 100.516697
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+ok 2 - V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+  ---
+  duration_ms: 530.030857
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+ok 3 - V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+  ---
+  duration_ms: 81.944288
+  type: 'test'
+  ...
+# Subtest: V1.7.5 : archivage persistant sans perte de candidatures ni de rapports
+ok 4 - V1.7.5 : archivage persistant sans perte de candidatures ni de rapports
+  ---
+  duration_ms: 356.925325
+  type: 'test'
+  ...
+# Subtest: V1.7.5 : archive uniquement une campagne clôturée de la division concernée
+ok 5 - V1.7.5 : archive uniquement une campagne clôturée de la division concernée
+  ---
+  duration_ms: 180.923498
+  type: 'test'
+  ...
+# Subtest: Catalogue : Samsung Motors est un alias coréen, Basic-Fit est européen, les marques globales sont disponibles
+ok 6 - Catalogue : Samsung Motors est un alias coréen, Basic-Fit est européen, les marques globales sont disponibles
+  ---
+  duration_ms: 1.487979
+  type: 'test'
+  ...
+# Subtest: Le moteur valide le marché choisi, y compris les marchés secondaires autorisés
+ok 7 - Le moteur valide le marché choisi, y compris les marchés secondaires autorisés
+  ---
+  duration_ms: 290.589205
+  type: 'test'
+  ...
+# Subtest: Deux offres exclusives concurrentes le même jour ; la signature bloque uniquement le concurrent incompatible
+ok 8 - Deux offres exclusives concurrentes le même jour ; la signature bloque uniquement le concurrent incompatible
+  ---
+  duration_ms: 466.183775
+  type: 'test'
+  ...
+# Subtest: Les offres simultanées non exclusives du même secteur restent signables
+ok 9 - Les offres simultanées non exclusives du même secteur restent signables
+  ---
+  duration_ms: 217.310327
+  type: 'test'
+  ...
+# Subtest: Suspendre les candidatures empêche les arrivées et les mails ; réouverture et migration persistantes
+ok 10 - Suspendre les candidatures empêche les arrivées et les mails ; réouverture et migration persistantes
+  ---
+  duration_ms: 211.123439
+  type: 'test'
+  ...
+# Subtest: La clôture manuelle retire le vivier et la sélection non envoyée, préserve les invitations et les candidatures indépendantes
+ok 11 - La clôture manuelle retire le vivier et la sélection non envoyée, préserve les invitations et les candidatures indépendantes
+  ---
+  duration_ms: 179.562753
+  type: 'test'
+  ...
+# Subtest: La collecte terminée automatiquement garde son vivier jusqu’à la clôture explicite
+ok 12 - La collecte terminée automatiquement garde son vivier jusqu’à la clôture explicite
+  ---
+  duration_ms: 157.723026
+  type: 'test'
+  ...
+# Subtest: Une ancienne détection clôturée est nettoyée au chargement sans supprimer le rapport
+ok 13 - Une ancienne détection clôturée est nettoyée au chargement sans supprimer le rapport
+  ---
+  duration_ms: 114.255093
+  type: 'test'
+  ...
+# Subtest: Basic-Fit peut être signé avec un sponsor principal exclusif d’un autre secteur
+ok 14 - Basic-Fit peut être signé avec un sponsor principal exclusif d’un autre secteur
+  ---
+  duration_ms: 261.235335
+  type: 'test'
+  ...
+# Subtest: sponsor principal et maillot donnent des motifs distincts, pas une exclusivité sectorielle
+ok 15 - sponsor principal et maillot donnent des motifs distincts, pas une exclusivité sectorielle
+  ---
+  duration_ms: 215.507783
+  type: 'test'
+  ...
+# Subtest: exclusivité réelle : même secteur, dans les deux sens, et contrat non exclusif compatible
+ok 16 - exclusivité réelle : même secteur, dans les deux sens, et contrat non exclusif compatible
+  ---
+  duration_ms: 120.268865
+  type: 'test'
+  ...
+# Subtest: contrats expirés, annulés ou propositions ouvertes ne réservent pas le secteur
+ok 17 - contrats expirés, annulés ou propositions ouvertes ne réservent pas le secteur
+  ---
+  duration_ms: 141.446659
+  type: 'test'
+  ...
+# Subtest: une offre peut devenir incompatible avant la signature et doit expliquer le motif
+ok 18 - une offre peut devenir incompatible avant la signature et doit expliquer le motif
+  ---
+  duration_ms: 123.634519
+  type: 'test'
+  ...
+# Subtest: deux marques inconnues ne constituent pas un secteur commun
+ok 19 - deux marques inconnues ne constituent pas un secteur commun
+  ---
+  duration_ms: 44.825027
+  type: 'test'
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1769.000369

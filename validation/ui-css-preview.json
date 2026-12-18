@@ -1,0 +1,129 @@
+{
+  "css_rules": 515,
+  "checks": [
+    {
+      "view": "dashboard",
+      "width": 1440,
+      "doc": 1440,
+      "viewport": 1440,
+      "main": 1188,
+      "chat": 1416,
+      "cells": []
+    },
+    {
+      "view": "welcome",
+      "width": 1440,
+      "doc": 1440,
+      "viewport": 1440,
+      "main": 1180,
+      "chat": null,
+      "cells": [
+        {
+          "width": 412,
+          "scroll": 412
+        },
+        {
+          "width": 412,
+          "scroll": 412
+        },
+        {
+          "width": 412,
+          "scroll": 412
+        }
+      ]
+    },
+    {
+      "view": "dashboard",
+      "width": 1024,
+      "doc": 1024,
+      "viewport": 1024,
+      "main": 772,
+      "chat": 1000,
+      "cells": []
+    },
+    {
+      "view": "welcome",
+      "width": 1024,
+      "doc": 1024,
+      "viewport": 1024,
+      "main": 1024,
+      "chat": null,
+      "cells": [
+        {
+          "width": 774,
+          "scroll": 774
+        },
+        {
+          "width": 774,
+          "scroll": 774
+        },
+        {
+          "width": 774,
+          "scroll": 774
+        }
+      ]
+    },
+    {
+      "view": "dashboard",
+      "width": 768,
+      "doc": 768,
+      "viewport": 768,
+      "main": 768,
+      "chat": 744,
+      "cells": []
+    },
+    {
+      "view": "welcome",
+      "width": 768,
+      "doc": 768,
+      "viewport": 768,
+      "main": 768,
+      "chat": null,
+      "cells": [
+        {
+          "width": 694,
+          "scroll": 694
+        },
+        {
+          "width": 694,
+          "scroll": 694
+        },
+        {
+          "width": 694,
+          "scroll": 694
+        }
+      ]
+    },
+    {
+      "view": "dashboard",
+      "width": 390,
+      "doc": 390,
+      "viewport": 390,
+      "main": 390,
+      "chat": 382,
+      "cells": []
+    },
+    {
+      "view": "welcome",
+      "width": 390,
+      "doc": 390,
+      "viewport": 390,
+      "main": 390,
+      "chat": null,
+      "cells": [
+        {
+          "width": 332,
+          "scroll": 332
+        },
+        {
+          "width": 332,
+          "scroll": 332
+        },
+        {
+          "width": 332,
+          "scroll": 332
+        }
+      ]
+    }
+  ]
+}

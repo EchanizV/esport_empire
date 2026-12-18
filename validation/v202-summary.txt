@@ -1,0 +1,11 @@
+V2.0.2 — Code readability
+Base checked against original V2.0.1 ZIP, all files identical before formatting.
+81 TS/MJS source files reformatted. Exact AST node and token values checked before version and static-test adaptations (semicolon tokens ignored by comparator; original source semicolons retained by formatter).
+2 HTML templates: original tags, attribute values and nonblank text preserved. Indentation-only whitespace may change.
+32 SCSS files: all non-whitespace characters and cascade order preserved.
+Prisma schema: all non-whitespace characters preserved.
+Engine and imported UI utilities/tests: strict TypeScript compilation successful.
+297/297 regression tests passed (compiled JS, node --test).
+6/6 static release UI tests passed.
+Full Angular/NestJS/Sass build and browser/Docker integration: NOT RUN (npm registry DNS resolution failed, Docker unavailable).
+Prettier configuration added for future edits; CLI not run.

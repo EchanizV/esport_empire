@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.angular/
+.git/
+validation/
+.env
+.env.*
+*.log
+package-lock.json
+CHANGES-*.md
+HISTORIQUE.md
+prisma/schema.prisma

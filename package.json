@@ -1,0 +1,52 @@
+{
+  "name": "esport-empire",
+  "private": true,
+  "version": "2.5.0",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "tsx watch apps/api/src/main.ts",
+    "dev:web": "ng serve --host 127.0.0.1 --proxy-config apps/web/proxy.json",
+    "build": "ng build && tsc -p tsconfig.api.json",
+    "start": "node dist/api/apps/api/src/main.js",
+    "db:setup": "prisma db push",
+    "test": "node --import tsx --test packages/engine/market-decisions.test.ts packages/engine/deadlines.test.ts packages/engine/engine.test.ts packages/engine/release.test.ts apps/web/src/ui/theme.test.ts packages/engine/expansion.test.ts packages/engine/starter.test.ts packages/engine/group-trials.test.ts apps/web/src/ui/action-counts.test.ts apps/web/src/ui/project-selection.test.ts apps/web/src/ui/recruitment-workspace.test.ts packages/engine/recruitment-planning.test.ts packages/engine/scrim-fix.test.ts packages/engine/official-roster.test.ts packages/engine/social-posts.test.ts packages/engine/community-manager.test.ts packages/engine/club-experience.test.ts packages/engine/competition-editor.test.ts packages/engine/next-generation.test.ts packages/engine/sponsor-conflicts.test.ts packages/engine/club-catalog.test.ts packages/engine/imperial-catalog.test.ts packages/engine/prospecting-recruitment.test.ts packages/engine/merchandise-prestige.test.ts apps/web/src/ui/transfer-offers.test.ts packages/engine/commercial-growth.test.ts packages/engine/fan-experience.test.ts && npm run test:release-ui",
+    "sync:players": "tsx scripts/sync-players.ts",
+    "test:endurance": "tsx scripts/endurance.ts",
+    "test:integration": "node --import tsx scripts/integration.ts",
+    "check:release": "npm test && npm run build && npm audit --omit=dev --audit-level=high",
+    "test:catalog": "tsx scripts/catalog-smoke.ts",
+    "test:ui": "node --import tsx --test apps/web/src/ui/theme.test.ts apps/web/src/ui/action-counts.test.ts apps/web/src/ui/project-selection.test.ts apps/web/src/ui/recruitment-workspace.test.ts",
+    "test:styles": "sass --no-source-map apps/web/src/styles.scss dist/validation/styles.css",
+    "sync:leagues": "tsx scripts/sync-leagues.ts",
+    "test:release-ui": "node --test scripts/release-ui.test.mjs",
+    "sync:rosters:preview": "tsx scripts/sync-rosters-preview.ts",
+    "branding:install": "node scripts/install-logo.mjs"
+  },
+  "dependencies": {
+    "@angular/core": "^19.2.0",
+    "@angular/common": "^19.2.0",
+    "@angular/compiler": "^19.2.0",
+    "@angular/platform-browser": "^19.2.0",
+    "@angular/forms": "^19.2.0",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@prisma/client": "^6.19.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "zone.js": "~0.15.0",
+    "express": "^5.1.0"
+  },
+  "devDependencies": {
+    "@angular/cli": "^19.2.0",
+    "@angular-devkit/build-angular": "^19.2.0",
+    "@angular/compiler-cli": "^19.2.0",
+    "@types/node": "^22.0.0",
+    "@types/express": "^5.0.0",
+    "typescript": "~5.7.3",
+    "prisma": "^6.19.0",
+    "tsx": "^4.19.0",
+    "concurrently": "^9.1.0",
+    "sass": "^1.83.0"
+  }
+}

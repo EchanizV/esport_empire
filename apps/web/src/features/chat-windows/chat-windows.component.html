@@ -1,0 +1,83 @@
+<div
+  class="agency-chat"
+  [style.--accent]="vm.uiTheme.accent"
+  *ngIf="vm.agencyChat && vm.state"
+  role="region"
+  aria-label="Conversation avec une agence"
+>
+  <div class="section-heading">
+    <div>
+      <small>MESSAGERIE INSTANTANÉE</small>
+      <h3>{{vm.agencyName(vm.agencyChat)}}</h3>
+    </div>
+    <button class="ghost" (click)="vm.agencyChat=''">✕</button>
+  </div>
+  <div class="chat-scroll" role="log" aria-live="polite">
+    <p class="chat-in">Bonjour, nous pouvons vous proposer des talents libres. Précisez vos critères.</p>
+    <ng-container *ngFor="let x of vm.agencyRequests">
+      <ng-container *ngIf="x.agencyId===vm.agencyChat">
+        <p class="chat-out">Recherche : {{x.role||'Tous les rôles'}} · {{x.maxSalary?vm.money(x.maxSalary):'Budget libre'}}</p>
+        <p class="chat-in">{{x.status==='pending'?'Demande reçue. Réponse prévue le '+vm.dateLabel(x.ready):x.status==='answered'?'Voici les profils disponibles.':vm.statusLabel(x.status)}}</p>
+        <div class="line" *ngFor="let p of vm.agencyPlayers(x)">
+          <button class="text-link" (click)="vm.agencyChat='';vm.showProfile(p)">{{p.name}} · {{p.role}}</button>
+          <button class="ghost" (click)="vm.agencyChat='';vm.choose(p)">Négocier</button>
+        </div>
+      </ng-container>
+    </ng-container>
+    <ng-container *ngFor="let msg of vm.chatMessages">
+      <p [class.chat-in]="msg.sender==='agency'" [class.chat-out]="msg.sender==='manager'">{{msg.text}}<small class="chat-date">{{vm.dateLabel(msg.day)}}</small></p>
+      <ng-container *ngFor="let id of msg.playerIds || []">
+        <div class="line" *ngIf="vm.player(id) as p">
+          <button class="text-link" (click)="vm.showProfile(p);vm.agencyChat=''">{{p.name}} · {{p.role}}</button>
+          <button *ngIf="!p.club" class="ghost" (click)="vm.agencyChat='';vm.choose(p)">Négocier</button>
+        </div>
+      </ng-container>
+    </ng-container>
+    <p *ngIf="vm.error" class="error">{{vm.error}}</p>
+  </div>
+  <div class="chat-composer">
+    <input
+      [(ngModel)]="vm.chatDraft"
+      (keydown.enter)="vm.sendChat()"
+      maxlength="1000"
+      placeholder="Votre message… (ex. recherche Mid, budget 3000 €)"
+    >
+    <button (click)="vm.sendChat()" [disabled]="vm.busy||!vm.chatDraft.trim()||!vm.managed">Envoyer</button>
+  </div>
+  <details>
+    <summary>Recherche structurée</summary>
+    <label>Poste<select [(ngModel)]="vm.agencyRole">
+        <option value="">Tous les rôles</option>
+        <option *ngFor="let r of vm.agencyRoles" [value]="r">{{r}}</option>
+      </select></label>
+    <div class="formgrid">
+      <label>Âge max<input type="number" min="0" [(ngModel)]="vm.agencyMaxAge"></label>
+      <label>Budget mensuel (€)<input type="number" min="0" [(ngModel)]="vm.agencyMaxSalary"></label>
+    </div>
+    <button (click)="vm.requestAgency()" [disabled]="vm.busy||!vm.managed">Envoyer la demande de talents</button>
+  </details>
+</div>
+<div
+  class="agency-chat personal-chat"
+  [style.--accent]="vm.uiTheme.accent"
+  *ngIf="vm.personId && vm.state && vm.personName"
+  role="region"
+  aria-label="Discussion individuelle"
+>
+  <div class="section-heading">
+    <div>
+      <small>DISCUSSION INDIVIDUELLE</small>
+      <h3>{{vm.personName}}</h3>
+    </div>
+    <button class="ghost" (click)="vm.personId=''">✕</button>
+  </div>
+  <div class="chat-scroll" role="log" aria-live="polite">
+    <p class="chat-in">Bonjour, de quoi souhaitez-vous parler ?</p>
+    <p *ngFor="let m of vm.personMessages" [class.chat-in]="m.sender==='contact'" [class.chat-out]="m.sender==='manager'">{{m.text}}<small class="chat-date">{{vm.dateLabel(m.day)}}</small></p>
+    <p *ngIf="vm.error" class="error">{{vm.error}}</p>
+  </div>
+  <div class="chat-composer">
+    <input [(ngModel)]="vm.personDraft" (keydown.enter)="vm.sendPerson()" maxlength="1000" placeholder="Votre message…">
+    <button [disabled]="vm.busy||!vm.personDraft.trim()" (click)="vm.sendPerson()">Envoyer</button>
+  </div>
+</div>

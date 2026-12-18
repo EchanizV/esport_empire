@@ -1,0 +1,378 @@
+// Arena — shared typography, surfaces and interaction states.
+@font-face {
+  font-family: Manrope;
+  src: url('/assets/studio/ui.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: Barlow;
+  src: url('/assets/studio/display.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+:root {
+  --ee-base: #0a0c13;
+  --ee-sidebar: #10131d;
+  --ee-surface: #151925;
+  --ee-raised: #1d2232;
+  --ee-hover: #262c40;
+  --ee-border: #2a3042;
+  --ee-ink: #f6f7fc;
+  --ee-muted: #aab2c8;
+  --ee-positive: #72dfbd;
+  --ee-negative: #ff8296;
+  --ee-accent: #b7a5ff;
+  --ee-radius: 14px;
+  --ee-sidebar-width: 248px;
+  --ee-font-ui: Manrope, system-ui, sans-serif;
+  --ee-font-display: Barlow, Impact, sans-serif;
+  --ee-topbar-height: 72px;
+  color-scheme: dark;
+  scrollbar-color: #424861 transparent;
+  scrollbar-width: thin;
+}
+body {font: 14px/1.55 var(--ee-font-ui); background:var(--ee-base)}
+@mixin icon($name) {
+  mask: url('/assets/studio/#{$name}.svg') center / contain no-repeat;
+  background-color: currentColor;
+  display: inline-block;
+  vertical-align: middle;
+  width: 18px;
+  height: 18px;
+}
+@mixin kicker {
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font: 800 10.5px/1.5 var(--ee-font-ui);
+}
+.app-shell.studio {
+  min-height:100dvh;
+  font: inherit;
+  --panel:var(--ee-surface) !important;
+  --tint:color-mix(in srgb,var(--accent) 10%,var(--ee-surface));
+  &[data-appearance=empire] { --accent:var(--ee-accent) !important; --glow:#24203f !important }
+  @each $name in wallet, users, layers, gamepad-2, mail, settings-2 {
+    .symbol.#{$name} { @include icon($name) }
+  }
+  h1,h2,h3,h4 {color:var(--ee-ink);font-family:var(--ee-font-ui);line-height:1.24;font-weight:800;letter-spacing:-.03em}
+  h2 {font-size:19px}
+  h3 {font-size:15px}
+  small,.muted {color:var(--ee-muted)}
+  small {font-size:11.5px;letter-spacing:.015em}
+  section>small:first-child,.eyebrow,.save-panel>small:first-child,.preseason-banner>div>small {
+    @include kicker;
+    color:var(--accent);
+    margin-bottom:7px;
+  }
+  p {line-height:1.6}
+  section {padding:21px; margin-bottom:16px;box-shadow:none}
+  button,input,select,textarea {font-family:inherit;font-size:13px;letter-spacing:0;max-width:100%}
+  button {
+    border-radius:9px;font-weight:750;line-height:1.35;
+    transition:background .16s,border-color .16s,box-shadow .16s,transform .12s;
+    &:enabled:hover {filter:none}
+    &:enabled:active {transform:scale(.982)}
+    &:disabled {opacity:.53;cursor:not-allowed}
+  }
+  button:not(.ghost,.text-link,.danger,.chosen,.active):not(aside button,nav button,[role=tab],.nav-toggle,.chat-close,.tab) {
+    background:var(--accent); color:#100f1f;
+    &:enabled:hover {background:color-mix(in srgb,var(--accent),white 16%);box-shadow:0 3px 14px #0002}
+  }
+  button.ghost {background:var(--ee-raised);color:#e1e4f2;border-color:#32394c}
+  button.ghost:hover:not(:disabled) {background:var(--ee-hover);border-color:#646c88}
+  button.ghost.chosen,button.chosen,button.ghost.active,button[aria-pressed=true]:not(.danger) {
+    border-color:var(--accent); color:var(--accent);background:var(--tint);
+  }
+  button.danger {background:#ff61720d;color:var(--ee-negative);border-color:#6e394a}
+  button.text-link {color:var(--accent);background:none}
+  label {color:#c6cadd;font-weight:650;font-size:13px}
+  input:not([type=checkbox],[type=radio],[type=color],[type=range]),select,textarea {
+    background-color:#0f121c; border:1px solid #333a50; color:var(--ee-ink);
+    border-radius:9px;min-height:40px;padding-block:9px;min-width:0;
+    &:focus {border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+    &::placeholder {color:#949cb6}
+  }
+  input[type=checkbox],input[type=radio] {accent-color:var(--accent);min-width:17px;min-height:17px}
+  :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+  .formgrid {gap:14px}
+  .line {border-color:var(--ee-border);padding-block:12px}
+  .tablewrap,.table-scroll {border:1px solid var(--ee-border);border-radius:11px}
+  table {font-size:13px;line-height:1.45}
+  table th {background:#10141e;color:#b8c0d8;font-size:11px;font-weight:800;letter-spacing:.035em}
+  table th, table td {padding:12px;border-color:#292e40}
+  tbody tr:hover {background:var(--tint)}
+  .candidate,.contract-preview,.finance-chart,.social-metrics>div,.finance-metrics>div,
+  .agency-card,.mail-list,.mail-body,.chat-window,.player-dialog,.negotiation-dialog,dialog {
+    background:var(--ee-sidebar);border-color:var(--ee-border);border-radius:12px;color:var(--ee-ink)
+  }
+  dialog::backdrop {background:#060713bb;backdrop-filter:blur(5px)}
+  .ui-notice {background:#142724;border-color:#365653;border-radius:12px}
+  .ui-notice strong {color:#b4f7dc}
+  .action-badge,.ee-count {background:#fa708b;color:#220912;font-weight:800;border:0;box-shadow:none;border-radius:9px}
+  .ui-notice button,.inbox-shortcut {display:inline-flex;align-items:center;justify-content:center;gap:7px}
+  header {padding:12px 24px;min-height:var(--header-height);background:#10131dfc;border-bottom:1px solid var(--ee-border);gap:18px}
+  .brand {gap:10px;white-space:nowrap;line-height:1}
+  .brand .imperial-brand-logo {width:42px;height:46px}
+  .brand-name {font:700 22px/1 var(--ee-font-display);letter-spacing:.01em}
+  .brand small {font-size:9px;letter-spacing:.17em;color:#a6aec4;margin-top:4px}
+  .appearance-select {font-size:11px;color:var(--ee-muted)}
+  .appearance-select select {min-height:32px;font-size:12px;padding-block:6px;max-width:128px}
+  .header-info {gap:8px;flex:1}
+  .header-info button {font-size:12px;padding:9px 12px;min-height:38px;white-space:nowrap}
+  .header-date small {font-size:9px;letter-spacing:.1em}
+  .header-info .cash-chip {background:none;border:0;font-size:14px;letter-spacing:-.025em;white-space:nowrap}
+  .layout>main {padding:24px clamp(18px,2.2vw,40px) 64px;min-width:0;max-width:1650px;width:100%;margin-inline:auto}
+  aside {padding:20px 14px;scrollbar-width:thin}
+  .team-identity {display:flex;gap:12px;align-items:center;min-width:0;margin:0 2px 15px}
+  .team-identity .club-emblem {display:grid;place-items:center;flex:none;margin:0;width:38px;height:38px;border:1px solid #514572;background:var(--tint);color:var(--accent);font-size:14px;border-radius:11px}
+  .team-identity h3 {margin:0;overflow-wrap:anywhere;font-size:15px;text-align:left}
+  .active-context {padding:0 0 14px;background:none;border:0;border-bottom:1px solid var(--ee-border);border-radius:0}
+  .active-context>small {display:none}
+  .active-context select,.nav-search input {margin:0 0 8px;min-height:36px;font-size:12px;background-color:var(--ee-base)}
+  .active-context .expansion-shortcut {background:transparent;color:var(--accent);font-size:12px}
+  .nav-search {position:relative;padding:0;margin:0 0 8px}
+  .nav-search:before {content:'';position:absolute;left:11px;top:11px;color:var(--ee-muted);@include icon(search);width:15px;height:15px}
+  .nav-search input {padding-left:34px;width:100%}
+  aside .nav-group .nav-toggle { @include kicker; color:#969fb9 !important;font-weight:800 !important;min-height:33px;padding:4px 9px}
+  .nav-children {padding:0;gap:2px}
+  .nav-children button {font-size:13px;font-weight:600;min-height:37px;margin:0;gap:10px;padding:8px 11px;border:0;color:#c0c6d9}
+  .nav-children button.active {background:var(--tint);color:var(--accent);border:0;box-shadow:inset 3px 0 var(--accent);font-weight:800}
+  .nav-icon {color:inherit}
+  .nav-icon svg {width:17px;height:17px}
+  .page-hero {background:none;border:0;padding:0;min-height:0;margin:0 0 22px;display:block}
+  .page-hero h1 {font-size:32px;letter-spacing:-.045em;margin:4px 0}
+  .page-hero p {color:#bcc4db;font-size:13px;margin:5px 0 0}
+  .page-hero .eyebrow {color:var(--accent)}
+  .welcome-intro,.page-hero.home-hero {
+    position:relative;overflow:hidden;border:1px solid #363955;
+    background:linear-gradient(90deg,#0f1021f5 0%,#101124b8 32%,#0a0d1600 72%),url('/assets/studio/arena.png') center 53% / cover;
+    border-radius:17px;
+  }
+  .page-hero.home-hero {padding:24px 28px;margin-bottom:16px}
+  .page-hero.home-hero h1 {font:700 clamp(38px,3.8vw,60px)/1 var(--ee-font-display);text-transform:uppercase;letter-spacing:-.02em}
+  .customize {position:absolute;right:16px;bottom:16px;font-size:12px;background:#0e1020d9!important;border-color:#ffffff30!important;display:flex;align-items:center;gap:7px}
+  .customize i.symbol {width:15px;height:15px}
+}
+
+// Career hub and management dashboard.
+.app-shell.studio {
+  .welcome {max-width:1320px;padding:26px 4vw 56px}
+  .welcome-intro {max-width:none;padding:36px 40px;margin-bottom:22px;text-align:left}
+  .welcome-intro .eyebrow {color:#d1c5ff;display:flex;align-items:center;gap:10px}
+  .welcome-intro .eyebrow i {width:22px;height:2px;background:#b8a5ff}
+  .welcome-intro h1 {
+    font:700 clamp(38px,4.7vw,72px)/1 var(--ee-font-display);
+    text-transform:uppercase;letter-spacing:-.02em;margin:12px 0;
+  }
+  .welcome-intro .hero-accent {background:none;color:#b5a2ff;-webkit-text-fill-color:currentColor}
+  .welcome-intro p {font-size:15px;color:#c3c6d9;margin-bottom:22px;max-width:52%}
+  .start-actions {display:flex;gap:10px;flex-wrap:wrap}
+  .start-actions button {max-width:min(100%,360px);overflow-wrap:anywhere;min-height:44px;padding-inline:20px}
+  .start-actions .ghost {background:#151728ad;border-color:#ffffff30}
+  .welcome-grid {grid-template-columns:minmax(0,1.9fr) minmax(320px,1fr);gap:22px}
+  .welcome-grid .save-panel {grid-row:auto;max-height:calc(100dvh - 116px);overflow:auto;scrollbar-width:thin}
+  .welcome-grid .save-panel,.career-setup>section {padding:26px}
+  .welcome-grid h2 {font-size:23px;margin-bottom:20px}
+  .welcome-grid h3 {margin-top:22px;margin-bottom:12px}
+  .career-setup {scroll-margin-top:96px;outline:0}
+  .career-setup label {margin:14px 0;gap:7px}
+  .career-setup select,.career-setup input {min-height:45px;padding-left:14px;font-size:14px}
+  .career-setup>section>button:last-child {width:100%;min-height:48px;margin-top:12px}
+  .career-role-grid {gap:12px}
+  .career-role-card,.status-picks button {
+    display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:7px;
+    background:#10141e;padding:16px;border-radius:12px;position:relative;
+  }
+  .career-role-card small {font-size:10px;letter-spacing:.08em}
+  .career-role-card strong {font-size:14px}
+  .career-role-card span,.status-picks small {font-size:12px;line-height:1.55;color:var(--ee-muted);font-weight:500}
+  .career-role-card.chosen small,.status-picks button.chosen small:last-child {color:var(--accent)}
+  .career-role-card.chosen:after {content:'';position:absolute;top:11px;right:11px;@include icon(check)}
+  .status-picks {grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}
+  .status-picks button small:last-child {margin-top:auto;font-weight:800;font-size:14px}
+  .quick-games button {margin:0 6px 6px 0;font-size:12px}
+  .save-panel .save-row {padding:16px 0;border-color:var(--ee-border);gap:9px}
+  .save-row:last-of-type {border:0}
+  .save-name {display:block;position:relative;padding-left:53px;margin-bottom:6px}
+  .save-name:before {content:'';@include icon(shield);width:29px;height:29px;color:var(--accent);position:absolute;left:4px;top:9px}
+  .save-name strong {font-size:16px;letter-spacing:-.02em}
+  .save-name small {font-size:11px;line-height:1.6;margin-top:3px}
+  .save-panel button.load-save {grid-column:1;grid-row:2}
+  .save-panel button.copy-save {grid-column:2;grid-row:2}
+  .empty-crest {text-align:center;padding:22px 0 0}
+  .empty-crest .imperial-welcome-logo {margin:auto;width:80px;height:80px}
+  .empty-crest+p {text-align:center;font-size:13px;margin:12px auto 28px;max-width:240px}
+  .dashboard-metrics {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+  button.ghost.metric {
+    text-align:left;position:relative;display:block;padding:18px 20px;min-width:0;
+    background:var(--ee-surface);border:1px solid var(--ee-border);border-radius:14px;
+    --stat:#6ee0bc;
+    &:nth-child(2) {--stat:#b6a1ff}
+    &:nth-child(3) {--stat:#7ccaff}
+    &:nth-child(4) {--stat:#ffc67d}
+    small {@include kicker;color:#b6bed4;display:inline}
+    i.symbol {margin-right:8px;color:var(--stat)}
+    h2 {margin:12px 0 0;font-size:clamp(20px,1.9vw,30px);letter-spacing:-.045em}
+    &:after {content:'';@include icon(arrow-up-right);color:#727c97;position:absolute;right:14px;top:18px;width:15px;height:15px}
+    &:hover {border-color:var(--stat);background:var(--ee-raised)}
+  }
+  .preseason-banner {
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #3b3658;
+    background:linear-gradient(102deg,#212037,#171926);padding:17px 22px;
+    &:before {content:'';@include icon(calendar);width:27px;height:27px;color:var(--accent)}
+    div {flex:1}
+    h2 {font-size:17px;margin:0}
+    p {font-size:12px;margin:4px 0 0}
+    small {margin-bottom:3px}
+  }
+  .brief-grid,.dashboard-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:16px}
+  .brief-grid>section,.dashboard-grid>section {min-width:0;margin:0 0 16px}
+  .brief-grid:empty {display:none}
+  .ee-action-panel,.ee-media-preview,.next-match,.goals {background:var(--ee-surface);border-color:var(--ee-border)}
+  .ee-action-grid {display:flex;flex-wrap:wrap;gap:8px}
+  .ee-action-grid button.ghost {display:flex;align-items:center;gap:10px;font-size:12px;min-height:37px}
+  .ee-media-preview p {font-size:13px;line-height:1.7}
+  .next-match .versus {color:var(--accent);font:700 19px var(--ee-font-display)}
+  .goals progress {appearance:none;width:100%;height:6px;accent-color:var(--accent);margin-bottom:14px;border:none}
+  progress::-webkit-progress-bar {background:var(--ee-border);border-radius:6px}
+  progress::-webkit-progress-value {background:var(--accent);border-radius:6px}
+  .news-feed {max-height:410px;overflow:auto}
+  .news-feed .news-entry {font-size:13px;padding:12px 0}
+  .news-feed .news-entry:before {width:5px;height:5px}
+  .ee-widget-picker {display:flex;flex-wrap:wrap;gap:8px}
+  @media(min-width:1181px) {
+    header {padding-inline:22px}
+    header .brand {min-width:203px}
+  }
+  @media(max-width:1250px) {
+    &.in-game header {position:relative;flex-wrap:wrap;gap:10px}
+    .header-info {flex:1 1 100%;justify-content:flex-start}
+    aside {top:0;max-height:100dvh}
+  }
+  @media(max-width:1000px) {
+    .welcome-grid {grid-template-columns:minmax(0,1fr)}
+    .welcome-grid .save-panel {position:static;max-height:none;grid-row:1}
+    .welcome-grid .save-panel:has(.empty-crest) {grid-row:auto}
+    .dashboard-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:900px) {
+    aside {padding:10px 16px;max-height:none}
+    .layout>main {padding:16px}
+    .team-identity {margin-top:16px}
+    aside .mobile-nav-toggle {color:var(--ee-ink);width:100%;text-align:left}
+    .nav-group {min-width:200px}
+    .welcome-intro {padding:28px}
+    .welcome-intro p {max-width:60%}
+    header {padding:12px 16px}
+  }
+  @media(max-width:650px) {
+    .welcome {padding:14px}
+    .welcome-intro {padding:24px 18px;background-position:65% center;margin-bottom:14px}
+    .welcome-intro h1 {font-size:39px;max-width:65%}
+    .welcome-intro .eyebrow {font-size:9px}
+    .welcome-intro p {font-size:13px;max-width:70%;color:#e3e3ed}
+    .start-actions {gap:8px}
+    .start-actions button {width:100%;min-height:42px}
+    .welcome-grid {gap:0}
+    .welcome-grid .save-panel,.career-setup>section,section {padding:16px}
+    .appearance-select {font-size:0;gap:0}
+    .brand .imperial-brand-logo {width:34px;height:38px}
+    .brand-name {font-size:19px}
+    .appearance-select select {max-width:112px}
+    .header-info {display:grid;grid-template-columns:1fr auto auto;gap:6px}
+    .header-info .header-date {padding:0}
+    .header-info .cash-chip {padding:3px;font-size:13px}
+    .header-info button {min-width:0;padding:8px;font-size:11px;white-space:normal}
+    .header-info button:last-child {position:absolute;top:12px;right:12px}
+    &.in-game .appearance-select {margin-right:70px}
+    .page-hero.home-hero {padding:18px;background-position:65% center}
+    .page-hero.home-hero h1 {font-size:32px;max-width:75%}
+    .page-hero p {font-size:12px}
+    .customize {position:static;margin-top:10px;padding:7px 10px}
+    .dashboard-metrics {gap:9px}
+    button.ghost.metric {padding:13px}
+    button.ghost.metric:after {display:none}
+    button.ghost.metric small {font-size:9px}
+    button.ghost.metric i.symbol {width:15px;height:15px}
+    button.ghost.metric h2 {font-size:20px;margin-top:8px}
+    .preseason-banner {padding:16px;gap:10px}
+    .preseason-banner:before {display:none}
+    .preseason-banner div,.preseason-banner button {flex-basis:100%}
+    .brief-grid,.dashboard-grid {gap:0;grid-template-columns:minmax(0,1fr)}
+    .section-heading {flex-wrap:wrap;gap:8px}
+    .layout>main {padding:12px}
+    .ui-notice {top:auto;bottom:15px}
+  }
+  @media(max-width:380px) {
+    .brand-name {font-size:16px}
+    .brand small {font-size:7px}
+    .appearance-select select {max-width:90px}
+    .header-info button:last-child {padding-inline:5px}
+  }
+}
+
+// Navigation, competition standings and compact data views.
+.app-shell.studio {
+  .layout>main {margin-block:0}
+  .page-hero:focus {outline:0}
+  .nav-search input {padding-right:60px}
+  .nav-search:after {content:'Ctrl K';position:absolute;right:9px;top:8px;pointer-events:none;border:1px solid #363b4e;border-radius:4px;padding:1px 5px;color:#aab1c4;font-size:10px}
+  .fan-meter i {background:var(--accent)}
+  .fan-tabs button.ghost.fan-active,.scope-toggle button.ghost.chosen,
+  .finance-tabs button.ghost.chosen {color:var(--accent);border-color:var(--accent);background:var(--tint)}
+  .cards .stat,.fixture,.competition-panel,.ee-competition-choices button,
+  .recruit-workspace-header,.candidate,.ee-widget-picker,.generation-panel,
+  .staff-card,.chat-panel,.agency-card,.recruit-contract-dialog,.chat-window,.profile-card {
+    border-color:var(--ee-border);background-color:var(--ee-surface);
+  }
+  .cards .stat,.finance-metrics>div,.competition-panel,.fixture {background:var(--ee-sidebar)}
+  .competition-panel {padding:16px;border-radius:12px}
+  .competition-panel h3 {margin-top:0}
+  .standing {font-size:13px;padding:7px 10px;gap:8px}
+  .standing strong {color:#bac1d8;font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .standing .position {display:inline-block;min-width:28px;color:var(--ee-muted);font-variant-numeric:tabular-nums}
+  .standing.own-team {background:var(--tint);box-shadow:inset 3px 0 var(--accent);border-radius:7px;color:var(--accent);font-weight:750}
+  .mail-list>label {display:grid;grid-template-columns:1fr;gap:6px;min-width:0}
+  .mail-list>label>* {width:100%}
+  .mail-empty:before,.squad-empty:before {content:'';@include icon(mail);display:block;width:34px;height:34px;color:var(--accent);margin:0 auto 15px}
+  .mail-reader .mail-body {padding:18px;line-height:1.75}
+  .squad-empty {padding:32px 10px;text-align:center}
+  .squad-empty:before {@include icon(users);width:36px;height:36px}
+  .squad-empty button {margin:4px}
+  .player-list table td:first-child .text-link {font-weight:800;padding:0}
+  .player-list table td small {font-size:11px}
+  .player-list td:nth-child(5),.player-list td:nth-child(8),.player-list td:nth-child(9) {font-variant-numeric:tabular-nums;white-space:nowrap}
+  .player-list table th {letter-spacing:.04em}
+  @media(min-width:901px) {
+    .player-list table th:first-child,.player-list table td:first-child {
+      position:sticky;left:0;z-index:1;background:var(--ee-sidebar);box-shadow:1px 0 var(--ee-border)
+    }
+  }
+  @media(max-width:900px) {
+    .player-list:has(table) {background:none;border:0;padding:0;overflow:visible}
+    .player-list table,.player-list tbody {display:block;width:100%;min-width:0}
+    .player-list table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+    .player-list table tr {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:0 0 12px;padding:16px;background:var(--ee-surface);border:1px solid var(--ee-border);border-radius:13px}
+    .player-list table tr td {display:block;border:0;padding:0;min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:left}
+    .player-list td:not(:first-child,:last-child):before {content:attr(data-label);display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ee-muted);margin-bottom:3px}
+    .player-list td:first-child {grid-column:1/-1}
+    .player-list td:first-child .text-link {font-size:18px}
+    .player-list td:last-child {align-self:end}
+    .player-list td:last-child button {width:100%}
+    .nav-search:after {display:none}
+  }
+  @media(max-width:650px) {
+    .welcome-intro {background-position:70% 50%}
+    .welcome-intro p {max-width:62%}
+    .career-role-card small {max-width:86%}
+    .finance-metrics,.cards.compact {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .finance-metrics>div,.cards.compact>div {min-width:0;overflow-wrap:anywhere}
+    .competition-panel {padding:10px}
+    .standing {padding-inline:7px}
+    .standing .position {min-width:20px}
+    .mail-list {max-height:430px}
+    .line>span,.formgrid>*,.line>div,.fixture>div {min-width:0;overflow-wrap:anywhere}
+    .formgrid label input:not([type=checkbox],[type=radio]),.formgrid select {width:100%}
+  }
+}

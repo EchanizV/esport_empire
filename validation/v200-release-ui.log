@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: la page des réseaux contient uniquement la commande de publication globale
+ok 1 - la page des réseaux contient uniquement la commande de publication globale
+  ---
+  duration_ms: 3.224161
+  type: 'test'
+  ...
+# Subtest: le serveur et le frontend utilisent le même identifiant de version, HTML non mis en cache
+ok 2 - le serveur et le frontend utilisent le même identifiant de version, HTML non mis en cache
+  ---
+  duration_ms: 3.646919
+  type: 'test'
+  ...
+# Subtest: les interpolations du calendrier ne contiennent pas de pseudo-balises HTML
+ok 3 - les interpolations du calendrier ne contiennent pas de pseudo-balises HTML
+  ---
+  duration_ms: 4.007563
+  type: 'test'
+  ...
+# Subtest: éditeur de compétitions : formats, modification et sélection explicite des adversaires
+ok 4 - éditeur de compétitions : formats, modification et sélection explicite des adversaires
+  ---
+  duration_ms: 2.522779
+  type: 'test'
+  ...
+# Subtest: V2 : match interactif, calendrier, programme et contre-offre accessibles
+ok 5 - V2 : match interactif, calendrier, programme et contre-offre accessibles
+  ---
+  duration_ms: 2.355584
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 86.203629

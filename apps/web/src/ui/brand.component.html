@@ -1,0 +1,12 @@
+<ng-container *ngIf="large; else compact">
+  <img class="imperial-welcome-logo" src="assets/studio/crest.png" (error)="fallback($event)" alt="Esport Empire">
+</ng-container>
+<ng-template #compact>
+  <div class="brand">
+    <img class="imperial-brand-logo" src="assets/studio/crest.png" (error)="fallback($event)" alt="">
+    <div>
+      <span class="brand-name">ESPORT <b>EMPIRE</b></span>
+      <small>MANAGER  /  V{{release}}</small>
+    </div>
+  </div>
+</ng-template>

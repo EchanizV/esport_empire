@@ -1,0 +1,13 @@
+TAP version 13
+# Subtest: UI : couleurs de club validées et lisibles
+ok 1 - UI : couleurs de club validées et lisibles
+  ---
+  duration_ms: 0.933608
+  type: 'test'
+  ...
+# Subtest: UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+ok 2 - UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+  ---
+  duration_ms: 0.769521
+  type: 'test'
+  ...

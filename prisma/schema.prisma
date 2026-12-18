@@ -1,0 +1,35 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model Career {
+  id         String    @id @default(uuid())
+  state      Json
+  version    Int       @default(0)
+  updatedAt  DateTime  @updatedAt
+}
+
+model RealPlayerBiography {
+  identityKey   String    @id
+  providerId    Int?      @unique
+  name          String?
+  birthday      String?
+  nationality   String?
+  imageUrl      String?
+  teamName      String?
+  teamImageUrl  String?
+  providerRole  String?
+  source        String
+  verifiedAt    DateTime  @default(now())
+}
+
+model RealLeagueMedia {
+  leagueId    String    @id
+  providerId  Int
+  name        String
+  imageUrl    String
+  verifiedAt  DateTime  @default(now())
+}

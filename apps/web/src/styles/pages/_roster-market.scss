@@ -1,0 +1,84 @@
+.app-shell .tablewrap {
+  border-radius:var(--ee-radius);
+  max-width:100%;
+  scrollbar-color:#3e4c65 #111827;
+}
+.app-shell table {
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.app-shell th {
+  background:#111a29;
+  color:#b9c6db;
+  font-size:10px;
+  letter-spacing:.8px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+.app-shell th,.app-shell td {
+  padding:11px 13px;
+  border-color:#283449;
+}
+.app-shell tbody tr:nth-child(even) {
+  background:#ffffff03;
+}
+.app-shell tbody tr:hover {
+  background:#ffffff08;
+}
+.app-shell .highlight {
+  background:color-mix(in srgb,var(--accent) 13%,var(--ee-surface));
+}
+.app-shell .scope-toggle button,.app-shell .finance-tabs button {
+  padding:8px 13px;
+}
+.profile-heading .avatar {
+  width:62px;
+  height:62px;
+  border-radius:15px;
+  background:color-mix(in srgb,var(--accent) 18%,#182238);
+  color:var(--accent);
+  border:1px solid var(--ee-border);
+}
+.profile-heading h2 {
+  font-size:28px;
+  letter-spacing:-.8px;
+}
+.app-shell .profile-details {
+  gap:10px;
+}
+.app-shell .profile-details>div {
+  background:#0f1827;
+  border-color:var(--ee-border);
+  padding:13px;
+  border-radius:9px;
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+.app-shell .negotiation-overlay {
+  background:#040812b8;
+  backdrop-filter:blur(7px);
+  z-index:1000;
+}
+.app-shell .profile-overlay {
+  z-index:1010;
+}
+.app-shell .negotiation-dialog {
+  background:var(--ee-surface);
+  border:1px solid var(--ee-border);
+  border-radius:16px;
+  box-shadow:0 30px 90px #0009;
+}
+.app-shell .agency-card {
+  background:#101a29;
+  border-color:var(--ee-border);
+  padding:16px;
+}
+.app-shell .agency-card:hover {
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--ee-border));
+}
+.app-shell .formgrid {
+  gap:12px;
+}
+.app-shell .formgrid label {
+  min-width:0;
+}

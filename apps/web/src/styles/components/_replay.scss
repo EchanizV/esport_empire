@@ -1,0 +1,22 @@
+.replay-hud {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+  font-size:.85rem
+}
+.replay-momentum {
+  height:5px;
+  border-radius:4px;
+  background:#a95664;
+  overflow:hidden
+}
+.replay-momentum i {
+  display:block;
+  height:100%;
+  background:#6098df;
+  transition:width .2s
+}
+.replay-board svg circle {
+  transition:cx .15s,cy .15s,r .15s
+}

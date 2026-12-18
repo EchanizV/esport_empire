@@ -1,0 +1,1 @@
+336/336 functional tests; 14/14 static checks; TypeScript checks passed. Angular build unverified (npm DNS failure).

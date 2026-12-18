@@ -1,0 +1,280 @@
+* {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  background:#0b0e18;
+  color:#e8eaf5;
+  font:15px system-ui,sans-serif
+}
+header {
+  position:sticky;
+  top:0;
+  background:#121625;
+  border-bottom:1px solid #252b40;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 28px;
+  gap:15px;
+  z-index:2
+}
+.brand {
+  font-size:20px;
+  letter-spacing:2px;
+  font-weight:800
+}
+.brand b,.eyebrow {
+  color:#a397ff
+}
+small {
+  display:block;
+  color:#9da6c0;
+  font-size:11px;
+  letter-spacing:1px
+}
+.header-info {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap
+}
+button,input,select {
+  font:inherit;
+  border:1px solid #39415b;
+  border-radius:7px;
+  padding:10px 13px;
+  color:#e8eaf5;
+  background:#1a2032
+}
+button {
+  background:#6855da;
+  border-color:#6855da;
+  cursor:pointer;
+  font-weight:600
+}
+button:hover {
+  filter:brightness(1.15)
+}
+button:disabled {
+  opacity:.45;
+  cursor:not-allowed
+}
+.ghost {
+  background:transparent;
+  border-color:#39415b
+}
+.danger {
+  background:#a83e50
+}
+.layout {
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  min-height:90vh
+}
+aside {
+  background:#121625;
+  padding:24px 12px;
+  border-right:1px solid #252b40
+}
+aside h3 {
+  padding:0 12px
+}
+aside button {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  border:0;
+  margin:4px 0;
+  color:#aab2c9
+}
+aside button.active {
+  background:#25244b;
+  color:#fff
+}
+aside small {
+  padding:20px 10px
+}
+main {
+  padding:32px;
+  max-width:1450px;
+  width:100%;
+  margin:auto;
+  align-self:start
+}
+.welcome {
+  max-width:780px;
+  padding-top:60px
+}
+h1 {
+  font-size:36px;
+  margin:12px 0 24px
+}
+h2 {
+  font-size:20px;
+  margin-top:0
+}
+p {
+  color:#aab2c9;
+  line-height:1.55
+}
+section {
+  background:#151a2a;
+  border:1px solid #282f45;
+  border-radius:12px;
+  padding:22px;
+  margin-bottom:16px
+}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:14px
+}
+.cards section {
+  margin-bottom:14px
+}
+.cards h2 {
+  margin:12px 0
+}
+.eyebrow {
+  font-size:12px;
+  letter-spacing:2px;
+  font-weight:700
+}
+label {
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-bottom:14px;
+  color:#bac2d7
+}
+.formgrid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px
+}
+.line {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:12px 0;
+  border-bottom:1px solid #2b3146
+}
+.negative,.error {
+  color:#ff899b
+}
+.error {
+  padding:15px 28px;
+  background:#401d30
+}
+.tablewrap {
+  overflow:auto
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap
+}
+td,th {
+  text-align:left;
+  padding:12px;
+  border-bottom:1px solid #30364c
+}
+th {
+  color:#9ba6c2;
+  font-size:12px
+}
+.design {
+  display:flex;
+  align-items:center;
+  gap:40px;
+  flex-wrap:wrap
+}
+.design>div {
+  flex:1;
+  min-width:220px
+}
+input[type=color] {
+  height:42px;
+  width:100%
+}
+@media(max-width:800px) {
+  header {
+    position:static;
+    flex-wrap:wrap
+  }
+  .layout {
+    display:block
+  }
+  aside {
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px
+  }
+  aside button {
+    width:auto
+  }
+  aside small {
+    display:none
+  }
+  main {
+    padding:18px
+  }
+}
+.tag {
+  display:inline-block;
+  background:#25244b;
+  border:1px solid #494281;
+  border-radius:6px;
+  padding:6px 10px;
+  margin:4px
+}
+.highlight {
+  background:#29254a;
+  color:#c7bcff
+}
+.report {
+  margin:18px 0;
+  padding:16px;
+  border:1px solid #343b54;
+  border-radius:8px
+}
+.report h3 {
+  margin:0
+}
+.report .line {
+  padding:7px 0
+}
+.candidate {
+  padding:16px 0;
+  border-bottom:1px solid #30364c
+}
+.action-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px
+}
+.message {
+  background:#1d2336;
+  border-left:3px solid #7666d9;
+  padding:12px;
+  margin:8px 0;
+  border-radius:4px
+}
+.message small {
+  margin-bottom:5px
+}
+.inline-check {
+  display:flex;
+  flex-direction:row;
+  align-items:center
+}
+.formgrid>button {
+  align-self:end;
+  margin-bottom:14px
+}
+.candidate h2 {
+  margin-bottom:6px
+}

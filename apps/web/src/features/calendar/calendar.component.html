@@ -1,0 +1,314 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Calendrier'||vm.tab==='Compétitions personnalisées'">
+    <section *ngIf="vm.tab==='Compétitions personnalisées'" class="custom-competition">
+      <small>ORGANISATION / INVITATIONAL</small>
+      <h2>{{vm.customEditId?'Modifier la compétition':'Créer une compétition'}}</h2>
+      <p>Organisez une compétition amicale indépendante de votre championnat officiel.</p>
+      <div class="formgrid">
+        <label>Nom<input [(ngModel)]="vm.customName" maxlength="60"></label>
+        <label>Équipe<select [ngModel]="vm.customTeamId" [disabled]="!!vm.customEditId" (ngModelChange)="vm.changeCustomTeam($event)">
+            <option *ngFor="let d of s.divisions" [value]="d.id">{{d.name}} · {{vm.title(d.game)}}</option>
+          </select></label>
+        <label>Type<select [(ngModel)]="vm.customFormat">
+            <option value="league">Championnat simple</option>
+            <option value="double">Championnat aller-retour</option>
+            <option value="cup">Coupe à élimination directe</option>
+          </select></label>
+        <label>Format<select [(ngModel)]="vm.customBestOf">
+            <option [ngValue]="1">BO1</option>
+            <option [ngValue]="3">BO3</option>
+            <option [ngValue]="5">BO5</option>
+          </select></label>
+        <label>Début dans (jours)<input type="number" min="1" max="90" [(ngModel)]="vm.customDelay"></label>
+        <label>Intervalle<select [(ngModel)]="vm.customInterval">
+            <option [ngValue]="3">3 jours</option>
+            <option [ngValue]="7">7 jours</option>
+            <option [ngValue]="14">14 jours</option>
+          </select></label>
+      </div>
+      <div *ngIf="!vm.customEditId">
+        <h3>Adversaires · {{vm.customOpponents.length}} / 7</h3>
+        <label>Rechercher un club ou une ligue<input [(ngModel)]="vm.customSearch" placeholder="Nom du club, ligue…"></label>
+        <div class="custom-opponents ee-competition-choices">
+          <button
+            type="button"
+            class="ghost"
+            *ngFor="let c of vm.customFiltered"
+            [class.chosen]="vm.customOpponents.includes(c.id)"
+            [attr.aria-pressed]="vm.customOpponents.includes(c.id)"
+            [disabled]="vm.customOpponents.length>=7&&!vm.customOpponents.includes(c.id)"
+            (click)="vm.toggleCustomOpponent(c.id,!vm.customOpponents.includes(c.id))"
+          ><strong>{{c.name}}</strong><small>{{vm.leagueLabel(c.league)}}</small></button>
+        </div>
+        <p *ngIf="!vm.customFiltered.length">Aucun club trouvé.</p>
+      </div>
+      <p *ngIf="vm.customEditId">Les participants restent inchangés.</p>
+      <p>Championnat : 2, 4, 6 ou 8 équipes. Coupe : 2, 4 ou 8 équipes. Battle Royale non pris en charge.</p>
+      <div class="actions">
+        <button [disabled]="vm.busy||!vm.customValid||!vm.customName.trim()" (click)="vm.createCustom()">{{vm.customEditId?'Enregistrer les modifications':'Créer la compétition'}}</button>
+        <button class="ghost" *ngIf="vm.customEditId" (click)="vm.resetCustom()">Abandonner la modification</button>
+      </div>
+      <div class="competition-panel" *ngFor="let c of vm.customRows">
+        <div class="section-heading">
+          <div>
+            <h3>{{c.name}}</h3>
+            <small>{{vm.title(c.game)}} · {{c.formatLabel}} · BO{{c.bestOf}} · {{c.status}} · Phase {{c.round}}/{{c.totalRounds}}</small>
+          </div>
+          <div class="actions">
+            <button
+              class="ghost"
+              *ngIf="c.status==='scheduled' && c.start > s.day"
+              [disabled]="vm.busy"
+              (click)="vm.editCustom(c)"
+            >Modifier</button>
+            <button
+              class="ghost"
+              *ngIf="c.status==='active'||c.status==='scheduled'"
+              [disabled]="vm.busy"
+              (click)="vm.act('custom-cancel',{id:c.id})"
+            >Annuler</button>
+          </div>
+        </div>
+        <ng-container *ngIf="c.format==='cup';else customStandings">
+          <div class="line" *ngFor="let r of c.cupResults">
+            <span>Tour {{r.round}} · {{vm.customTeamName(c,r.home)}} / {{vm.customTeamName(c,r.away)}}</span>
+            <strong>{{r.score?r.score.join(' – '):'Exemption'}} · {{r.winner?vm.customTeamName(c,r.winner):'Aucun qualifié'}}</strong>
+          </div>
+          <p *ngIf="!c.cupResults?.length">Tableau initial : les équipes seront appariées dans l’ordre de sélection.</p>
+          <div class="line" *ngFor="let t of c.teams">
+            <span>{{t.name}}</span>
+            <small>{{t.wins}} V · {{t.losses}} D</small>
+          </div>
+        </ng-container>
+        <ng-template #customStandings>
+          <div class="line" *ngFor="let r of c.table;let rank=index">
+            <span>{{rank+1}}. {{r.name}}</span>
+            <strong>{{r.wins}} V · {{r.losses}} D · {{r.draws}} N · {{r.wins*3+r.draws}} pts</strong>
+          </div>
+        </ng-template>
+        <p *ngIf="c.status==='complete'">
+          <strong>Vainqueur : {{c.winner?vm.customTeamName(c,c.winner):(c.format==='cup'?'Aucun':'Classement final')}}</strong>
+        </p>
+        <p *ngIf="c.status==='active'||c.status==='scheduled'">Prochaine phase : {{vm.dateLabel(c.start+c.round*c.interval)}}</p>
+      </div>
+    </section>
+    <section *ngIf="vm.tab==='Calendrier'">
+      <h2>Centre des compétitions</h2>
+      <div *ngFor="let c of vm.competitionRows" class="competition-panel">
+        <h3>{{c.name}} · {{c.league}}</h3>
+        <div class="line standing" [class.own-team]="r.own" *ngFor="let r of c.table">
+          <span><b class="position">{{r.rank}}</b> {{r.name}} <b *ngIf="r.own">· Vous</b></span>
+          <strong>{{r.wins}} V · {{r.losses}} D <span *ngIf="r.points">· {{r.points}} pts</span></strong>
+        </div>
+        <h4>Phases finales et tournois à venir</h4>
+        <div class="line" *ngFor="let f of c.schedule">
+          <span>{{f.name}} — {{f.phase}}<small>{{f.teams}}</small></span>
+          <strong>{{vm.dateLabel(f.day)}}</strong>
+        </div>
+        <p *ngIf="!c.schedule.length">Aucune phase finale annoncée.</p>
+      </div>
+      <small>SAISON EN COURS</small>
+      <h2>Prochaines rencontres</h2>
+      <div class="formgrid">
+        <label>Équipe<select [ngModel]="vm.calendarTeam" (ngModelChange)="vm.changeCalendarTeam($event)">
+            <option value="">Toutes mes équipes</option>
+            <option *ngFor="let d of s.divisions" [value]="d.id">{{vm.teamDisplay(d.name,d.id)}} · {{vm.title(d.game)}} · {{vm.league(d).name}}</option>
+          </select></label>
+        <label>Résultats affichés<select [(ngModel)]="vm.calendarScope" (ngModelChange)="vm.matchId='';vm.replayStep=0">
+            <option value="club">Mes rencontres uniquement</option>
+            <option value="league">Mes rencontres et celles des ligues actuelles</option>
+          </select></label>
+      </div>
+      <div class="fixture" *ngFor="let f of vm.filteredFixtures">
+        <img *ngIf="vm.art(f.game)" [src]="vm.art(f.game)" (error)="vm.artError(f.game)" alt="" loading="lazy">
+        <div>
+          <small><img
+              class="league-emblem"
+              *ngIf="vm.leagueLogo(f.league) as logo"
+              [src]="logo"
+              alt=""
+              referrerpolicy="no-referrer"
+              (error)="vm.mediaError(logo)"
+            >{{vm.dateLabel(f.day)}} · {{vm.leagueLabel(f.league)}}</small>
+          <strong>{{f.team}} <span class="versus">VS</span> {{f.opponent}}</strong>
+        </div>
+        <span class="tag">J{{f.day}}</span>
+      </div>
+      <p *ngIf="!vm.filteredFixtures.length">En attente du prochain split.</p>
+    </section>
+    <section *ngIf="vm.fanExperience as f">
+      <small>COMMUNAUTÉ</small>
+      <h2>Événements supporters</h2>
+      <ng-container *ngFor="let e of f.events">
+        <div class="line" *ngIf="e.status==='planned' && (!vm.calendarTeam || e.divisionId===vm.calendarTeam)">
+          <span>{{vm.eventName(e.kind)}}<small>{{vm.countryName(e.country)}} · {{e.capacity}} places</small></span>
+          <strong>{{vm.dateLabel(e.day)}}</strong>
+        </div>
+      </ng-container>
+      <button class="ghost" (click)="vm.navigate('Supporters');vm.fanView='events'">Ouvrir la billetterie</button>
+    </section>
+    <section *ngIf="vm.events.length">
+      <small>QUALIFICATIONS INTERNATIONALES</small>
+      <h2>Tournois de fin de split</h2>
+      <div class="line" *ngFor="let e of vm.events">
+        <span>{{e.name}}<small>{{vm.dateLabel(e.start)}} · Tableau simulé à {{e.teams.length}} équipes · {{e.status}}</small></span>
+        <strong>{{e.winner?vm.clubLabel(e.winner):'En cours'}}</strong>
+      </div>
+    </section>
+    <section>
+      <div class="section-heading">
+        <div>
+          <small>RÉSULTATS PERSISTANTS</small>
+          <h2>Historique des rencontres</h2>
+        </div>
+      </div>
+      <div class="fixture result" *ngFor="let m of vm.calendarMatches">
+        <div>
+          <small>{{vm.dateLabel(m.day)}} · {{vm.leagueLabel(m.league)}}</small>
+          <strong>{{m.homeName}}</strong>
+        </div>
+        <b>{{m.score[0]}} : {{m.score[1]}}</b>
+        <div>
+          <strong>{{m.awayName}}</strong>
+          <small>{{m.status==='forfeit'?'Forfait':vm.title(m.game)}}</small>
+        </div>
+        <button class="ghost" (click)="vm.showMatch(m)">Détails</button>
+      </div>
+    </section>
+    <section *ngIf="vm.matchDetail as m">
+      <small>RAPPORT OFFICIEL</small>
+      <h2>{{m.homeName}} {{m.score[0]}} — {{m.score[1]}} {{m.awayName}}</h2>
+      <ng-container *ngIf="m.draft as dr">
+        <h3>Préparation tactique</h3>
+        <div class="formgrid">
+          <div>
+            <strong>{{m.homeName}}</strong>
+            <p>Approche : {{dr.homeStyle}}</p>
+            <p>Bans : {{dr.homeBan.join(', ')||'—'}}</p>
+          </div>
+          <div>
+            <strong>{{m.awayName}}</strong>
+            <p>Approche : {{dr.awayStyle}}</p>
+            <p>Bans : {{dr.awayBan.join(', ')||'—'}}</p>
+          </div>
+        </div>
+        <p *ngIf="dr.maps.length">Cartes sélectionnées : {{dr.maps.join(' → ')}}</p>
+      </ng-container>
+      <div class="line" *ngFor="let u of m.units">
+        <span>{{u.name}}<small>{{u.detail}}</small></span>
+        <strong>{{u.home}} : {{u.away}}</strong>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <tr>
+            <th>Joueur</th>
+            <th>Équipe</th>
+            <th>Spécialité</th>
+            <th>Statistiques</th>
+          </tr>
+          <tr *ngFor="let p of m.players">
+            <td>
+              <button class="text-link" *ngIf="vm.player(p.id) as pl" (click)="vm.showProfile(pl)">{{pl.name}}</button>
+            </td>
+            <td>{{p.team===m.home?m.homeName:m.awayName}}</td>
+            <td>{{p.pick}}</td>
+            <td>
+              <span class="tag" *ngFor="let stat of p.stats | keyvalue">{{stat.key}} {{stat.value}}</span>
+            </td>
+          </tr>
+        </table>
+      </div>
+      <div *ngIf="vm.analysisMatch as analysis" class="match-analysis">
+        <h3>Analyse de la rencontre</h3>
+        <div class="match-units">
+          <button
+            class="ghost"
+            *ngFor="let u of analysis.units"
+            [disabled]="u.first<0"
+            (click)="vm.jumpReplay(u.first)"
+          >{{u.name}} · {{u.home}}–{{u.away}}</button>
+        </div>
+        <div class="line" *ngFor="let e of analysis.events">
+          <strong>{{e.home}}</strong>
+          <span>{{e.label}} <small *ngIf="e.other">Autres : {{e.other}}</small></span>
+          <strong>{{e.away}}</strong>
+        </div>
+        <h4>Actions attribuées</h4>
+        <div class="line" *ngFor="let p of analysis.leaders">
+          <button class="text-link" *ngIf="vm.player(p.id) as pl" (click)="vm.showProfile(pl)">{{pl.name}}</button>
+          <strong>{{p.count}}</strong>
+        </div>
+        <div class="action-row">
+          <button class="ghost" *ngFor="let index of analysis.turns" (click)="vm.jumpReplay(index)">Bascule · #{{index+1}}</button>
+        </div>
+      </div>
+      <div *ngIf="vm.replayCount" class="replay-panel">
+        <h3>Match Day · replay des événements</h3>
+        <p>Visualisation schématique du journal simulé ; pas une reconstitution des déplacements réels.</p>
+        <div class="replay-board" *ngIf="vm.replayFrame as frame">
+          <div class="line">
+            <strong>{{vm.replayModel}}</strong>
+            <span>{{frame.unit}} · événements {{frame.home}}–{{frame.away}}</span>
+          </div>
+          <div class="replay-hud">
+            <strong>Série {{frame.series[0]}}–{{frame.series[1]}}</strong>
+            <span *ngIf="frame.unitScore as score">Score {{score[0]}}–{{score[1]}}</span>
+            <span *ngIf="frame.event?.phase">{{frame.event.phase}}</span>
+            <span *ngIf="frame.event?.economy as eco">Économie {{eco[0]}}–{{eco[1]}} / 6</span>
+            <span *ngIf="frame.event?.control !== undefined">Contrôle {{frame.event.control}}</span>
+            <span *ngIf="frame.event?.zone">Zone : {{frame.event.zone}}</span>
+            <span *ngIf="frame.event?.actorId">Action : {{vm.player(frame.event.actorId || '')?.name}}</span>
+          </div>
+          <div class="replay-momentum" title="Momentum des événements simulés">
+            <i [style.width.%]="50+frame.momentum/2"></i>
+          </div>
+          <ee-replay-map [points]="frame.points" [family]="vm.replayFamily" [players]="s.players"></ee-replay-map>
+          <small>Bleu : {{m.homeName}} · Rouge : {{vm.replayFamily==='BR'?'Autres équipes':m.awayName}}. Positions illustratives, non calculées par un moteur physique.</small>
+          <input
+            type="range"
+            aria-label="Position dans le replay"
+            min="0"
+            [max]="vm.replayCount-1"
+            [(ngModel)]="vm.replayStep"
+          >
+          <div class="action-row">
+            <button (click)="vm.toggleReplay()">{{vm.replayTimer!==undefined?'Pause':'Lecture'}}</button>
+            <button (click)="vm.stopReplay();vm.replayStep=0">Recommencer</button>
+            <label>Vitesse<select [ngModel]="vm.replaySpeed" (ngModelChange)="vm.setReplaySpeed($event)">
+                <option [ngValue]="1400">0,5×</option>
+                <option [ngValue]="700">1×</option>
+                <option [ngValue]="350">2×</option>
+                <option [ngValue]="175">4×</option>
+              </select></label>
+          </div>
+        </div>
+        <div class="line">
+          <span>{{m.homeName}} · {{vm.replayHomeCount}} événements</span>
+          <strong>{{vm.replayStep+1}} / {{vm.replayCount}}</strong>
+          <span>{{m.awayName}} · {{vm.replayAwayCount}} événements</span>
+        </div>
+        <p><b>{{vm.replayEvent?.at}}</b> — {{vm.replayEvent?.text}}</p>
+        <div class="action-row">
+          <button (click)="vm.replayMove(-1)" [disabled]="vm.replayStep===0">Précédent</button>
+          <button (click)="vm.replayMove(1)" [disabled]="vm.replayStep>=vm.replayCount-1">Suivant</button>
+        </div>
+      </div>
+      <div *ngIf="m.timeline?.length">
+        <h3>Chronologie du match</h3>
+        <label>Équipe<select [(ngModel)]="vm.timelineSide">
+            <option value="all">Toutes</option>
+            <option value="home">{{m.homeName}}</option>
+            <option value="away">{{m.awayName}}</option>
+          </select></label>
+        <div
+          class="line timeline-event"
+          *ngFor="let row of vm.filteredTimeline"
+          [class.active]="vm.replayStep===row.index"
+        >
+          <button class="text-link" (click)="vm.jumpReplay(row.index)">{{row.event.text}}<small>{{row.event.at}}</small></button>
+          <strong>{{vm.clubLabel(row.event.team)}}</strong>
+        </div>
+      </div>
+    </section>
+  </ng-container>
+</ng-container>

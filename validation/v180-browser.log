@@ -1,0 +1,82 @@
+[
+  {
+    "width": 390,
+    "page": "Réseaux & streaming",
+    "doc": 390,
+    "hero": 124.84375,
+    "nav": "none",
+    "metrics": "162px 162px"
+  },
+  {
+    "width": 390,
+    "page": "Accueil",
+    "doc": 390,
+    "hero": 97.71875,
+    "nav": "none",
+    "metrics": null
+  },
+  {
+    "width": 768,
+    "page": "Réseaux & streaming",
+    "doc": 768,
+    "hero": 105.71875,
+    "nav": "none",
+    "metrics": "344px 344px"
+  },
+  {
+    "width": 768,
+    "page": "Accueil",
+    "doc": 768,
+    "hero": 105.71875,
+    "nav": "none",
+    "metrics": null
+  },
+  {
+    "width": 1024,
+    "page": "Réseaux & streaming",
+    "doc": 1024,
+    "hero": 106.375,
+    "nav": "block",
+    "metrics": "162px 162px 162px 162px"
+  },
+  {
+    "width": 1024,
+    "page": "Accueil",
+    "doc": 1024,
+    "hero": 106.375,
+    "nav": "block",
+    "metrics": null
+  },
+  {
+    "width": 1440,
+    "page": "Réseaux & streaming",
+    "doc": 1440,
+    "hero": 115.171875,
+    "nav": "block",
+    "metrics": "266px 266px 266px 266px"
+  },
+  {
+    "width": 1440,
+    "page": "Accueil",
+    "doc": 1440,
+    "hero": 115.171875,
+    "nav": "block",
+    "metrics": null
+  },
+  {
+    "width": 1920,
+    "page": "Réseaux & streaming",
+    "doc": 1920,
+    "hero": 115.171875,
+    "nav": "block",
+    "metrics": "384px 384px 384px 384px"
+  },
+  {
+    "width": 1920,
+    "page": "Accueil",
+    "doc": 1920,
+    "hero": 115.171875,
+    "nav": "block",
+    "metrics": null
+  }
+]

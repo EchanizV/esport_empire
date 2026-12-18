@@ -1,0 +1,141 @@
+/* V0.9.2: inbox and slot market */
+.mail-layout {
+  display:grid;
+  grid-template-columns:minmax(260px, .9fr) minmax(0,1.5fr);
+  gap:16px;
+  align-items:start
+}
+.app-shell .mail-list {
+  padding:14px;
+  max-height:680px;
+  overflow:auto
+}
+.app-shell .mail-entry {
+  display:flex;
+  width:100%;
+  text-align:left;
+  align-items:center;
+  gap:12px;
+  padding:14px 10px;
+  margin-bottom:6px;
+  border-radius:8px;
+  background:#151d2b;
+  border:1px solid transparent;
+  color:#dce4ef;
+  font-weight:400
+}
+.app-shell .mail-entry.chosen {
+  border-color:var(--accent);
+  background:var(--panel)
+}
+.mail-entry .inbox-dot {
+  flex:none
+}
+.mail-preview {
+  display:grid;
+  gap:6px;
+  min-width:0;
+  flex:1
+}
+.mail-preview small,.mail-preview>span {
+  display:block;
+  color:#a0aec2;
+  font-size:11px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.mail-preview strong {
+  font-size:13px;
+  font-weight:650;
+  line-height:1.35;
+  white-space:normal
+}
+.mail-arrow {
+  color:var(--accent);
+  font-size:22px
+}
+.mail-reader {
+  min-height:340px
+}
+.mail-reader h2 {
+  margin:10px 0 24px;
+  font-size:25px
+}
+.mail-sender {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  border-bottom:1px solid #293346;
+  padding-bottom:18px
+}
+.mail-sender .avatar {
+  width:42px;
+  height:42px;
+  font-size:18px
+}
+.mail-sender small {
+  display:block;
+  margin-top:5px
+}
+.mail-body {
+  white-space:pre-wrap;
+  line-height:1.85;
+  color:#e3eaf5;
+  padding:20px 0;
+  overflow-wrap:anywhere
+}
+.mail-empty {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  text-align:center
+}
+.slot-list {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:12px
+}
+.slot-card,.slot-offer {
+  padding:18px;
+  border:1px solid #303d50;
+  border-radius:10px;
+  background:#151e2c
+}
+.slot-card h3 {
+  margin:6px 0 10px
+}
+.slot-values {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  padding:12px 0
+}
+.slot-values strong {
+  display:block;
+  margin-top:6px;
+  font-size:19px;
+  font-variant-numeric:tabular-nums
+}
+.slot-card details {
+  margin-bottom:14px
+}
+.slot-card summary {
+  cursor:pointer;
+  color:var(--accent)
+}
+.slot-offer {
+  margin-top:16px;
+  border-color:var(--accent)
+}
+@media(max-width:1000px) {
+  .mail-layout {
+    grid-template-columns:1fr
+  }
+  .app-shell .mail-list {
+    max-height:340px
+  }
+  .slot-list {
+    grid-template-columns:1fr
+  }
+}

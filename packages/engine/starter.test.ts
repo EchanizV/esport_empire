@@ -1,0 +1,82 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createCareer, apply, migrate } from './engine';
+import { age, leagueOf, isLocal, interest } from './ecosystem';
+import { resolveLeague, leagueTargets } from './real-media';
+import { financeForecast } from './finance';
+const start = () => createCareer({ name: 'Petit club', game: '0', country: 'FR', status: 'fragile', role: 'owner', seed: 42 });
+test('V1.7 : vivier persistant, profils uniques, 16 ans minimum, LP et prix', () => {
+    let s = start();
+    assert.equal(s.cash, 25000);
+    const before = s.players.length;
+    const next = apply(s, { type: 'ladder-expand', game: '0', server: 'EUW', count: 100 });
+    assert.equal(next.players.length, before + 100);
+    assert.equal(s.players.length, before);
+    const extra = next.players.slice(-100);
+    assert.ok(extra.every(p => p.rookie && p.ladder?.server === 'EUW' && age(next, p) >= 16 && p.salary >= 500 && p.salary <= 1000 && p.fictionalFullName));
+    assert.equal(new Set(extra.map(p => p.id)).size, 100);
+    assert.equal(new Set(next.players.filter(p => p.game === '0').map(p => p.name.toLowerCase())).size, next.players.filter(p => p.game === '0').length);
+    const restored = migrate(JSON.parse(JSON.stringify(next)));
+    assert.equal(restored.players.length, next.players.length);
+    assert.throws(() => apply(restored, { type: 'ladder-expand', game: '0', count: 1000 }));
+    assert.throws(() => apply(restored, { type: 'ladder-expand', game: '0', server: 'unknown', count: 10 }));
+});
+test('V1.7 : six rookies et un coach avec 25 000 euros', () => {
+    let s = start();
+    const d = s.divisions[0];
+    for (let i = 0; i < 6; i++) {
+        const p = s.players.find(p => p.game === '0' && !p.club && p.rookie && p.salary === 500 && isLocal(p, leagueOf(d)) && interest(s, p, d, { salary: 500, signing: 0, promise: 'starter' }).accepted)!;
+        assert.ok(p);
+        s = apply(s, { type: 'sign', id: p.id, divisionId: d.id, salary: 500, months: 12, buyout: 0, signing: 0, bonus: 0, fee: 0, promise: 'starter' });
+    }
+    s = apply(s, { type: 'hire-team-coach', teamId: d.id, name: 'Coach local', salary: 1500 });
+    assert.equal(s.players.filter(p => p.club === 'SELF').length, 6);
+    const forecast = financeForecast(s);
+    assert.ok(forecast.expenses < 8000);
+    s = apply(s, { type: 'advance', days: 30 });
+    assert.ok(s.cash > 15000, `cash=${s.cash}`);
+});
+test('V1.7 : appel offres et candidature spontanée, choix explicite', () => {
+    let s = start();
+    s = apply(s, { type: 'commercial-tender' });
+    const proposals = s.treasury!.sponsors.filter(x => x.origin === 'tender');
+    assert.equal(proposals.length, 3);
+    assert.ok(proposals.every(x => x.status === 'pending'));
+    assert.throws(() => apply(s, { type: 'commercial-tender' }));
+    s = apply(s, { type: 'advance', days: 3 });
+    const offer = s.treasury!.sponsors.find(x => x.origin === 'tender' && ['offered', 'counter'].includes(x.status))!;
+    assert.ok(offer.monthly > 0);
+    s = apply(s, { type: 'commercial-confirm', id: offer.id });
+    s = apply(s, { type: 'advance', days: 11 });
+    assert.ok(s.treasury!.sponsors.some(x => x.origin === 'inbound'));
+    const x = s.recruitment!.inbound!.find(x => x.status === 'new')!;
+    assert.ok(x);
+    s = apply(s, { type: 'inbound-dismiss', teamId: x.teamId, id: x.playerId });
+    assert.equal(s.recruitment!.inbound!.find(y => y.playerId === x.playerId)?.status, 'dismissed');
+});
+test('V1.7 : ligues résolues uniquement par correspondance unique', () => {
+    const t = leagueTargets[0];
+    const a = { id: 1, name: 'League of Legends EMEA Championship' }, b = { id: 2, name: 'LEC Academy' };
+    assert.equal(resolveLeague([a, b], t.aliases)?.id, 1);
+    assert.equal(resolveLeague([a, { id: 3, name: 'LEC' }], t.aliases), null);
+    assert.equal(resolveLeague([b], t.aliases), null);
+});
+test('V1.7 : devis sponsor sans montant imposé et migration des contrats', () => {
+    let s = start();
+    const p = s.players.find(p => p.game === '0' && p.rookie && !p.club)!;
+    p.club = 'SELF';
+    p.divisionId = s.divisions[0].id;
+    p.salary = 2300;
+    p.until = 360;
+    const cash = s.cash;
+    s.talentVersion = 1;
+    const n = migrate(s);
+    assert.equal(n.cash, cash);
+    assert.equal(n.players.find(x => x.id === p.id)?.salary, 2300);
+    s = apply(n, { type: 'commercial-request', brandId: 'local-tech', quote: true, months: 6 });
+    s = apply(s, { type: 'advance', days: 3 });
+    const offer = s.treasury!.sponsors.find(x => x.brandId === 'local-tech')!;
+    assert.equal(offer.origin, 'direct');
+    assert.equal(offer.status, 'offered');
+    assert.ok(offer.monthly > 0);
+});

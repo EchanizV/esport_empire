@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: scrims : clubs régionaux, coach, date, refus de doublon et résultat privé
+ok 1 - scrims : clubs régionaux, coach, date, refus de doublon et résultat privé
+  ---
+  duration_ms: 324.939525
+  type: 'test'
+  ...
+# Subtest: scrim joué : coût, trois manches, préparation et classement officiel inchangé
+ok 2 - scrim joué : coût, trois manches, préparation et classement officiel inchangé
+  ---
+  duration_ms: 161.426309
+  type: 'test'
+  ...
+# Subtest: V0.6 : rapports individuels de scrim et statistiques adaptées au MOBA
+ok 3 - V0.6 : rapports individuels de scrim et statistiques adaptées au MOBA
+  ---
+  duration_ms: 106.541396
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : cinq titulaires étrangers peuvent scrim, quota officiel intact, composition périmée ignorée
+ok 4 - V1.7.8 : cinq titulaires étrangers peuvent scrim, quota officiel intact, composition périmée ignorée
+  ---
+  duration_ms: 187.620297
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : adversaires uniques, ligue active prioritaire, identifiants conservés
+ok 5 - V1.7.8 : adversaires uniques, ligue active prioritaire, identifiants conservés
+  ---
+  duration_ms: 64.777394
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : quatre joueurs actifs et réserve ne suffisent pas
+ok 6 - V1.7.8 : quatre joueurs actifs et réserve ne suffisent pas
+  ---
+  duration_ms: 93.910138
+  type: 'test'
+  ...
+# Subtest: V1.7.8 : pas de faux conflit officiel avant le split
+ok 7 - V1.7.8 : pas de faux conflit officiel avant le split
+  ---
+  duration_ms: 53.558502
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 707.79504

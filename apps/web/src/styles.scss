@@ -1,0 +1,61 @@
+// Esport Empire — entry point. Order is intentional to preserve the original cascade.
+@use "styles/base/reset";
+@use "styles/layout/discipline";
+@use "styles/layout/broadcast";
+@use "styles/layout/navigation";
+@use "styles/pages/inbox";
+@use "styles/pages/career";
+@use "styles/pages/staff";
+@use "styles/pages/finance";
+@use "styles/pages/match";
+@use "styles/components/dialogs";
+@use "styles/pages/competitions";
+@use "styles/components/management";
+@use "styles/components/replay";
+@use "styles/pages/advanced";
+@use "styles/abstracts/tokens";
+@use "styles/base/foundation";
+@use "styles/layout/shell";
+@use "styles/pages/dashboard";
+@use "styles/pages/roster-market";
+@use "styles/components/conversations";
+@use "styles/pages/match-centre";
+@use "styles/components/motion";
+@use "styles/layout/responsive";
+@use "styles/components/action-badges";
+@use "styles/components/recruit-contract";
+@use "styles/components/forms";
+@use "styles/pages/recruitment";
+@use "styles/layout/modern";
+@use "styles/pages/experience";
+@use "styles/pages/competition-editor";
+@use "styles/pages/generation";
+@use "styles/layout/imperial-neon";
+@use "styles/pages/supporters";
+@use "styles/studio";
+// V1.7.1 - tryouts
+.group-trials .line {
+  gap: 12px;
+}
+.project-terms {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 8px;
+  margin-block: 10px;
+}
+@media(max-width:600px) {
+  .project-terms {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+
+.welcome-grid .save-panel .save-row {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  .save-name { grid-column:1/-1 }
+  button { min-width:0; padding-inline:3px; white-space:normal }
+}
+.market-offer:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  scroll-margin-block: 140px;
+}

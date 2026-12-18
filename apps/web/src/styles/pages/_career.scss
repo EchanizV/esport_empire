@@ -1,0 +1,89 @@
+/* V0.9.3: personal career */
+.career-banner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:24px;
+  background:linear-gradient(120deg,var(--panel,#1a2535),#141b29);
+  border-left:3px solid var(--accent,#e6bd77);
+  padding:24px
+}
+.career-banner h2 {
+  margin:8px 0
+}
+.career-meter {
+  min-width:180px
+}
+.career-track {
+  height:7px;
+  background:#293243;
+  overflow:hidden;
+  border-radius:6px;
+  margin:12px 0
+}
+.career-track i {
+  height:100%;
+  display:block;
+  background:var(--accent,#e6bd77);
+  border-radius:6px;
+  transition:width .2s
+}
+.career-banner p {
+  color:#9baac0
+}
+@media(max-width:700px) {
+  .career-banner {
+    flex-direction:column;
+    align-items:stretch
+  }
+}
+.career-role-picker {
+  margin:20px 0
+}
+.career-role-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
+}
+.career-role-grid .career-role-card {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  text-align:left;
+  gap:8px;
+  white-space:normal;
+  min-height:136px;
+  padding:16px;
+  border:1px solid #35445a;
+  border-radius:12px;
+  background:#11182a;
+  color:#e5edf8
+}
+.career-role-grid .career-role-card.chosen {
+  border-color:var(--accent,#e6bd77);
+  background:var(--panel,#243243);
+  box-shadow:inset 0 0 0 1px var(--accent,#e6bd77)
+}
+.career-role-card small {
+  letter-spacing:1px;
+  color:var(--accent,#e6bd77);
+  font-size:10px;
+  font-weight:800
+}
+.career-role-card strong {
+  font-size:16px
+}
+.career-role-card span {
+  font-size:12px;
+  line-height:1.55;
+  color:#b9c7d9
+}
+.career-role-picker p {
+  font-size:13px;
+  line-height:1.6
+}
+@media(max-width:600px) {
+  .career-role-grid {
+    grid-template-columns:1fr
+  }
+}

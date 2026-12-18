@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: UI : couleurs de club validées et lisibles
+ok 1 - UI : couleurs de club validées et lisibles
+  ---
+  duration_ms: 1.188196
+  type: 'test'
+  ...
+# Subtest: UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+ok 2 - UI : graphique financier utilise uniquement les transactions des 30 derniers jours
+  ---
+  duration_ms: 1.001419
+  type: 'test'
+  ...
+# Subtest: V2.1: exact academy affiliations, no guess for fictitious names
+ok 3 - V2.1: exact academy affiliations, no guess for fictitious names
+  ---
+  duration_ms: 0.942372
+  type: 'test'
+  ...
+# Subtest: V2.1: league-specific team names, no duplicate keys in documented list
+ok 4 - V2.1: league-specific team names, no duplicate keys in documented list
+  ---
+  duration_ms: 1.583169
+  type: 'test'
+  ...
+# Subtest: V2.1: roster preview rejects homonyms and never fabricates unknown dates
+ok 5 - V2.1: roster preview rejects homonyms and never fabricates unknown dates
+  ---
+  duration_ms: 0.632685
+  type: 'test'
+  ...
+# Subtest: V2.1: existing career identifiers and contracts preserved
+ok 6 - V2.1: existing career identifiers and contracts preserved
+  ---
+  duration_ms: 276.476612
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 428.793557

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: V1.7.2 : candidatures spontanées, dédoublonnage, refus, signature et expiration
+ok 1 - V1.7.2 : candidatures spontanées, dédoublonnage, refus, signature et expiration
+  ---
+  duration_ms: 187.146797
+  type: 'test'
+  ...
+# Subtest: V1.7.2 : les compteurs suivent les offres et ne comptent pas les dossiers expirés
+ok 2 - V1.7.2 : les compteurs suivent les offres et ne comptent pas les dossiers expirés
+  ---
+  duration_ms: 313.500175
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+ok 3 - V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+  ---
+  duration_ms: 76.880846
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+ok 4 - V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+  ---
+  duration_ms: 564.421915
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+ok 5 - V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+  ---
+  duration_ms: 47.310102
+  type: 'test'
+  ...
+# Subtest: V1.7.5 : archivage persistant sans perte de candidatures ni de rapports
+ok 6 - V1.7.5 : archivage persistant sans perte de candidatures ni de rapports
+  ---
+  duration_ms: 283.782415
+  type: 'test'
+  ...
+# Subtest: V1.7.5 : archive uniquement une campagne clôturée de la division concernée
+ok 7 - V1.7.5 : archive uniquement une campagne clôturée de la division concernée
+  ---
+  duration_ms: 129.158491
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : essai collectif avec ADC signé, quatre candidats et rapport individuel par mail
+ok 8 - V1.7.1 : essai collectif avec ADC signé, quatre candidats et rapport individuel par mail
+  ---
+  duration_ms: 759.914346
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : engagements cumulables, devis et signature persistante
+ok 9 - V1.7.1 : engagements cumulables, devis et signature persistante
+  ---
+  duration_ms: 136.975146
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : offre de projet négociée puis confirmée par le manager
+ok 10 - V1.7.1 : offre de projet négociée puis confirmée par le manager
+  ---
+  duration_ms: 185.220289
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3365.675724

@@ -1,0 +1,718 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Finances'">
+    <section class="finance-navigation">
+      <small>GESTION DE L'ORGANISATION</small>
+      <h2>Centre financier</h2>
+      <div class="finance-tabs">
+        <button
+          *ngFor="let item of [['overview','Vue d’ensemble'],['capital','Capital'],['bank','Crédits'],['sponsors','Sponsoring'],['marketing','Marketing & médias'],['history','Journal']]"
+          class="ghost"
+          [class.chosen]="vm.financeTab===item[0]"
+          (click)="vm.financeTab=item[0]"
+        >{{item[1]}} <span class="action-badge" *ngIf="vm.financeBadge(item[0])>0">{{vm.financeBadge(item[0])}}</span></button>
+      </div>
+    </section>
+    <ng-container *ngIf="vm.financeTab==='overview'">
+      <section class="finance-panel" *ngIf="vm.financialReport as f">
+        <div class="section-heading">
+          <div>
+            <small>CONTRÔLE DE GESTION</small>
+            <h2>Direction financière</h2>
+          </div>
+          <button class="ghost" (click)="vm.openFinanceHire()">{{f.director?'Gérer le directeur financier':'Recruter un directeur financier'}}</button>
+        </div>
+        <p *ngIf="f.director as df"><b>{{df.name}}</b> · compétence {{df.skill}}/100 · autorité de validation active.</p>
+        <p *ngIf="!f.director">Poste vacant : ces estimations sont indicatives. Aucun veto prévisionnel ; les contrôles de trésorerie et de règlement restent actifs.</p>
+        <div class="finance-metrics">
+          <div>
+            <small>TRÉSORERIE LIBRE</small>
+            <strong>{{vm.money(f.available)}}</strong>
+          </div>
+          <div>
+            <small>CHARGES MENSUELLES PRÉVUES</small>
+            <strong>{{vm.money(f.expenses)}}</strong>
+          </div>
+          <div>
+            <small>REVENUS RÉCURRENTS</small>
+            <strong>{{vm.money(f.income)}}</strong>
+          </div>
+          <div>
+            <small>RÉSERVE RECOMMANDÉE</small>
+            <strong>{{vm.money(f.required)}}</strong>
+          </div>
+        </div>
+        <div class="finance-verdict" [class.risk]="!f.sustainable">
+          <b>{{f.sustainable?'Situation soutenable':f.director?'Investissements à risque : validation refusée':'Risque financier — avis indicatif'}}</b>
+          <p>{{vm.localText(f.reason)}}</p>
+        </div>
+        <details>
+          <summary>Détail des prévisions</summary>
+          <div class="line">
+            <span>Salaires actuels</span>
+            <strong>{{vm.money(f.wages)}}</strong>
+          </div>
+          <div class="line">
+            <span>Contrats futurs signés (surcoût)</span>
+            <strong>{{vm.money(f.futureWages)}}</strong>
+          </div>
+          <div class="line">
+            <span>Frais de ligues</span>
+            <strong>{{vm.money(f.leagueFees)}}</strong>
+          </div>
+          <div class="line">
+            <span>Charges employeur estimées</span>
+            <strong>{{vm.money(f.employer)}}</strong>
+          </div>
+          <div class="line">
+            <span>Provision de mise à niveau des rosters élite</span>
+            <strong>{{vm.money(f.provision)}}</strong>
+          </div>
+          <div class="line">
+            <span>Locaux</span>
+            <strong>{{vm.money(f.premises)}}</strong>
+          </div>
+          <div class="line">
+            <span>Offres de slots engagées</span>
+            <strong>{{vm.money(f.reserved)}}</strong>
+          </div>
+          <div class="line">
+            <span>Trésorerie projetée à {{f.horizon}} mois</span>
+            <strong [class.negative]="f.projected<0">{{vm.money(f.projected)}}</strong>
+          </div>
+        </details>
+        <p class="muted">Prévision prudente : seules les recettes de sponsoring récurrentes sont garanties dans ce modèle ; les gains sportifs et le merchandising ne sont pas anticipés.</p>
+      </section>
+    </ng-container>
+    <ng-container *ngIf="vm.financeTab==='capital'">
+      <section class="funding-panel" *ngIf="s.funding as fund">
+        <div class="section-heading">
+          <div>
+            <small>CAPITAL &amp; INVESTISSEMENTS</small>
+            <h2>{{vm.fundingOwner?'Levées de fonds':'Demandes au conseil de direction'}}</h2>
+          </div>
+          <span class="tag">{{vm.fundingOwner?'Propriétaire':'Dirigeant salarié'}}</span>
+        </div>
+        <div class="finance-metrics">
+          <div>
+            <small>VALORISATION ESTIMÉE</small>
+            <strong>{{vm.money(vm.fundingValue)}}</strong>
+          </div>
+          <div>
+            <small>FONDS LEVÉS</small>
+            <strong>{{vm.money(fund.totalRaised)}}</strong>
+          </div>
+          <div>
+            <small>VOTRE PARTICIPATION</small>
+            <strong>{{vm.myEquity}} %</strong>
+          </div>
+          <div *ngIf="!vm.fundingOwner">
+            <small>ENVELOPPE DU CONSEIL RESTANTE</small>
+            <strong>{{vm.money(fund.boardRemaining)}}</strong>
+          </div>
+        </div>
+        <h3>Actionnariat actuel</h3>
+        <div class="ownership-bar">
+          <div
+            *ngFor="let h of fund.shareholders; let i=index"
+            [style.width.%]="h.bps/100"
+            [class.owner-share]="h.id==='SELF'"
+            [title]="h.name+' : '+h.bps/100+' %'"
+          ></div>
+        </div>
+        <div class="line" *ngFor="let h of fund.shareholders">
+          <span>{{h.name}}</span>
+          <strong>{{h.bps/100}} %</strong>
+        </div>
+        <p *ngIf="vm.fundingOwner">Faites entrer un investisseur en échange de nouvelles parts. Tous les actionnaires existants seront dilués. À 50 % ou moins, vous perdez le contrôle majoritaire et serez soumis aux évaluations du conseil.</p>
+        <p *ngIf="!vm.fundingOwner">Présentez un projet aux actionnaires. Leur décision dépend de vos résultats, de leur confiance, de la situation financière et de leurs fonds disponibles. Aucun changement de capital personnel.</p>
+        <details class="funding-form" open>
+          <summary>Nouveau dossier de financement</summary>
+          <div class="formgrid">
+            <label>Objet<select [(ngModel)]="vm.fundingPurpose">
+                <option *ngFor="let p of vm.fundingPurposes" [value]="p">{{p}}</option>
+              </select></label>
+            <label>Équipe concernée<select [(ngModel)]="vm.fundingTeam">
+                <option value="">Organisation entière</option>
+                <option *ngFor="let d of s.divisions" [value]="d.id">{{vm.teamDisplay(d.name,d.id)}} · {{vm.title(d.game)}}</option>
+              </select></label>
+            <label>Montant demandé (€)<input type="number" [(ngModel)]="vm.fundingAmount" min="5000" max="100000000" step="5000"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.fundingAmount)}}</small></label>
+            <label>Marché cible<select [(ngModel)]="vm.fundingMarket" (ngModelChange)="vm.changeFundingMarket()">
+                <option *ngFor="let m of vm.commercialMarkets" [value]="m.id">{{m.name}}</option>
+              </select></label>
+            <ng-container *ngIf="vm.fundingOwner">
+              <label>Investisseur<select [(ngModel)]="vm.fundingInvestor">
+                  <option *ngFor="let inv of vm.investors" [value]="inv.id" [disabled]="inv.capacity<5000">{{inv.name}} · {{vm.marketLabel(inv.market||'GLOBAL')}} · {{vm.money(inv.capacity,vm.marketCountry(inv.market||'GLOBAL'))}} disponibles</option>
+                </select></label>
+              <label>Nouvelles parts proposées (%)<input type="number" [(ngModel)]="vm.fundingEquity" min="1" max="75" step="1"></label>
+            </ng-container>
+          </div>
+          <p *ngIf="vm.fundingOwner" class="muted">Votre participation après l'opération proposée : {{(vm.myEquity*(1-vm.fundingEquity/100)).toFixed(2)}} %. Une contre-proposition peut modifier ces conditions.</p>
+          <label>Présentation du projet<textarea
+              [(ngModel)]="vm.fundingPlan"
+              maxlength="1000"
+              rows="4"
+              placeholder="Ex. Acheter une place en LEC, renforcer le roster et couvrir les charges de fonctionnement..."
+            ></textarea></label>
+          <p class="muted">Les investisseurs répondent après cinq jours simulés. Une nouvelle demande est possible après 60 jours. L'apport augmente la trésorerie, pas les revenus mensuels garantis.</p>
+          <p *ngIf="vm.fundingBlocked" class="muted">Un dossier est en cours ou le délai entre deux demandes n'est pas écoulé.</p>
+          <button
+            (click)="vm.requestFunding()"
+            [disabled]="vm.busy||vm.fundingBlocked||vm.fundingPlan.trim().length<10||vm.fundingAmount<5000||vm.fundingAmount>100000000||(vm.fundingOwner&&(vm.fundingEquity<1||vm.fundingEquity>75))"
+          >{{vm.fundingOwner?'Présenter aux investisseurs':'Soumettre au conseil'}}</button>
+        </details>
+        <h3>Mes dossiers de financement</h3>
+        <p *ngIf="!fund.deals.length" class="muted">Aucun dossier transmis.</p>
+        <article class="funding-deal" *ngFor="let d of fund.deals.slice().reverse()">
+          <div class="section-heading">
+            <div>
+              <small>{{vm.dateLabel(d.created)}} · {{d.kind==='equity'?'Levée de fonds':'Apport des actionnaires'}}</small>
+              <h3>{{d.purpose}} · {{vm.marketLabel(d.market||'GLOBAL')}}</h3>
+              <small>{{vm.investorName(d.investorId)}}</small>
+            </div>
+            <span class="tag">{{vm.fundingStatus(d.status)}}</span>
+          </div>
+          <p class="funding-plan">{{d.plan}}</p>
+          <div class="line">
+            <span>Demande initiale</span>
+            <strong>{{vm.money(d.requested)}}</strong>
+          </div>
+          <div class="line" *ngIf="d.amount">
+            <span>Montant proposé</span>
+            <strong>{{vm.money(d.amount)}}</strong>
+          </div>
+          <div class="line" *ngIf="d.share">
+            <span>Nouvelles parts attribuées</span>
+            <strong>{{d.share/100}} %</strong>
+          </div>
+          <p>{{vm.localText(d.reason)}}</p>
+          <p *ngIf="d.status==='pending'" class="muted">Réponse attendue le {{vm.dateLabel(d.ready)}}</p>
+          <ng-container *ngIf="d.status==='offered'||d.status==='counter'">
+            <p class="muted">Proposition valable jusqu'au {{vm.dateLabel(d.expires)}}.</p>
+            <p *ngIf="d.kind==='equity'&&vm.myEquity*(1-d.share/10000)<=50" class="negative">Attention : accepter cette proposition vous fera perdre le contrôle majoritaire.</p>
+            <button (click)="vm.act('funding-accept',{id:d.id})" [disabled]="vm.busy">Accepter et recevoir les fonds</button>
+          </ng-container>
+          <button
+            class="ghost"
+            *ngIf="['pending','offered','counter'].includes(d.status)"
+            (click)="vm.act('funding-cancel',{id:d.id})"
+            [disabled]="vm.busy"
+          >Retirer le dossier</button>
+        </article>
+      </section>
+    </ng-container>
+    <ng-container *ngIf="s.treasury as t">
+      <section class="finance-panel" *ngIf="vm.financeTab==='bank'">
+        <div class="section-heading">
+          <div>
+            <small>TRÉSORERIE / DETTES</small>
+            <h2>Banques &amp; échéances</h2>
+          </div>
+          <span class="tag">{{t.crisisSince===null?'Compte suivi':'Découvert depuis J'+t.crisisSince}}</span>
+        </div>
+        <div class="finance-metrics">
+          <div>
+            <small>CAPITAL RESTANT DÛ</small>
+            <strong>{{vm.money(vm.debt)}}</strong>
+          </div>
+          <div>
+            <small>MENSUALITÉS DE CRÉDIT</small>
+            <strong>{{vm.money(vm.financialReport?.debtService||0)}}</strong>
+          </div>
+        </div>
+        <div class="bank-market">
+          <div class="section-heading">
+            <div>
+              <small>MARCHÉ BANCAIRE / {{vm.bankRegion}}</small>
+              <h3>Établissements accessibles au siège</h3>
+            </div>
+            <span class="tag">{{vm.localCurrency.code}} · EUR</span>
+          </div>
+          <div class="bank-grid">
+            <button
+              type="button"
+              class="ghost bank-card"
+              *ngFor="let b of vm.banks"
+              [class.chosen]="b.id===vm.bankId"
+              (click)="vm.bankId=b.id"
+            ><strong>{{b.name}}</strong><small>{{b.market==='GLOBAL'?'International':vm.bankRegion}}</small><span class="bank-rate">{{b.rate}} % <small>annuel</small></span><small>Plafond : {{vm.money(vm.bankLimit(b.id))}}</small><small>Audience : {{b.minFans}} · Fonds : {{vm.money(b.minCash)}}</small><span class="tag">{{vm.bankAvailable(b.id)?'Critères de base remplis':'Critères non remplis'}}</span></button>
+          </div>
+          <p class="muted">Taux de change fixes et banques fictives. Les critères de base ne garantissent pas l’octroi.</p>
+        </div>
+        <details open>
+          <summary>Demander un prêt</summary>
+          <div class="formgrid">
+            <label>Établissement<select [(ngModel)]="vm.bankId">
+                <option *ngFor="let b of vm.banks" [value]="b.id">{{b.name}} · {{b.rate}} % annuel</option>
+              </select></label>
+            <label>Montant ({{vm.localCurrency.code}})<input type="number" [min]="vm.bankMinLocal" [max]="vm.bankMaxLocal" [(ngModel)]="vm.bankAmountLocal"><small>{{vm.money(vm.bankAmount)}}</small></label>
+            <label>Durée (mois)<input type="number" min="6" max="60" [(ngModel)]="vm.bankMonths"></label>
+          </div>
+          <p>Mensualité indicative : <b>{{vm.money(vm.loanEstimate)}}</b>. La banque examine vos revenus et dettes avant de répondre sous {{vm.selectedBank?.response||4}} jours.</p>
+          <button
+            [disabled]="vm.busy||!vm.bankCanRequest"
+            (click)="vm.act('bank-request',{bankId:vm.bankId,amount:vm.bankAmount,months:vm.bankMonths})"
+          >Transmettre la demande</button>
+        </details>
+        <article class="funding-deal" *ngFor="let l of t.loans.slice().reverse()">
+          <div class="section-heading">
+            <h3>{{vm.bankName(l.bankId)}}</h3>
+            <span class="tag">{{vm.dealStatus(l.status)}}</span>
+          </div>
+          <p>{{vm.localText(l.reason,l.country||vm.currencyCountry)}}</p>
+          <div class="line">
+            <span>Montant demandé / proposé</span>
+            <strong>{{vm.money(l.requested,l.country||vm.currencyCountry)}} / {{vm.money(l.amount,l.country||vm.currencyCountry)}}</strong>
+          </div>
+          <div class="line">
+            <span>Capital restant dû / intérêts payés</span>
+            <strong>{{vm.money(l.balance,l.country||vm.currencyCountry)}} / {{vm.money(l.paidInterest,l.country||vm.currencyCountry)}}</strong>
+          </div>
+          <p *ngIf="l.status==='active'">{{l.remaining}} échéances restantes · prochaine échéance {{vm.dateLabel(l.nextDue)}} · {{vm.money(l.payment,l.country||vm.currencyCountry)}}</p>
+          <p *ngIf="l.status==='pending'">Réponse le {{vm.dateLabel(l.ready)}}</p>
+          <button
+            *ngIf="l.status==='offered'||l.status==='counter'"
+            [disabled]="vm.busy"
+            (click)="vm.act('bank-confirm',{id:l.id})"
+          >Accepter le prêt</button>
+          <button
+            class="ghost"
+            *ngIf="['pending','offered','counter'].includes(l.status)"
+            [disabled]="vm.busy"
+            (click)="vm.act('bank-cancel',{id:l.id})"
+          >Retirer</button>
+          <button
+            class="ghost"
+            *ngIf="l.status==='active'"
+            [disabled]="vm.busy||s.cash<l.balance"
+            (click)="vm.act('bank-repay',{id:l.id})"
+          >Rembourser intégralement</button>
+        </article>
+      </section>
+      <section class="finance-panel" *ngIf="vm.financeTab==='sponsors'">
+        <small>DÉVELOPPEMENT COMMERCIAL</small>
+        <h2>Partenariats &amp; sponsoring</h2>
+        <div class="formgrid">
+          <label>Marché de l'appel d'offres<select [(ngModel)]="vm.tenderMarket"><option *ngFor="let m of vm.commercialMarkets" [value]="m.id">{{m.name}}</option></select></label>
+          <label>Secteur de l'appel d'offres<select [(ngModel)]="vm.tenderCategory"><option value="ALL">Tous</option><option *ngFor="let c of vm.sponsorCategories" [value]="c">{{c}}</option></select></label>
+          <button (click)="vm.act('commercial-tender',{market:vm.tenderMarket,category:vm.tenderCategory})" [disabled]="vm.busy">Lancer un appel d’offres (3 marques maximum)</button>
+        </div>
+        <p>Les marques peuvent également vous démarcher spontanément. Les propositions restent soumises à votre accord.</p>
+        <p *ngIf="s.sponsor">Partenariat historique actif (conservé pour compatibilité).</p>
+        <div class="finance-metrics">
+          <div>
+            <small>REVENUS CONTRACTUELS / MOIS</small>
+            <strong>{{vm.money(vm.financialReport?.commercialRevenue||0)}}</strong>
+          </div>
+          <div>
+            <small>SUPPORTERS</small>
+            <strong>{{s.fans}}</strong>
+          </div>
+        </div>
+        <div class="line" *ngIf="vm.naming as n">
+          <span><b>Nom commercial actif : {{vm.commercialName}}</b><small>Identité historique : {{s.name}} · expiration {{vm.dateLabel(n.end)}}</small></span>
+        </div>
+        <details open>
+          <summary>Prospecter un partenaire — {{vm.brands.length}} marques</summary>
+          <p>Les marques réelles sont des prospects hypothétiques ; leurs conditions commerciales sont simulées. Les marques locales sont affichées en priorité pour le marché sélectionné. Contactez plusieurs marques avant de choisir une offre.</p>
+          <div class="formgrid">
+            <label>Marché visé<select [(ngModel)]="vm.sponsorMarket" (ngModelChange)="vm.changeSponsorFilters()">
+                <option value="ALL">Tous les marchés</option>
+                <option *ngFor="let m of vm.commercialMarkets" [value]="m.id">{{m.name}}</option>
+              </select></label>
+            <label class="inline-check"><input type="checkbox" [(ngModel)]="vm.sponsorLocalOnly" [disabled]="vm.sponsorMarket==='ALL'||vm.sponsorMarket==='GLOBAL'" (ngModelChange)="vm.changeSponsorFilters()"> Masquer les marques internationales</label>
+            <label>Secteur<select [(ngModel)]="vm.sponsorCategory" (ngModelChange)="vm.changeSponsorFilters()">
+                <option value="ALL">Tous les secteurs</option>
+                <option *ngFor="let c of vm.sponsorCategories" [value]="c">{{c}}</option>
+              </select></label>
+            <label>Rechercher une marque<input
+                [(ngModel)]="vm.sponsorSearch"
+                (ngModelChange)="vm.changeSponsorFilters()"
+                placeholder="Orange, Tencent, Nike..."
+              ></label>
+            <label class="inline-check"><input type="checkbox" [(ngModel)]="vm.sponsorEligibleOnly" (ngModelChange)="vm.changeSponsorFilters()"> Uniquement les partenaires accessibles</label>
+            <label>Marque<select [(ngModel)]="vm.sponsorBrand">
+                <option *ngFor="let b of vm.filteredBrands" [value]="b.id">{{b.name}}{{b.aliases ? ' ('+b.aliases[0]+')' : ''}} · {{b.market==='GLOBAL'?'International':'Régional'}} · {{b.category}} · {{b.prestige || 'Local / personnalisé'}} · {{vm.sponsorRequiredFans(b,vm.sponsorKind) | number:'1.0-0'}} supporters min.</option>
+              </select></label>
+            <label>Type de contrat<select [(ngModel)]="vm.sponsorKind" (ngModelChange)="vm.changeSponsorFilters()">
+                <option value="standard">Partenariat classique</option>
+                <option value="naming">Naming organisation / division</option>
+                <option value="facility">Naming infrastructure</option>
+              </select></label>
+            <label *ngIf="vm.sponsorKind!=='facility'">Périmètre<select [(ngModel)]="vm.sponsorScope">
+                <option value="club">Toute l’organisation</option>
+                <option *ngFor="let d of s.divisions" [value]="d.id">{{d.name}} · {{vm.gameLabel(d.game)}}</option>
+              </select></label>
+            <label>Niveau<select [(ngModel)]="vm.sponsorTier">
+                <option value="main">Sponsor principal</option>
+                <option value="secondary">Sponsor secondaire</option>
+                <option value="supplier">Fournisseur officiel</option>
+              </select></label>
+            <label class="inline-check"><input type="checkbox" [(ngModel)]="vm.sponsorExclusive"> Exclusivité sectorielle</label>
+            <label class="inline-check"><input type="checkbox" [(ngModel)]="vm.sponsorObligations"> Engagements sportifs et médias</label>
+            <label *ngIf="vm.sponsorObligations">Victoires minimales (%)<input type="number" min="0" max="100" [(ngModel)]="vm.sponsorWinRate"></label>
+            <label *ngIf="vm.sponsorObligations">Publications / streams sur 30 jours<input type="number" min="0" max="60" [(ngModel)]="vm.sponsorMediaTarget"></label>
+            <label>Objectif de croissance de l'audience (%)<input type="number" min="0" max="100" [(ngModel)]="vm.sponsorGrowthTarget"></label>
+            <label *ngIf="vm.selectedBrand?.category==='Équipementier' && vm.sponsorKind!=='facility'">Conditions de fabrication<select [(ngModel)]="vm.sponsorManufacturing"><option *ngFor="let key of vm.manufacturingOptions" [value]="key">{{vm.manufacturingPackages[key].label}} · {{vm.manufacturingPackages[key].cashFactor*100 | number:'1.0-0'}} % du plafond cash</option></select></label>
+            <label *ngIf="vm.sponsorKind!=='facility'">Emplacement maillot<select [(ngModel)]="vm.sponsorJersey">
+                <option value="">Aucun</option>
+                <option value="chest">Centre poitrine</option>
+                <option value="left">Manche gauche</option>
+                <option value="right">Manche droite</option>
+                <option value="bottom">Bas du maillot</option>
+                <option value="leftShoulder">Épaule gauche</option>
+                <option value="rightShoulder">Épaule droite</option>
+              </select></label>
+            <label *ngIf="vm.sponsorKind==='facility'">Infrastructure<select [(ngModel)]="vm.sponsorFacility">
+                <option [ngValue]="-1">Gaming house (ensemble)</option>
+                <option *ngFor="let r of vm.catalog.rooms;index as i" [ngValue]="i" [disabled]="!s.rooms[i]">{{r.name}} · niveau {{s.rooms[i]}}</option>
+              </select></label>
+            <label *ngIf="vm.sponsorKind==='naming'">Placement du sponsor<select [(ngModel)]="vm.sponsorPlacement">
+                <option value="prefix">Avant le nom</option>
+                <option value="suffix">Après le nom</option>
+              </select></label>
+            <label>Revenu mensuel demandé<input type="number" min="100" [(ngModel)]="vm.sponsorAmount"><small class="muted currency-hint">Saisie en EUR · {{vm.money(vm.sponsorAmount)}}</small></label>
+            <label>Durée (mois)<input type="number" min="3" max="24" [(ngModel)]="vm.sponsorMonths"></label>
+          </div>
+          <p *ngIf="!vm.filteredBrands.length" class="muted">Aucun prospect pour ces filtres.</p>
+          <p *ngIf="vm.selectedBrand?.aliases?.length" class="muted">Ancienne appellation : {{vm.selectedBrand?.aliases?.join(' / ')}}</p>
+          <p *ngIf="vm.sponsorKind==='naming'">Nom proposé : <b>{{vm.sponsorNamingPreview}}</b>. Un naming par périmètre compatible ; le nom historique est restauré à l’expiration.</p>
+          <div *ngIf="vm.selectedBrand as brand">
+            <p>Prestige : <b>{{brand.prestige || 'Local / personnalisé'}}</b> · Audience du club : <b>{{s.fans | number:'1.0-0'}}</b> / {{vm.sponsorRequiredFans(brand,vm.sponsorKind) | number:'1.0-0'}} supporters</p>
+            <p *ngIf="vm.sponsorAudienceError" class="negative">{{vm.sponsorAudienceError}}</p>
+            <p *ngIf="!vm.sponsorAudienceError">Plafond mensuel estimé : <b>{{vm.money(vm.sponsorBudgetPreview)}}</b> (estimation simulée avant réponse).</p>
+          </div>
+          <div *ngIf="vm.sponsorConflicts.length" role="status" class="negative">
+            <p>
+              <b>Conditions incompatibles avec un contrat actif :</b>
+            </p>
+            <p *ngFor="let reason of vm.sponsorConflicts">{{reason}}</p>
+          </div>
+          <button [disabled]="vm.busy||!vm.selectedBrand||!vm.filteredBrands.length||!!vm.sponsorAudienceError||vm.sponsorConflicts.length > 0" (click)="vm.requestSponsor()">Envoyer la proposition</button>
+          <button
+            class="ghost"
+            [disabled]="vm.busy||!vm.selectedBrand||!vm.filteredBrands.length||!!vm.sponsorAudienceError||vm.sponsorConflicts.length > 0"
+            (click)="vm.requestSponsor(true)"
+          >Contacter : demander une offre</button>
+        </details>
+        <details>
+          <summary>Ajouter une marque au catalogue de cette carrière</summary>
+          <div class="formgrid">
+            <label>Nom<input [(ngModel)]="vm.customBrandName" maxlength="60" placeholder="Entreprise locale ou marque absente"></label>
+            <label>Secteur<select [(ngModel)]="vm.customBrandCategory">
+                <option *ngFor="let c of vm.sponsorCategories" [value]="c">{{c}}</option>
+              </select></label>
+            <label>Marché<select [(ngModel)]="vm.customBrandMarket">
+                <option *ngFor="let m of vm.commercialMarkets" [value]="m.id">{{m.name}}</option>
+              </select></label>
+          </div>
+          <button (click)="vm.addBrand()" [disabled]="vm.busy||vm.customBrandName.trim().length<2">Ajouter le prospect</button>
+        </details>
+        <section class="sponsor-comparison" *ngIf="vm.sponsorComparison.length || t.sponsors.length">
+          <div class="section-heading">
+            <div><small>APPELS À LA CONCURRENCE</small><h2>Comparer les offres commerciales</h2><p>Tri par revenu mensuel, puis valeur totale. Les engagements et périmètres peuvent différer.</p></div>
+            <label>Secteur<select [(ngModel)]="vm.sponsorComparisonCategory"><option value="ALL">Tous</option><option *ngFor="let category of vm.sponsorCategories" [value]="category">{{category}}</option></select></label>
+          </div>
+          <div class="sponsor-comparison-table">
+            <table>
+              <thead><tr><th>Marque / marché</th><th>Périmètre / niveau</th><th>Mensuel</th><th>Durée</th><th>Valeur totale</th><th>Conditions</th><th>Décision</th></tr></thead>
+              <tbody>
+                <tr *ngFor="let x of vm.sponsorComparison">
+                  <td><b>{{vm.brandName(x.brandId)}}</b><br><small>{{vm.marketLabel(x.market||'GLOBAL')}} · {{vm.sponsorSector(x.brandId)}}</small></td>
+                  <td>{{vm.scopeLabel(x.scope||'club')}}<br><small>{{x.tier==='main'?'Principal':x.tier==='supplier'?'Fournisseur':'Secondaire'}} · {{x.kind==='standard'?'Classique':'Naming'}}</small></td>
+                  <td>{{x.status==='pending'?'—':vm.money(x.monthly)}}</td>
+                  <td>{{x.months}} mois</td>
+                  <td>{{x.status==='pending'?'—':vm.money(x.monthly*x.months)}}</td>
+                  <td>{{x.exclusive?'Exclusif':'Non exclusif'}} · {{x.jerseySlot||'Sans maillot'}}<br><small>{{x.target}} fans · {{(x.minWinRate||0)*100}} % victoires · {{x.mediaTarget||0}} publications</small></td>
+                  <td><small>{{x.status==='pending'?'Réponse le '+vm.dateLabel(x.ready):'Expire le '+vm.dateLabel(x.expires)}}</small><br>
+                    <button type="button" *ngIf="x.status!=='pending'" [disabled]="vm.busy||vm.sponsorOfferConflicts(x).length>0" (click)="vm.act('commercial-confirm',{id:x.id})">Signer</button>
+                    <button type="button" class="ghost" [disabled]="vm.busy" (click)="vm.act('commercial-cancel',{id:x.id})">Retirer</button>
+                    <small class="negative" *ngFor="let reason of vm.sponsorOfferConflicts(x)">{{reason}}</small>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p *ngIf="!vm.sponsorComparison.length">Aucune offre ouverte dans ce secteur.</p>
+        </section>
+        <article class="funding-deal" *ngFor="let x of t.sponsors.slice().reverse()">
+          <div class="section-heading">
+            <div>
+              <small>{{x.kind==='naming'?'Naming':x.kind==='facility'?'Naming infrastructure':'Partenariat'}} · {{vm.scopeLabel(x.scope||'club')}} · {{x.tier==='main'?'Principal':x.tier==='supplier'?'Fournisseur':'Secondaire'}} · {{vm.marketLabel(x.market||'GLOBAL')}}</small>
+              <h3>{{vm.brandName(x.brandId)}}</h3>
+              <small>{{vm.sponsorSector(x.brandId)}}</small>
+              <small>{{x.origin==='tender'?'Appel d’offres':x.origin==='inbound'?'Démarchage spontané':'Contact direct / historique'}}</small>
+            </div>
+            <span class="tag">{{vm.dealStatus(x.status)}}</span>
+          </div>
+          <p>{{vm.localText(x.reason)}}</p>
+          <p *ngIf="x.source" class="muted">Partenaire documenté · <a [href]="x.source" target="_blank" rel="noopener noreferrer">Source publique</a> · conditions simulées.</p>
+          <div class="line">
+            <span>Revenu mensuel proposé</span>
+            <strong>{{vm.money(x.monthly)}}</strong>
+          </div>
+          <div class="line">
+            <span>Objectif d’audience</span>
+            <strong>{{x.target}} supporters</strong>
+          </div>
+          <div *ngIf="x.status==='active'">
+            <p>Exclusivité : {{x.exclusive?'Oui':'Non'}} · Maillot : {{x.jerseySlot||'Aucun'}} · Avertissements : {{x.breaches||0}}</p>
+            <p *ngIf="x.minWinRate||x.mediaTarget">Obligations sur 30 jours : {{(x.minWinRate||0)*100}} % de victoires · {{x.mediaTarget||0}} publications / streams.</p>
+            <label *ngIf="x.kind!=='facility'">Importer le logo (PNG/JPEG/WebP, 130 Ko max.)<input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                (change)="vm.uploadSponsorLogo($event,x.brandId)"
+              ></label>
+          </div>
+          <p *ngIf="x.status==='active'">Fin du contrat : {{vm.dateLabel(x.end)}} · encaissé : {{vm.money(x.paid)}}</p>
+          <p *ngIf="x.manufacturing && x.manufacturing!=='standard'">Fabrication : {{vm.manufacturingPackages[x.manufacturing].label}} · stock offert restant {{vm.manufacturingPackages[x.manufacturing].freeUnits-(x.freeUnitsUsed||0)}} · royalties {{vm.manufacturingPackages[x.manufacturing].royalty*100}} %.</p>
+          <p *ngIf="x.renewalOf">Offre de renouvellement : signature à l'expiration du contrat précédent.</p>
+          <button *ngIf="vm.canRenewSponsor(x)" class="ghost" [disabled]="vm.busy" (click)="vm.act('commercial-renew',{id:x.id})">Négocier le renouvellement</button>
+          <p *ngIf="x.status==='pending'">Réponse le {{vm.dateLabel(x.ready)}}</p>
+          <div *ngIf="x.status==='offered'||x.status==='counter'" class="negative">
+            <p *ngFor="let reason of vm.sponsorOfferConflicts(x)">{{reason}}</p>
+          </div>
+          <button
+            *ngIf="x.status==='offered'||x.status==='counter'"
+            [disabled]="vm.busy||vm.sponsorOfferConflicts(x).length > 0"
+            (click)="vm.act('commercial-confirm',{id:x.id})"
+          >Signer le partenariat</button>
+          <button
+            class="ghost"
+            *ngIf="(x.status==='offered'||x.status==='counter') && 3 > (x.negotiationRounds||0)"
+            [disabled]="vm.busy"
+            (click)="vm.openSponsorCounter(x)"
+          >Contre-proposer</button>
+          <div class="formgrid" *ngIf="vm.sponsorCounterId===x.id && (x.status==='offered'||x.status==='counter')">
+            <label>Montant mensuel (€)<input type="number" min="100" max="2000000" [(ngModel)]="vm.sponsorCounterAmount"></label>
+            <label>Durée (mois)<input type="number" min="3" max="24" [(ngModel)]="vm.sponsorCounterMonths"></label>
+            <label *ngIf="vm.sponsorSector(x.brandId)==='Équipementier' && x.kind!=='facility'">Fabrication<select [(ngModel)]="vm.sponsorCounterManufacturing"><option *ngFor="let key of vm.manufacturingOptions" [value]="key">{{vm.manufacturingPackages[key].label}}</option></select></label>
+            <label>Victoires (%)<input type="number" min="0" max="100" [(ngModel)]="vm.sponsorCounterWinRate"></label>
+            <label>Publications / streams<input type="number" min="0" max="60" [(ngModel)]="vm.sponsorCounterMedia"></label>
+            <label>Croissance d'audience (%)<input type="number" min="0" max="100" [(ngModel)]="vm.sponsorCounterGrowth"></label>
+            <button [disabled]="vm.busy" (click)="vm.sendSponsorCounter()">Envoyer la contre-offre</button>
+            <button class="ghost" (click)="vm.sponsorCounterId=''">Annuler</button>
+          </div>
+          <button
+            class="ghost"
+            *ngIf="['pending','offered','counter'].includes(x.status)"
+            [disabled]="vm.busy"
+            (click)="vm.act('commercial-cancel',{id:x.id})"
+          >Retirer</button>
+        </article>
+        <section>
+          <small>FINANCEMENT SPORTIF</small><h2>Faire financer un recrutement</h2>
+          <p>Un sponsor actif peut financer une partie des frais de transfert ou de signature d'un joueur ciblé (niveau 60+). Accord préalable, versement lors de la signature directe uniquement.</p>
+          <div class="formgrid">
+            <label>Sponsor<select [(ngModel)]="vm.grantSponsorId"><option value="">Sélectionner</option><option *ngFor="let x of vm.grantSponsors" [value]="x.id">{{vm.brandName(x.brandId)}} · {{vm.scopeLabel(x.scope||'club')}}</option></select></label>
+            <label>Division<select [(ngModel)]="vm.grantDivisionId" (ngModelChange)="vm.grantPlayerId=''"><option value="">Sélectionner</option><option *ngFor="let d of s.divisions" [value]="d.id">{{d.name}} · {{vm.gameLabel(d.game)}}</option></select></label>
+            <label>Rechercher un joueur (2 caractères minimum)<input [(ngModel)]="vm.grantSearch" (ngModelChange)="vm.grantPlayerId=''" placeholder="Pseudo"></label>
+            <label>Joueur<select [(ngModel)]="vm.grantPlayerId"><option value="">Sélectionner</option><option *ngFor="let p of vm.grantPlayers" [value]="p.id">{{p.name}} · {{p.rating}}/100</option></select></label>
+            <button [disabled]="vm.busy||!vm.grantSponsorId||!vm.grantPlayerId||!vm.grantDivisionId" (click)="vm.act('commercial-grant-request',{sponsorId:vm.grantSponsorId,playerId:vm.grantPlayerId,divisionId:vm.grantDivisionId})">Demander un financement</button>
+          </div>
+          <article class="funding-deal" *ngFor="let g of t.growth?.grants">
+            <h3>{{vm.grantPlayerName(g.playerId)}} · {{vm.grantSponsorName(g.sponsorId)}}</h3>
+            <p>{{vm.grantStatus(g.status)}} · Plafond {{vm.money(g.amount)}} · Versé {{vm.money(g.paid)}} · Fin {{vm.dateLabel(g.expires)}}</p>
+            <button *ngIf="g.status==='offered'" [disabled]="vm.busy" (click)="vm.act('commercial-grant-accept',{id:g.id})">Accepter le financement</button>
+            <button *ngIf="['pending','offered','approved'].includes(g.status)" class="ghost" [disabled]="vm.busy" (click)="vm.act('commercial-grant-cancel',{id:g.id})">Annuler</button>
+          </article>
+        </section>
+      </section>
+      <section class="finance-panel" *ngIf="vm.financeTab==='marketing' && vm.marketing as m">
+        <small>COMMUNICATION / AUDIENCE</small>
+        <h2>Marketing international &amp; médias</h2>
+        <details open *ngIf="t.growth as growth">
+          <summary>Progression organique et historique hebdomadaire</summary>
+          <p>Les résultats sportifs et les joueurs vedettes génèrent de nouveaux supporters, en complément des campagnes et des réseaux sociaux.</p>
+          <p *ngIf="!growth.history.length" class="muted">Premier bilan après une semaine de jeu.</p>
+          <div class="line" *ngFor="let h of growth.history.slice(-12).reverse()"><span>{{vm.dateLabel(h.day)}} · {{h.fans | number:'1.0-0'}} supporters</span><strong>+{{h.organic}} organiques</strong></div>
+        </details>
+        <div class="finance-metrics">
+          <div>
+            <small>SUPPORTERS</small>
+            <strong>{{s.fans}}</strong>
+          </div>
+          <div>
+            <small>REVENUS MÉDIAS DU DERNIER MOIS</small>
+            <strong>{{vm.money(m.monthlyRevenue)}}</strong>
+          </div>
+          <div>
+            <small>PUBLICATIONS / STREAMS CE MOIS</small>
+            <strong>{{m.posts}} / {{m.streams}}</strong>
+          </div>
+        </div>
+        <div class="formgrid">
+          <label>Marché<select [(ngModel)]="vm.marketingMarket" (ngModelChange)="vm.changeMarketingMarket()">
+              <option *ngFor="let r of vm.commercialMarkets" [value]="r.id" [disabled]="r.id==='GLOBAL'">{{r.name}}</option>
+            </select></label>
+          <label>Pays<select [(ngModel)]="vm.marketingCountry">
+              <option *ngFor="let c of vm.marketingCountries" [value]="c">{{vm.flag(c)}} {{vm.countryName(c)}}</option>
+            </select></label>
+          <label>Discipline<select [ngModel]="vm.marketingDiscipline" (ngModelChange)="vm.marketingGame=$event">
+              <option *ngFor="let d of s.divisions" [value]="d.game">{{vm.gameLabel(d.game)}}</option>
+            </select></label>
+          <label>Budget campagne (EUR)<input type="number" min="100" [(ngModel)]="vm.marketingBudget"><small>{{vm.money(vm.marketingBudget)}}</small></label>
+        </div>
+        <div class="actions">
+          <button (click)="vm.marketingAct('marketing-campaign')" [disabled]="vm.busy">Lancer une campagne (14 jours)</button>
+          <button (click)="vm.marketingAct('marketing-post')" [disabled]="vm.busy">Publier sur les réseaux</button>
+          <button (click)="vm.marketingAct('marketing-stream')" [disabled]="vm.busy">Organiser un stream</button>
+        </div>
+        <h3>Créateurs de contenu</h3>
+        <div class="formgrid">
+          <label>Profil<select [(ngModel)]="vm.creatorProfile">
+              <option [ngValue]="0">Micro-créateur · 500 abonnés · {{vm.money(150)}}/mois</option>
+              <option [ngValue]="1">Créateur confirmé · 5 000 abonnés · {{vm.money(1200)}}/mois</option>
+              <option [ngValue]="2">Star · 50 000 abonnés · {{vm.money(9000)}}/mois</option>
+            </select></label>
+        </div>
+        <button (click)="vm.marketingAct('marketing-creator')" [disabled]="vm.busy">Signer pour six mois</button>
+        <div class="line" *ngFor="let c of m.creators">
+          <span>{{c.name}} · {{vm.countryName(c.country)}} · {{vm.gameLabel(c.game)}} · {{c.status}}</span>
+          <strong>{{vm.money(c.salary)}}/mois</strong>
+        </div>
+        <h3>Campagnes</h3>
+        <div class="line" *ngFor="let c of m.campaigns">
+          <span>{{vm.countryName(c.country)}} · {{vm.gameLabel(c.game)}} · {{vm.dateLabel(c.end)}} · {{c.status}}</span>
+          <strong>{{c.gained}} supporters · {{vm.money(c.budget)}}</strong>
+        </div>
+        <h3>Audience par pays et discipline</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pays</th>
+                <th>Discipline</th>
+                <th>Supporters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let a of vm.audienceRows">
+                <td>{{vm.flag(a.country)}} {{vm.countryName(a.country)}}</td>
+                <td>{{vm.gameLabel(a.game)}}</td>
+                <td>{{a.fans}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Réputation et incidents</h3>
+        <p *ngIf="!m.incidents.length" class="muted">Aucun incident enregistré.</p>
+        <p *ngFor="let i of m.incidents">{{vm.dateLabel(i.day)}} · {{i.reason}}</p>
+        <button
+          *ngIf="m.incidents.length && s.day-m.lastIncident<=30"
+          (click)="vm.act('marketing-crisis')"
+          [disabled]="vm.busy"
+        >Publier une réponse officielle</button>
+      </section>
+      <section *ngIf="vm.financeTab==='history'">
+        <small>HISTORIQUE DE TRÉSORERIE</small>
+        <h2>Évolution financière</h2>
+        <p *ngIf="!t.cashHistory.length">Les premières données seront enregistrées après une semaine de jeu.</p>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Trésorerie</th>
+                <th>Dette</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let h of t.cashHistory.slice(-12).reverse()">
+                <td>{{vm.dateLabel(h.day)}}</td>
+                <td [class.negative]="h.cash<0">{{vm.money(h.cash)}}</td>
+                <td>{{vm.money(h.debt)}}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </ng-container>
+    <section class="finance-panel" *ngIf="vm.financeTab==='marketing' && vm.marketing as m">
+      <small>COMMUNICATION / AUDIENCE</small>
+      <h2>Marketing international &amp; médias</h2>
+      <div class="finance-metrics">
+        <div>
+          <small>SUPPORTERS</small>
+          <strong>{{s.fans}}</strong>
+        </div>
+        <div>
+          <small>REVENUS MÉDIAS DU DERNIER MOIS</small>
+          <strong>{{vm.money(m.monthlyRevenue)}}</strong>
+        </div>
+        <div>
+          <small>PUBLICATIONS / STREAMS CE MOIS</small>
+          <strong>{{m.posts}} / {{m.streams}}</strong>
+        </div>
+      </div>
+      <div class="formgrid">
+        <label>Marché<select [(ngModel)]="vm.marketingMarket" (ngModelChange)="vm.changeMarketingMarket()">
+            <option *ngFor="let r of vm.commercialMarkets" [value]="r.id" [disabled]="r.id==='GLOBAL'">{{r.name}}</option>
+          </select></label>
+        <label>Pays<select [(ngModel)]="vm.marketingCountry">
+            <option *ngFor="let c of vm.marketingCountries" [value]="c">{{vm.flag(c)}} {{vm.countryName(c)}}</option>
+          </select></label>
+        <label>Discipline<select [ngModel]="vm.marketingDiscipline" (ngModelChange)="vm.marketingGame=$event">
+            <option *ngFor="let d of s.divisions" [value]="d.game">{{vm.gameLabel(d.game)}}</option>
+          </select></label>
+        <label>Budget campagne (EUR)<input type="number" min="100" [(ngModel)]="vm.marketingBudget"><small>{{vm.money(vm.marketingBudget)}}</small></label>
+      </div>
+      <div class="actions">
+        <button (click)="vm.marketingAct('marketing-campaign')" [disabled]="vm.busy">Lancer une campagne (14 jours)</button>
+        <button (click)="vm.marketingAct('marketing-post')" [disabled]="vm.busy">Publier sur les réseaux</button>
+        <button (click)="vm.marketingAct('marketing-stream')" [disabled]="vm.busy">Organiser un stream</button>
+      </div>
+      <h3>Créateurs de contenu</h3>
+      <div class="formgrid">
+        <label>Profil<select [(ngModel)]="vm.creatorProfile">
+            <option [ngValue]="0">Micro-créateur · 500 abonnés · {{vm.money(150)}}/mois</option>
+            <option [ngValue]="1">Créateur confirmé · 5 000 abonnés · {{vm.money(1200)}}/mois</option>
+            <option [ngValue]="2">Star · 50 000 abonnés · {{vm.money(9000)}}/mois</option>
+          </select></label>
+      </div>
+      <button (click)="vm.marketingAct('marketing-creator')" [disabled]="vm.busy">Signer pour six mois</button>
+      <div class="line" *ngFor="let c of m.creators">
+        <span>{{c.name}} · {{vm.countryName(c.country)}} · {{vm.gameLabel(c.game)}} · {{c.status}}</span>
+        <strong>{{vm.money(c.salary)}}/mois</strong>
+      </div>
+      <h3>Campagnes</h3>
+      <div class="line" *ngFor="let c of m.campaigns">
+        <span>{{vm.countryName(c.country)}} · {{vm.gameLabel(c.game)}} · {{vm.dateLabel(c.end)}} · {{c.status}}</span>
+        <strong>{{c.gained}} supporters · {{vm.money(c.budget)}}</strong>
+      </div>
+      <h3>Audience par pays et discipline</h3>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pays</th>
+              <th>Discipline</th>
+              <th>Supporters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let a of vm.audienceRows">
+              <td>{{vm.flag(a.country)}} {{vm.countryName(a.country)}}</td>
+              <td>{{vm.gameLabel(a.game)}}</td>
+              <td>{{a.fans}}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Réputation et incidents</h3>
+      <p *ngIf="!m.incidents.length" class="muted">Aucun incident enregistré.</p>
+      <p *ngFor="let i of m.incidents">{{vm.dateLabel(i.day)}} · {{i.reason}}</p>
+      <button
+        *ngIf="m.incidents.length && s.day-m.lastIncident<=30"
+        (click)="vm.act('marketing-crisis')"
+        [disabled]="vm.busy"
+      >Publier une réponse officielle</button>
+    </section>
+    <section *ngIf="vm.financeTab==='history'">
+      <h2>Journal financier</h2>
+      <div class="line" *ngFor="let l of s.ledger.slice(0,100)">
+        <span>J{{l.day}} · {{l.label}}</span>
+        <strong [class.negative]="l.amount<0">{{vm.money(l.amount)}}</strong>
+      </div>
+    </section>
+  </ng-container>
+</ng-container>

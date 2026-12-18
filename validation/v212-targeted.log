@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: Mercato : aucune ligne vide pour les transferts IA, filtres reçus/envoyés et historique
+ok 1 - Mercato : aucune ligne vide pour les transferts IA, filtres reçus/envoyés et historique
+  ---
+  duration_ms: 7.240337
+  type: 'test'
+  ...
+# Subtest: Catalogue : seuils exacts Logitech G / HyperX et niveaux de prestige diversifiés
+ok 2 - Catalogue : seuils exacts Logitech G / HyperX et niveaux de prestige diversifiés
+  ---
+  duration_ms: 1.047118
+  type: 'test'
+  ...
+# Subtest: Le seuil est contrôlé à la demande, à la réponse et à la signature
+ok 3 - Le seuil est contrôlé à la demande, à la réponse et à la signature
+  ---
+  duration_ms: 265.907215
+  type: 'test'
+  ...
+# Subtest: Budgets commerciaux : prestige, audience, niveau et exclusivité influencent le plafond
+ok 4 - Budgets commerciaux : prestige, audience, niveau et exclusivité influencent le plafond
+  ---
+  duration_ms: 58.372507
+  type: 'test'
+  ...
+# Subtest: Merch : prix selon volume, équipementier signé, portée et expiration
+ok 5 - Merch : prix selon volume, équipementier signé, portée et expiration
+  ---
+  duration_ms: 161.363912
+  type: 'test'
+  ...
+# Subtest: Merch : le serveur ignore le coût transmis et sauvegarde le coût réel de chaque lot
+ok 6 - Merch : le serveur ignore le coût transmis et sauvegarde le coût réel de chaque lot
+  ---
+  duration_ms: 238.922753
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 843.64842

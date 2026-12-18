@@ -1,0 +1,103 @@
+.app-shell .mail-layout {
+  gap:14px;
+}
+.app-shell .mail-list,.app-shell .mail-reader {
+  background:var(--ee-surface);
+  border-color:var(--ee-border);
+}
+.app-shell .mail-entry {
+  border:0;
+  border-bottom:1px solid var(--ee-border);
+  border-radius:8px;
+  text-align:left;
+  background:#0f1826;
+  color:var(--ee-ink);
+}
+.app-shell .mail-entry.chosen {
+  background:color-mix(in srgb,var(--accent) 13%,#0f1826);
+  border-left:3px solid var(--accent);
+}
+.app-shell .mail-entry.unread strong {
+  color:var(--accent);
+}
+.agency-chat {
+  background:#101827;
+  color:var(--ee-ink);
+  border:1px solid #35435c;
+  box-shadow:0 24px 90px #0008;
+  padding:0;
+  width:min(440px,calc(100vw - 32px));
+  max-height:calc(100dvh - 40px);
+  overflow:auto;
+  border-radius:16px;
+  z-index:90;
+}
+.agency-chat .section-heading {
+  position:sticky;
+  top:0;
+  z-index:1;
+  padding:15px 16px;
+  background:#182338;
+  border-bottom:1px solid var(--ee-border);
+  margin:0;
+}
+.agency-chat .section-heading h3 {
+  margin:3px 0 0;
+  color:var(--ee-ink);
+}
+.agency-chat .section-heading small {
+  color:var(--ee-muted);
+}
+.agency-chat .chat-scroll {
+  padding:16px;
+  height:clamp(140px,40vh,330px);
+  max-height:none;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  background:#0c1320;
+}
+.agency-chat .chat-in,.agency-chat .chat-out {
+  max-width:88%;
+  padding:11px 13px;
+  margin:0;
+  line-height:1.5;
+  border-radius:13px;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  color:var(--ee-ink);
+}
+.agency-chat .chat-in {
+  align-self:flex-start;
+  background:#202c40;
+  border-bottom-left-radius:3px;
+}
+.agency-chat .chat-out {
+  align-self:flex-end;
+  background:color-mix(in srgb,var(--accent,var(--ee-accent)) 24%,#142038);
+  border-bottom-right-radius:3px;
+}
+.agency-chat .chat-composer {
+  margin:0;
+  padding:13px;
+  background:#141e30;
+  border-top:1px solid var(--ee-border);
+}
+.agency-chat .chat-composer input {
+  flex:1;
+  min-width:0;
+  padding:10px;
+}
+.agency-chat details {
+  padding:10px 14px;
+}
+.agency-chat details summary {
+  color:var(--accent,var(--ee-accent));
+  cursor:pointer;
+}
+.agency-chat .chat-date {
+  color:var(--ee-muted);
+  text-align:right;
+  font-size:10px;
+}

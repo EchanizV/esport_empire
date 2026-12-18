@@ -1,0 +1,1 @@
+291 tests Node (TypeScript compilé), 0 échec. 5 contrôles statiques UI, 0 échec. TypeScript web avec déclarations Angular : OK. npm ping : EAI_AGAIN. Compilation Angular/SCSS/NestJS et Docker non exécutés.

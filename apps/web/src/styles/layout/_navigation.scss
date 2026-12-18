@@ -1,0 +1,159 @@
+/* V0.8 — compact, contextual navigation and expansion hub */
+.app-shell .layout {
+  grid-template-columns:244px minmax(0,1fr)
+}
+.app-shell aside {
+  padding:18px 12px
+}
+.active-context {
+  background:#161d2a;
+  border:1px solid #2a3752;
+  border-radius:12px;
+  padding:12px;
+  margin:12px 0 18px
+}
+.active-context>small {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#97a6be
+}
+.active-context select {
+  width:100%;
+  margin:7px 0 10px;
+  font-size:12px;
+  min-width:0
+}
+.app-shell .active-context .expansion-shortcut {
+  font-size:12px;
+  width:100%;
+  color:var(--accent);
+  border:1px solid #3b475c;
+  text-align:center
+}
+.app-shell .nav-group {
+  display:block;
+  margin:0 0 6px;
+  border-bottom:1px solid #202838;
+  padding-bottom:5px
+}
+.app-shell .nav-group .nav-toggle {
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:#e3eaf7!important;
+  font-weight:650!important;
+  font-size:13px;
+  padding:11px 9px;
+  background:transparent!important;
+  border:0;
+  text-align:left
+}
+.nav-chevron {
+  font-size:18px;
+  color:#94a3b8
+}
+.nav-children {
+  padding:1px 0 5px 8px;
+  display:grid;
+  gap:2px
+}
+.app-shell .nav-children button {
+  display:flex;
+  align-items:center;
+  width:100%;
+  text-align:left;
+  padding:8px 10px;
+  font-size:13px
+}
+.app-shell .page-hero {
+  min-height:145px;
+  margin-bottom:20px;
+  border-radius:16px
+}
+.app-shell .page-hero h1 {
+  font-size:clamp(28px,3vw,42px);
+  letter-spacing:-1px
+}
+.app-shell .status-picks {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0 24px
+}
+.status-picks button {
+  display:grid;
+  gap:5px;
+  text-align:left;
+  padding:16px;
+  min-height:80px
+}
+.status-picks button small {
+  color:#aab8cf;
+  font-size:12px;
+  white-space:normal
+}
+.app-shell .ghost.chosen {
+  border-color:var(--accent);
+  background:var(--panel)
+}
+.scope-toggle {
+  display:flex;
+  gap:8px;
+  margin-bottom:14px
+}
+.opportunity-card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  margin:12px 0;
+  padding:16px;
+  border:1px solid #2c394d;
+  border-radius:12px;
+  background:linear-gradient(110deg,#182130,#111925)
+}
+.opportunity-card h3 {
+  margin:8px 0;
+  font-size:19px
+}
+.opportunity-card p {
+  margin:5px 0;
+  color:#aab7ca
+}
+.opportunity-card button {
+  flex-shrink:0
+}
+.app-shell a {
+  color:var(--accent)
+}
+.app-shell .muted {
+  color:#9baac0
+}
+.app-shell .line small {
+  white-space:normal
+}
+@media(max-width:760px) {
+  .app-shell .layout {
+    display:block
+  }
+  .app-shell .nav-group {
+    display:block
+  }
+  .nav-children {
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
+  .opportunity-card {
+    display:block
+  }
+  .opportunity-card button {
+    margin-top:10px
+  }
+  .app-shell .active-context {
+    max-width:100%
+  }
+  .app-shell .page-hero {
+    min-height:110px
+  }
+}

@@ -1,0 +1,6 @@
+V2.2.0 — validation
+336 tests Node exécutés après compilation TypeScript stricte : 336 réussis.
+12 contrôles statiques des sources Angular : 12 réussis.
+Contrôleur web vérifié avec déclarations Angular minimales, pas avec le compilateur de templates.
+Migration depuis les véritables sources V2.1.7 : 3904 joueurs, trésorerie, stock et sponsor conservés; avance +7 jours réussie.
+Registre npm non résolu; build Angular/SCSS/NestJS et Docker non exécutés.

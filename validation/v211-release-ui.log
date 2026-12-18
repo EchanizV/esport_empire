@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: la page des réseaux contient uniquement la commande de publication globale
+ok 1 - la page des réseaux contient uniquement la commande de publication globale
+  ---
+  duration_ms: 2.892623
+  type: 'test'
+  ...
+# Subtest: le serveur et le frontend utilisent le même identifiant de version, HTML non mis en cache
+ok 2 - le serveur et le frontend utilisent le même identifiant de version, HTML non mis en cache
+  ---
+  duration_ms: 1.187835
+  type: 'test'
+  ...
+# Subtest: les interpolations du calendrier ne contiennent pas de pseudo-balises HTML
+ok 3 - les interpolations du calendrier ne contiennent pas de pseudo-balises HTML
+  ---
+  duration_ms: 3.358802
+  type: 'test'
+  ...
+# Subtest: éditeur de compétitions : formats, modification et sélection explicite des adversaires
+ok 4 - éditeur de compétitions : formats, modification et sélection explicite des adversaires
+  ---
+  duration_ms: 4.600967
+  type: 'test'
+  ...
+# Subtest: V2 : match interactif, calendrier, programme et contre-offre accessibles
+ok 5 - V2 : match interactif, calendrier, programme et contre-offre accessibles
+  ---
+  duration_ms: 1.784116
+  type: 'test'
+  ...
+# Subtest: sponsors : motifs visibles avant démarchage et signature, secteur des contrats affiché
+ok 6 - sponsors : motifs visibles avant démarchage et signature, secteur des contrats affiché
+  ---
+  duration_ms: 13.823111
+  type: 'test'
+  ...
+# Subtest: Imperial Neon: palette, assets and navigation source linked
+ok 7 - Imperial Neon: palette, assets and navigation source linked
+  ---
+  duration_ms: 2.831703
+  type: 'test'
+  ...
+# Subtest: Imperial Neon: brand component used by both career and welcome layouts
+ok 8 - Imperial Neon: brand component used by both career and welcome layouts
+  ---
+  duration_ms: 1.666062
+  type: 'test'
+  ...
+# Subtest: V2.1.1 : marché, comparaison et suspension accessibles
+ok 9 - V2.1.1 : marché, comparaison et suspension accessibles
+  ---
+  duration_ms: 4.67096
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.928937

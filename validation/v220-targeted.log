@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: V2.1.8: popularité persistante, recrutement et croissance dans le pays du joueur sans double crédit
+ok 1 - V2.1.8: popularité persistante, recrutement et croissance dans le pays du joueur sans double crédit
+  ---
+  duration_ms: 207.72502
+  type: 'test'
+  ...
+# Subtest: V2.1.9: offre ambassadeur, partage, aucun double paiement et départ du joueur
+ok 2 - V2.1.9: offre ambassadeur, partage, aucun double paiement et départ du joueur
+  ---
+  duration_ms: 359.737993
+  type: 'test'
+  ...
+# Subtest: V2.1.9: sponsors personnels, seuil, exclusivité et revenu réservé au joueur
+ok 3 - V2.1.9: sponsors personnels, seuil, exclusivité et revenu réservé au joueur
+  ---
+  duration_ms: 333.389771
+  type: 'test'
+  ...
+# Subtest: V2.2.0: billetterie, coût serveur, limite de capacité et versement unique
+ok 4 - V2.2.0: billetterie, coût serveur, limite de capacité et versement unique
+  ---
+  duration_ms: 195.973567
+  type: 'test'
+  ...
+# Subtest: V2.2.0: annulation sans remboursement et adhésions sans paiement répété
+ok 5 - V2.2.0: annulation sans remboursement et adhésions sans paiement répété
+  ---
+  duration_ms: 246.176521
+  type: 'test'
+  ...
+# Subtest: V2.2.0: intégration au calendrier et migration d’une sauvegarde sans nouveaux champs
+ok 6 - V2.2.0: intégration au calendrier et migration d’une sauvegarde sans nouveaux champs
+  ---
+  duration_ms: 243.067217
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1777.278102

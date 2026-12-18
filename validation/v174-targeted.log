@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: V1.7.2 : candidatures spontanées, dédoublonnage, refus, signature et expiration
+ok 1 - V1.7.2 : candidatures spontanées, dédoublonnage, refus, signature et expiration
+  ---
+  duration_ms: 143.276099
+  type: 'test'
+  ...
+# Subtest: V1.7.2 : les compteurs suivent les offres et ne comptent pas les dossiers expirés
+ok 2 - V1.7.2 : les compteurs suivent les offres et ne comptent pas les dossiers expirés
+  ---
+  duration_ms: 325.767647
+  type: 'test'
+  ...
+# Subtest: V1.7.3 : selection et deselection cumulables sans muter le contrat
+ok 3 - V1.7.3 : selection et deselection cumulables sans muter le contrat
+  ---
+  duration_ms: 1.273822
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+ok 4 - V1.7.4 : vivier dédoublonné, refus, équipe et candidature spontanée
+  ---
+  duration_ms: 95.733285
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+ok 5 - V1.7.4 : passage réel du tryout collectif aux entretiens, rapports conservés après sauvegarde
+  ---
+  duration_ms: 717.429902
+  type: 'test'
+  ...
+# Subtest: V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+ok 6 - V1.7.4 : dernier rapport individuel et compteur des offres à traiter
+  ---
+  duration_ms: 48.922085
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : essai collectif avec ADC signé, quatre candidats et rapport individuel par mail
+ok 7 - V1.7.1 : essai collectif avec ADC signé, quatre candidats et rapport individuel par mail
+  ---
+  duration_ms: 521.135989
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : engagements cumulables, devis et signature persistante
+ok 8 - V1.7.1 : engagements cumulables, devis et signature persistante
+  ---
+  duration_ms: 144.387285
+  type: 'test'
+  ...
+# Subtest: V1.7.1 : offre de projet négociée puis confirmée par le manager
+ok 9 - V1.7.1 : offre de projet négociée puis confirmée par le manager
+  ---
+  duration_ms: 230.07242
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4411.727837

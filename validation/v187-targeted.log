@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: dashboard : choix persistants et validation du widget
+ok 1 - dashboard : choix persistants et validation du widget
+  ---
+  duration_ms: 280.766685
+  type: 'test'
+  ...
+# Subtest: staff : délégation opt-in et aucune signature autonome
+ok 2 - staff : délégation opt-in et aucune signature autonome
+  ---
+  duration_ms: 408.814628
+  type: 'test'
+  ...
+# Subtest: presse : entretien hebdomadaire, réponse unique, archive du courrier
+ok 3 - presse : entretien hebdomadaire, réponse unique, archive du courrier
+  ---
+  duration_ms: 397.941185
+  type: 'test'
+  ...
+# Subtest: duos : atelier limité, bonus sportif et conservation des liens
+ok 4 - duos : atelier limité, bonus sportif et conservation des liens
+  ---
+  duration_ms: 147.780241
+  type: 'test'
+  ...
+# Subtest: contrat études : intérêt, offre différée puis signature, salaire inchangé
+ok 5 - contrat études : intérêt, offre différée puis signature, salaire inchangé
+  ---
+  duration_ms: 229.12654
+  type: 'test'
+  ...
+# Subtest: délégation sans personnel : aucun appel d’offres ni shortlist automatique
+ok 6 - délégation sans personnel : aucun appel d’offres ni shortlist automatique
+  ---
+  duration_ms: 188.45917
+  type: 'test'
+  ...
+# Subtest: rumeur liée à un dossier réel de la carrière et fil limité au mandat
+ok 7 - rumeur liée à un dossier réel de la carrière et fil limité au mandat
+  ---
+  duration_ms: 108.246611
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1865.199056

@@ -1,0 +1,155 @@
+// Shared checkbox treatment independent of platform-native white controls.
+:root {
+  color-scheme: dark;
+}
+input[type="checkbox"], .app-shell input[type="checkbox"], .agency-chat input[type="checkbox"], .player-dialog .inline-check input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: 0 0 18px;
+  align-self: center;
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #8190a8;
+  border-radius: 4px;
+  background: #0c1120;
+  color: #0c1120;
+  vertical-align: middle;
+  cursor: pointer;
+  &:checked {
+    background: var(--accent,var(--ee-accent,#31d9ff));
+    border-color: var(--accent,var(--ee-accent,#31d9ff));
+  }
+  &:checked::after {
+    content: '';
+    width: 9px;
+    height: 5px;
+    border-left: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  &:indeterminate::after {
+    content: '';
+    width: 9px;
+    height: 2px;
+    background: #31d9ff;
+  }
+  &:hover:not(:disabled) {
+    border-color: var(--accent,#31d9ff);
+  }
+  &:focus:not(:focus-visible) {
+    outline: none;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent,#31d9ff);
+    outline-offset: 3px;
+  }
+  &:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+  }
+  @media (forced-colors: active) {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    &:checked::after, &:indeterminate::after {
+      content: none;
+    }
+  }
+}
+label.inline-check, .app-shell label.inline-check, .negotiation-dialog label.inline-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  cursor: pointer;
+}
+.app-shell label.inline-check:has(input:disabled) {
+  cursor: not-allowed;
+}
+// Contract options are actual buttons (role=checkbox), not nested labels/inputs.
+.app-shell .project-terms button.project-term {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  margin: 0;
+  padding: 9px 11px;
+  text-align: left;
+  background: #0c1120;
+  color: var(--ee-ink,#f3f6ff);
+  border: 1px solid #2a3752;
+  border-radius: 9px;
+  user-select: none;
+  &:hover:not(:disabled) {
+    border-color: var(--accent,#31d9ff);
+    filter: none;
+    background: #1b2639;
+  }
+  &[aria-checked="true"] {
+    border-color: var(--accent,#31d9ff);
+    background: color-mix(in srgb,var(--accent,#31d9ff) 12%,#0c1120);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--accent,#31d9ff);
+    outline-offset: 2px;
+  }
+  &:disabled {
+    opacity: .48;
+    cursor: not-allowed;
+  }
+}
+.project-term-check {
+  display: grid;
+  place-content: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #8190a8;
+  border-radius: 5px;
+  background: #0c1120;
+}
+.project-term[aria-checked="true"] .project-term-check {
+  border-color: var(--accent,#31d9ff);
+  background: var(--accent,#31d9ff);
+  color: #0c1120;
+}
+.project-term[aria-checked="true"] .project-term-check::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-1px) rotate(-45deg);
+}
+.project-term-copy {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.project-term-copy strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ee-ink,#f3f6ff);
+  overflow-wrap: anywhere;
+}
+.project-term-copy small {
+  letter-spacing: 0;
+  font-weight: 400;
+}
+@media (forced-colors: active) {
+  .project-term[aria-checked="true"] .project-term-check {
+    border-color: Highlight;
+    color: Highlight;
+  }
+}

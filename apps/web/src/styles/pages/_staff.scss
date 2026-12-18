@@ -1,0 +1,32 @@
+/* Staff centre */
+.staff-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;
+  margin:16px 0
+}
+.staff-position {
+  padding:18px;
+  border:1px solid rgba(145,165,190,.18);
+  background:rgba(120,145,175,.06);
+  border-radius:12px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:8px
+}
+.staff-position h3 {
+  margin:0
+}
+.staff-position p {
+  flex:1;
+  margin:0 0 8px;
+  line-height:1.55
+}
+.staff-contract {
+  margin-top:20px;
+  padding:20px;
+  border:1px solid rgba(145,165,190,.24);
+  border-radius:12px;
+  background:rgba(120,145,175,.07)
+}

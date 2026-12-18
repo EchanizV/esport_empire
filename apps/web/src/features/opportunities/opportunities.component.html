@@ -1,0 +1,78 @@
+<ng-container *ngIf="vm.state as s">
+  <ng-container *ngIf="vm.tab==='Opportunités'">
+    <section>
+      <small>EXPANSION / UNIVERS MONDIAL</small>
+      <h2>Trouver une nouvelle place</h2>
+      <p>Explorez les 32 disciplines du catalogue actif sans engager une division. Les anciennes disciplines retirées restent accessibles uniquement si vous possédez déjà une équipe.</p>
+      <div class="formgrid">
+        <label>Discipline<select [(ngModel)]="vm.opportunityGame">
+            <option *ngFor="let g of vm.catalog.disciplines" [value]="g.id">{{g.name}}</option>
+          </select></label>
+        <label>Implantation<select [(ngModel)]="vm.opportunityCountry">
+            <option *ngFor="let c of vm.catalog.countries" [value]="c.id">{{c.name}}</option>
+          </select></label>
+      </div>
+    </section>
+    <section>
+      <small>ACCÈS SPORTIF</small>
+      <h2>Qualifications ouvertes</h2>
+      <p>Prochaine session simulée : {{vm.dateLabel(vm.nextOpen)}}. Inscription de {{vm.money(200)}} par équipe ; roster éligible obligatoire. Format simplifié à trois tours.</p>
+      <div class="opportunity-card" *ngFor="let l of vm.openOpportunities">
+        <div>
+          <span class="tag">OPEN · Tier {{l.tier}}</span>
+          <h3>{{l.name}}</h3>
+          <p>Objectif : {{vm.leagueLabel(l.next||'')}} · {{vm.localText(l.note)}}</p>
+        </div>
+        <button (click)="vm.prepExpansion(l.id)">Préparer une équipe</button>
+      </div>
+      <p *ngIf="!vm.openOpportunities.length">Aucune qualification directe modélisée pour cette sélection.</p>
+      <div *ngFor="let d of vm.openTeams" class="line">
+        <span>{{d.name}}<small>{{vm.league(d).name}}</small></span>
+        <button
+          *ngFor="let l of vm.qualifierTargets(d)"
+          (click)="vm.act('open-register',{teamId:d.id,league:l.id})"
+          [disabled]="vm.busy"
+        >S’inscrire → {{l.name}}</button>
+      </div>
+    </section>
+    <section>
+      <small>ACCÈS COMMERCIAL</small>
+      <h2>Places partenaires</h2>
+      <p>Les montants ci-dessous sont indicatifs : ce ne sont pas des annonces de vente. La place doit être validée par la ligue.</p>
+      <div class="line" *ngFor="let l of vm.slotOpportunities">
+        <span>{{l.name}}<small>Prix simulé · {{l.region}}</small></span>
+        <strong>{{vm.money(l.slotPrice)}}</strong>
+        <div class="action-row">
+          <button
+            class="ghost"
+            (click)="vm.act('slot-prospect',{game:vm.opportunityGame,country:vm.opportunityCountry,league:l.id})"
+            [disabled]="vm.busy"
+          >Prospecter</button>
+          <button class="ghost" (click)="vm.openOpportunityDirectory(l.id)" [disabled]="vm.busy">Contacter les clubs</button>
+        </div>
+      </div>
+      <p *ngIf="!vm.slotOpportunities.length">Aucune place partenaire payante modélisée dans cette région.</p>
+      <h3>Annonces actuellement en vente</h3>
+      <div class="line" *ngFor="let x of vm.marketOpportunities">
+        <span>{{vm.worldLeague(x.league,x.game,x.country)}}<small>{{vm.clubName(x.seller)}} · échéance {{vm.dateLabel(x.end)}}</small></span>
+        <strong>{{vm.money(x.ask,x.country)}}</strong>
+        <button class="ghost" (click)="vm.openSlotListing(x.id)">Étudier l'annonce</button>
+      </div>
+      <p *ngIf="!vm.marketOpportunities.length">Aucune annonce active dans la simulation pour cette sélection.</p>
+    </section>
+    <section>
+      <h2>Mes inscriptions</h2>
+      <div class="line" *ngFor="let x of vm.openEntries">
+        <span>{{vm.teamName(x.teamId)}} → {{vm.leagueLabel(x.target)}}<small>{{vm.dateLabel(x.day)}} · {{vm.localText(x.note)}}</small><small *ngFor="let r of x.rounds">{{r.opponent}} · {{r.score}}</small></span>
+        <strong>{{vm.futureLabel(x.status)}}</strong>
+        <button
+          class="ghost"
+          *ngIf="x.status==='registered'"
+          (click)="vm.act('open-cancel',{openId:x.id})"
+          [disabled]="vm.busy"
+        >Se retirer</button>
+      </div>
+      <p *ngIf="!vm.openEntries.length">Aucune inscription.</p>
+    </section>
+  </ng-container>
+</ng-container>
