@@ -33,6 +33,7 @@ import {
 import { countries, leagues } from '../../../packages/engine/ecosystem';
 import { join } from 'node:path';
 import express from 'express';
+const portfolio = process.env.RENDER_EXTERNAL_HOSTNAME === 'esport-empire.onrender.com';
 const db = new PrismaClient();
 async function hydrate(s: State) {
     if (s.recruitment?.planning) s.recruitment.planning.enabled = true;
@@ -54,7 +55,8 @@ class Api {
     @Get('catalog') async catalog() {
         return {
             releaseVersion: RELEASE_VERSION,
-            leagueMedia: await db.realLeagueMedia.findMany(),
+            portfolio,
+            leagueMedia: portfolio ? [] : await db.realLeagueMedia.findMany(),
             disciplines: enabledDisciplines,
             legacyDisciplines: disciplines.filter(g => !isEnabledGame(g.id)),
             clubs,
@@ -120,6 +122,24 @@ class Api {
 }
 @Module({ controllers: [Api] }) class AppModule {}
 async function bootstrap() {
+    if (portfolio) {
+        // Never register the private Nest controllers on the public demo.
+        const demo = express();
+        demo.disable('x-powered-by');
+        demo.use((_req, res, next) => {
+            res.setHeader('X-Content-Type-Options', 'nosniff');
+            res.setHeader('X-Frame-Options', 'DENY');
+            res.setHeader('Referrer-Policy', 'no-referrer');
+            res.setHeader('Cache-Control', 'no-store');
+            next();
+        });
+        const api = new Api();
+        demo.get('/api/catalog', async (_req, res) => { res.json(await api.catalog()); });
+        demo.get('/api/version', (_req, res) => { res.json(api.version()); });
+        demo.use(express.static(join(process.cwd(), 'dist/web/browser')));
+        demo.listen(Number(process.env.PORT ?? 3000), '0.0.0.0');
+        return;
+    }
     await db.$connect();
     const app = await NestFactory.create(AppModule, { bodyParser: false });
     app.getHttpAdapter().getInstance().disable('x-powered-by');

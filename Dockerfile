@@ -7,4 +7,4 @@ RUN npm ci --fetch-retries=5 --fetch-retry-mintimeout=10000 --fetch-retry-maxtim
 COPY . .
 RUN npm run build
 EXPOSE 3000
-CMD ["sh","-c","npx prisma db push && npm start"]
+CMD ["sh","-c","if [ \"$RENDER_EXTERNAL_HOSTNAME\" != esport-empire.onrender.com ]; then npx prisma db push || exit 1; fi; exec npm start"]

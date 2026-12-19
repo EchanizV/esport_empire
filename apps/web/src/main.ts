@@ -1,3 +1,4 @@
+import { browserCareer } from './browser-careers';
 import { motives } from '../../../packages/engine/market-decisions';
 import { DeadlinesComponent } from './ui/deadlines.component';
 import { advanceReport, deadlines } from '../../../packages/engine/deadlines';
@@ -2965,6 +2966,7 @@ export class App {
         void this.load();
     }
     async request(path: string, body?: any) {
+        if (this.catalog.portfolio && path.startsWith('careers')) return browserCareer(path, body);
         const r = await fetch('/api/' + path, body === undefined ? undefined : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
         const raw = await r.text();
         let data: any;
@@ -2990,8 +2992,12 @@ export class App {
     async deleteCareer(c: any) {
         if (!window.confirm(`Supprimer définitivement la sauvegarde « ${c.name} · J${c.day} · #${c.id.slice(0,6)} » ?`)) return;
         await this.run(async () => {
-            const r = await fetch('/api/careers/' + encodeURIComponent(c.id), { method: 'DELETE' });
-            if (!r.ok) throw Error('Suppression impossible (HTTP ' + r.status + ')');
+            if (this.catalog.portfolio) {
+                await browserCareer('careers/' + c.id + '/delete');
+            } else {
+                const r = await fetch('/api/careers/' + encodeURIComponent(c.id), { method: 'DELETE' });
+                if (!r.ok) throw Error('Suppression impossible (HTTP ' + r.status + ')');
+            }
             this.saves = await this.request('careers');
             this.uiNotice = 'Sauvegarde supprimée';
         });

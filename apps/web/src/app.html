@@ -162,6 +162,7 @@
         </section>
       </div>
       <section class="save-panel">
+        <p *ngIf="catalog.portfolio">Tes parties sont enregistrées uniquement dans ce navigateur.</p>
         <small>SAUVEGARDES · {{saves.length}}</small>
         <h2>Mes carrières</h2>
         <div class="empty-crest" *ngIf="!saves.length"><ee-brand [large]="true"></ee-brand></div>
